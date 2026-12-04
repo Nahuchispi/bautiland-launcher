@@ -294,7 +294,15 @@
         const useRender = !!m.render
         root.toggleAttribute('data-render', useRender)
         if (useRender) {
-            rimg.onerror = () => { dlog('render no cargo: ' + m.render); root.removeAttribute('data-render') }
+            const local = 'assets/images/crew/' + m.name + '.png'
+            let tries = 0
+            rimg.onerror = () => {
+                tries++
+                dlog('render no cargo (' + tries + '): ' + rimg.src)
+                if (tries === 1) rimg.src = m.render + (m.render.includes('?') ? '&' : '?') + 'r=' + Date.now()
+                else if (tries === 2 && rimg.src.indexOf(local) < 0) rimg.src = local
+                else root.removeAttribute('data-render')
+            }
             rimg.src = m.render
             const nx = crew[(i + 1) % crew.length]
             if (nx && nx.render) { const pre = new Image(); pre.src = nx.render }
