@@ -3124,6 +3124,11 @@
           "tag": "",
           "pose": "Showman",
           "color": "#f2f2f2"
+        },
+        {
+          "name": "m1la_01",
+          "tag": "",
+          "pose": "Pointer"
         }
       ]
     }
