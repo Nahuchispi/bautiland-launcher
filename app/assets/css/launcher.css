@@ -4229,3 +4229,21 @@ body {
 #bautiShowcase[data-light] .bsImg { filter: grayscale(1) contrast(0.8) brightness(1.6); }
 #bautiShowcase[data-light] .bsGlow, #bautiShowcase[data-light][data-mode="ambient"] .bsGlow { background: #fff; mix-blend-mode: screen; opacity: 0.15; }
 #bautiShowcase[data-dark] .bsGlow::after, #bautiShowcase[data-light] .bsGlow::after { display: none; }
+
+/* Burbuja de chat sobre la cabeza (Praise escribiendo comandos) */
+#bautiShowcase .bsChat {
+    position: absolute; left: 50%; top: 2%; transform: translateX(-50%) scale(0.9);
+    background: rgba(0, 0, 0, 0.62); color: #fff; padding: 8px 14px 9px;
+    font: 22px/1.25 'Minecraft', 'Avenir Medium', monospace; white-space: nowrap;
+    border: 2px solid rgba(255,255,255,0.12); opacity: 0; transition: opacity .3s, transform .3s;
+    text-shadow: 2px 2px 0 #3f3f3f; z-index: 2; min-width: 60px; text-align: left;
+}
+#bautiShowcase .bsChat::after {
+    content: ''; position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%);
+    border: 6px solid transparent; border-top-color: rgba(0,0,0,0.62);
+}
+#bautiShowcase .bsChat.on { opacity: 1; transform: translateX(-50%) scale(1); }
+#bautiShowcase .bsChatCaret { animation: bsCaret 1s steps(1) infinite; }
+#bautiShowcase .bsChatSys { color: #aaaaaa; font-style: italic; font-size: 17px; }
+#bautiShowcase .bsChatSys:empty { display: none; }
+@keyframes bsCaret { 50% { opacity: 0; } }

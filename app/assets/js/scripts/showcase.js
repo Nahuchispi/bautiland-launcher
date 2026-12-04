@@ -7,10 +7,12 @@
  */
 (function () {
     const DEFAULT_CREW = [
-        { name: 'Praisedermine12', tag: 'Due\u00f1o y admin', pose: 'Hero', color: '#39d353' },
-        { name: 'Nahuchispi', tag: '', pose: 'Pointing', color: '#4fc3f7' },
-        { name: 'Brindon03', tag: '', pose: 'Sword', color: '#9e9e9e' },
-        { name: '_franco1891', tag: '', pose: 'Wave', color: '#111111' }
+        { name: 'Praisedermine12', tag: 'Due\u00f1o y admin', pose: 'Boss', color: '#39d353', chat: '/gamemode creative' },
+        { name: 'Nahuchispi', tag: '', pose: 'Pointer', color: '#4fc3f7' },
+        { name: 'Brindon03', tag: '', pose: 'Miner', color: '#9e9e9e' },
+        { name: '_franco1891', tag: '', pose: 'Sparks', color: '#111111' },
+        { name: 'TH3_M0NK3Y', tag: '', pose: 'Explorer', color: '#8b5a2b' },
+        { name: 'TakeoutBard218', tag: '', pose: 'Showman', color: '#f2f2f2' }
     ]
     // Si un integrante no tiene pose/color propio, se le asigna uno fijo segun su nick (no al azar).
     const POSE_LIST = ['Hero', 'Pointing', 'Sword', 'Wave', 'Idle', 'Crouch']
@@ -35,6 +37,8 @@
     const AMBIENT_MS = 11000
 
     let skinview3d = null
+    let items = null
+    try { items = require('./assets/js/scripts/showcase-items.js') } catch (e) { items = window.BautiItems || null }
     try { skinview3d = require('./assets/js/vendor/skinview3d.bundle.js') } catch (e) { skinview3d = window.skinview3d || null }
 
     function loadCrew () {
@@ -94,7 +98,7 @@
                 <div class="bsImg"></div>
                 <div class="bsGlow"></div>
                 <div class="bsCity">${skyline()}</div>
-                <div class="bsChar"><canvas id="bsCanvas"></canvas></div>
+                <div class="bsChar"><div class="bsChat"><span class="bsChatText"></span><span class="bsChatCaret">_</span><div class="bsChatSys"></div></div><canvas id="bsCanvas"></canvas></div>
             </div>
             <div class="bsTint"></div>
             <img class="bsLogo" src="assets/images/bautiland-logo.png" alt="BautiLand">
@@ -175,6 +179,10 @@
     }
 
     function setPose (name, i) {
+        if (items) {
+            if (items.apply(skinview3d, viewer, name)) return
+            items.clear(viewer)
+        }
         if (CUSTOM_POSES[name] && skinview3d.FunctionAnimation) {
             const fn = CUSTOM_POSES[name]
             viewer.animation = new skinview3d.FunctionAnimation((player, progress) => fn(player, progress))
@@ -223,6 +231,7 @@
         nameEl.textContent = m.name
         tagEl.textContent = m.tag || ''
         momentEl.textContent = m.moment || ''
+        typeChat(m.chat)
         setBg(m.bg)
         preload(crew[(i + 1) % crew.length])
         root.classList.add('bsIn')
@@ -233,6 +242,25 @@
             const turn = 0.35 + (hashName(m.name) % 4) * 0.08
             viewer.playerObject.rotation.y = left ? turn : -turn
         }
+    }
+
+    // Burbuja de chat sobre la cabeza (tipo mod de chat bubbles): escribe letra por letra
+    let chatTimer = null
+    function typeChat (text) {
+        const box = root.querySelector('.bsChat')
+        const out = root.querySelector('.bsChatText')
+        const sys = root.querySelector('.bsChatSys')
+        clearTimeout(chatTimer)
+        out.textContent = ''; sys.textContent = ''
+        box.classList.toggle('on', !!text)
+        if (!text) return
+        let n = 0
+        const step = () => {
+            out.textContent = text.slice(0, ++n)
+            if (n < text.length) chatTimer = setTimeout(step, 70 + Math.random() * 90)
+            else if (/^\/gamemode creative/i.test(text)) chatTimer = setTimeout(() => { sys.textContent = 'Modo de juego cambiado a Creativo' }, 700)
+        }
+        chatTimer = setTimeout(step, 900)
     }
 
     function tick () {
@@ -296,7 +324,7 @@
         const okUrl = v => /^(https:\/\/|assets\/)/.test(str(v)) ? v : ''
         const clean = list.filter(x => x && typeof x.name === 'string').map(x => ({
             name: x.name, tag: str(x.tag), moment: str(x.moment),
-            bg: okUrl(x.bg), skin: okUrl(x.skin), pose: str(x.pose), color: str(x.color)
+            bg: okUrl(x.bg), skin: okUrl(x.skin), pose: str(x.pose), color: str(x.color), chat: str(x.chat).slice(0, 60)
         }))
         if (!clean.length) return
         saveCrew(clean)

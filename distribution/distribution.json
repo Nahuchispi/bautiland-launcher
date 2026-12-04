@@ -3090,37 +3090,38 @@
         {
           "name": "Praisedermine12",
           "tag": "Dueño y admin",
-          "pose": "Hero",
-          "color": "#39d353"
+          "pose": "Boss",
+          "color": "#39d353",
+          "chat": "/gamemode creative"
         },
         {
           "name": "Nahuchispi",
           "tag": "",
-          "pose": "Pointing",
+          "pose": "Pointer",
           "color": "#4fc3f7"
         },
         {
           "name": "Brindon03",
           "tag": "",
-          "pose": "Sword",
+          "pose": "Miner",
           "color": "#9e9e9e"
         },
         {
           "name": "_franco1891",
           "tag": "",
-          "pose": "Wave",
+          "pose": "Sparks",
           "color": "#111111"
         },
         {
           "name": "TH3_M0NK3Y",
           "tag": "",
-          "pose": "Crouch",
+          "pose": "Explorer",
           "color": "#8b5a2b"
         },
         {
           "name": "TakeoutBard218",
           "tag": "",
-          "pose": "Idle",
+          "pose": "Showman",
           "color": "#f2f2f2"
         }
       ]
