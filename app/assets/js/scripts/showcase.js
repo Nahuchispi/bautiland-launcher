@@ -7,12 +7,12 @@
  */
 (function () {
     const DEFAULT_CREW = [
-        { name: 'Praisedermine12', tag: 'Due\u00f1o y admin', pose: 'Boss', color: '#39d353', chat: '/gamemode creative' },
-        { name: 'Nahuchispi', tag: '', pose: 'Pointer', color: '#ffa62b' },
-        { name: 'Brindon03', tag: '', pose: 'Miner', color: '#9e9e9e' },
-        { name: '_franco1891', tag: '', pose: 'Sparks', color: '#111111' },
-        { name: 'TH3_M0NK3Y', tag: '', pose: 'Explorer', color: '#8b5a2b' },
-        { name: 'TakeoutBard218', tag: '', pose: 'Showman', color: '#f2f2f2' }
+        { name: 'Praisedermine12', tag: 'Due\u00f1o y admin', pose: 'Boss', color: '#39d353', chat: '/gamemode creative', render: 'https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/crew/render/Praisedermine12.png' },
+        { name: 'Nahuchispi', tag: '', pose: 'Pointer', color: '#ffa62b', render: 'https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/crew/render/Nahuchispi.png' },
+        { name: 'Brindon03', tag: '', pose: 'Miner', color: '#9e9e9e', render: 'https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/crew/render/Brindon03.png' },
+        { name: '_franco1891', tag: '', pose: 'Sparks', color: '#111111', render: 'https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/crew/render/_franco1891.png' },
+        { name: 'TH3_M0NK3Y', tag: '', pose: 'Explorer', color: '#8b5a2b', render: 'https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/crew/render/TH3_M0NK3Y.png' },
+        { name: 'TakeoutBard218', tag: '', pose: 'Showman', color: '#f2f2f2', render: 'https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/crew/render/TakeoutBard218.png' }
     ]
     // Si un integrante no tiene pose/color propio, se le asigna uno fijo segun su nick (no al azar).
     const POSE_LIST = ['Hero', 'Pointing', 'Sword', 'Wave', 'Idle', 'Crouch']
@@ -98,7 +98,7 @@
                 <div class="bsImg"></div>
                 <div class="bsGlow"></div>
                 <div class="bsCity">${skyline()}</div>
-                <div class="bsChar"><div class="bsChat"><span class="bsChatText"></span><span class="bsChatCaret">_</span><div class="bsChatSys"></div></div><canvas id="bsCanvas"></canvas></div>
+                <div class="bsChar"><div class="bsChat"><span class="bsChatText"></span><span class="bsChatCaret">_</span><div class="bsChatSys"></div></div><canvas id="bsCanvas"></canvas><img class="bsRender" alt=""></div>
             </div>
             <div class="bsTint"></div>
             <img class="bsLogo" src="assets/images/bautiland-logo.png" alt="BautiLand">
@@ -290,6 +290,15 @@
         if (crew.length > 1) { const nx = crew[(i + 1) % crew.length]; if (nx.bg || defaultBg) tinted(nx.bg || defaultBg, colorOf(nx)).catch(() => {}) }
         preload(crew[(i + 1) % crew.length])
         root.classList.add('bsIn')
+        const rimg = root.querySelector('.bsRender')
+        const useRender = !!m.render
+        root.toggleAttribute('data-render', useRender)
+        if (useRender) {
+            rimg.onerror = () => { dlog('render no cargo: ' + m.render); root.removeAttribute('data-render') }
+            rimg.src = m.render
+            const nx = crew[(i + 1) % crew.length]
+            if (nx && nx.render) { const pre = new Image(); pre.src = nx.render }
+        }
         if (viewer) {
             const first = m.skin ? viewer.loadSkin(m.skin) : Promise.reject(new Error('no custom skin'))
             first.catch(() => viewer.loadSkin(skinUrl(m.name))).catch(() => viewer.loadSkin(`https://minotar.net/skin/${encodeURIComponent(m.name)}`)).catch(() => viewer.loadSkin('assets/images/default-skin.png').catch(() => {}))
@@ -402,7 +411,7 @@
         const okUrl = v => /^(https:\/\/|assets\/)/.test(str(v)) ? v : ''
         const clean = list.filter(x => x && typeof x.name === 'string').map(x => ({
             name: x.name, tag: str(x.tag), moment: str(x.moment),
-            bg: okUrl(x.bg), skin: okUrl(x.skin), pose: str(x.pose), color: str(x.color), chat: str(x.chat).slice(0, 60)
+            bg: okUrl(x.bg), skin: okUrl(x.skin), render: okUrl(x.render), pose: str(x.pose), color: str(x.color), chat: str(x.chat).slice(0, 60)
         }))
         if (!clean.length) return
         saveCrew(clean)

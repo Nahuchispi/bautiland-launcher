@@ -4269,3 +4269,11 @@ body {
 #bautiShowcase[data-mode="ambient"][data-me] .bsScene { filter: none !important; }
 #bautiShowcase[data-mode="ambient"][data-me] .bsScene::after { background: rgba(0, 0, 0, 0.1); }
 #bautiShowcase[data-mode="ambient"][data-me] .bsTint { opacity: 0.45; }
+
+/* Renders de Blender (v1.0.3): si el integrante tiene render, se muestra la imagen en vez del skin 3D */
+#bautiShowcase .bsRender { display: none; height: 100vh; width: auto; max-width: none; }
+#bautiShowcase[data-render] .bsChar canvas { display: none; }
+#bautiShowcase[data-render] .bsRender { display: block; animation: bsRenderFloat 6s ease-in-out infinite; transform-origin: 50% 90%; }
+#bautiShowcase[data-render] .bsChar { filter: drop-shadow(0 10px 18px rgba(0,0,0,0.45)) saturate(1.1) !important; }
+#bautiShowcase[data-render] .bsChat { top: 17%; }
+@keyframes bsRenderFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-0.8vh) scale(1.012); } }

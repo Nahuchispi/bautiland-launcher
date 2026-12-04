@@ -3092,43 +3092,50 @@
           "tag": "Dueño y admin",
           "pose": "Boss",
           "color": "#39d353",
-          "chat": "/gamemode creative"
+          "chat": "/gamemode creative",
+          "render": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/crew/render/Praisedermine12.png"
         },
         {
           "name": "Nahuchispi",
           "tag": "",
           "pose": "Pointer",
-          "color": "#ffa62b"
+          "color": "#ffa62b",
+          "render": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/crew/render/Nahuchispi.png"
         },
         {
           "name": "Brindon03",
           "tag": "",
           "pose": "Miner",
-          "color": "#9e9e9e"
+          "color": "#9e9e9e",
+          "render": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/crew/render/Brindon03.png"
         },
         {
           "name": "_franco1891",
           "tag": "",
           "pose": "Sparks",
-          "color": "#111111"
+          "color": "#111111",
+          "render": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/crew/render/_franco1891.png"
         },
         {
           "name": "TH3_M0NK3Y",
           "tag": "",
           "pose": "Explorer",
-          "color": "#8b5a2b"
+          "color": "#8b5a2b",
+          "render": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/crew/render/TH3_M0NK3Y.png"
         },
         {
           "name": "TakeoutBard218",
           "tag": "",
           "pose": "Showman",
-          "color": "#f2f2f2"
+          "color": "#f2f2f2",
+          "render": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/crew/render/TakeoutBard218.png"
         },
         {
           "name": "m1la_01",
           "tag": "",
           "pose": "Totems",
-          "color": "#1f3f9e"
+          "color": "#1f3f9e",
+          "render": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/crew/render/m1la_01.png"
         },
         {
           "name": "Standby",
