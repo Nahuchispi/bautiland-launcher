@@ -1,0 +1,11 @@
+{
+ "unlocked_by_default": true,
+ "title": "El Sistema",
+ "icon": {
+  "type": "item",
+  "data": {
+   "item": "nether_star"
+  }
+ },
+ "background": "textures/block/spruce_planks.png"
+}

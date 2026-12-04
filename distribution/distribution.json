@@ -6,7 +6,7 @@
       "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -440,16 +440,6 @@
           }
         },
         {
-          "id": "com.aetherteam:aether:1.20.1-1.5.2-neoforge@jar",
-          "name": "The Aether",
-          "type": "ForgeMod",
-          "artifact": {
-            "size": 39746073,
-            "url": "https://cdn.modrinth.com/data/YhmgMVyu/versions/2411kUqF/aether-1.20.1-1.5.2-neoforge.jar",
-            "MD5": "387c7fb849f0bba6187bc6eabb1eb251"
-          }
-        },
-        {
           "id": "com.github.alexmodguy:alexscaves:2.0.2@jar",
           "name": "Alex's Caves",
           "type": "ForgeMod",
@@ -500,6 +490,16 @@
           }
         },
         {
+          "id": "dev.architectury:architectury:9.2.14@jar",
+          "name": "Architectury",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 580602,
+            "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/1MKTLiiG/architectury-9.2.14-forge.jar",
+            "MD5": "76b40d407b6bf0257dd1dab6d3d395d5"
+          }
+        },
+        {
           "id": "earth.terrarium:athena:3.1.2@jar",
           "name": "Athena",
           "type": "ForgeMod",
@@ -507,6 +507,16 @@
             "size": 91808,
             "url": "https://cdn.modrinth.com/data/b1ZV3DIJ/versions/DULOQFj7/athena-forge-1.20.1-3.1.2.jar",
             "MD5": "2086e326e8f0ff2f8d7d05c66c291484"
+          }
+        },
+        {
+          "id": "com.teamabnormals.blueprint.core:blueprint:7.1.5@jar",
+          "name": "Blueprint",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 1160817,
+            "url": "https://cdn.modrinth.com/data/VsM5EDoI/versions/ZQKDh6gd/blueprint-1.20.1-7.1.5.jar",
+            "MD5": "49b7f3a2c6fd48a44a082b274f36a155"
           }
         },
         {
@@ -527,6 +537,16 @@
             "size": 439457,
             "url": "https://cdn.modrinth.com/data/joEfVgkn/versions/edGQD16r/carryon-forge-1.20.1-2.1.2.7.jar",
             "MD5": "8956b37c2ae11cc5522c8404a262c6b7"
+          }
+        },
+        {
+          "id": "top.theillusivec4.champions.neoforge:champions:20.1.1.6@jar",
+          "name": "Champions Unofficial",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 593531,
+            "url": "https://cdn.modrinth.com/data/VJZc5cJx/versions/GwhzlxlG/champions-forge-20.1.1.6.jar",
+            "MD5": "ed51c67e0278f30f6e4e44dc71ef75b3"
           }
         },
         {
@@ -670,6 +690,26 @@
           }
         },
         {
+          "id": "io.github.bonsaistudi0s:crittersandcompanions:2.7.1@jar",
+          "name": "Critters and Companions",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 2115160,
+            "url": "https://cdn.modrinth.com/data/Yd4wb5wZ/versions/HurxN6RE/crittersandcompanions-forge-1.20.1-2.7.1.jar",
+            "MD5": "0a2bbc54114d652365487744badc6792"
+          }
+        },
+        {
+          "id": "top.theillusivec4:curios:5.14.1+1.20.1@jar",
+          "name": "Curios API",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 398066,
+            "url": "https://cdn.modrinth.com/data/vvuO3ImH/versions/IPQlZkz1/curios-forge-5.14.1%2B1.20.1.jar",
+            "MD5": "2fdcc97cbc66c4b2492b407c792e7159"
+          }
+        },
+        {
           "id": "com.seibel:distanthorizons:3.4.0@jar",
           "name": "Distant Horizons",
           "type": "ForgeMod",
@@ -727,6 +767,16 @@
             "size": 680255,
             "url": "https://cdn.modrinth.com/data/pZ2wrerK/versions/2f5mEUPY/emotecraft-for-MC1.20.1-2.2.7-b.build.50-forge.jar",
             "MD5": "636c62379cd7c5201a70fd457808e331"
+          }
+        },
+        {
+          "id": "com.teamabnormals.endergetic.core:endergetic:5.0.1@jar",
+          "name": "The Endergetic Expansion",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 15611923,
+            "url": "https://cdn.modrinth.com/data/cPle5Z8G/versions/En1Ihw7Y/endergetic-1.20.1-5.0.1.jar",
+            "MD5": "0642baa544a672cac9e7b2eaa707fb3f"
           }
         },
         {
@@ -830,6 +880,16 @@
           }
         },
         {
+          "id": "software.bernie.example:geckolib:4.8.6@jar",
+          "name": "GeckoLib 4",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 1045192,
+            "url": "https://cdn.modrinth.com/data/8BmcQJ2H/versions/l8N3pwg6/geckolib-forge-1.20.1-4.8.6.jar",
+            "MD5": "877dcd3bb3e750f285385249690a3e91"
+          }
+        },
+        {
           "id": "glitchcore:glitchcore:0.0.1.1@jar",
           "name": "GlitchCore",
           "type": "ForgeMod",
@@ -880,6 +940,16 @@
           }
         },
         {
+          "id": "mezz.jei:jei:15.56.0.205@jar",
+          "name": "Just Enough Items",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 1778129,
+            "url": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/9jqubC9n/jei-1.20.1-forge-15.56.0.205.jar",
+            "MD5": "44bb8a6e9634ca96bfab19e515db3318"
+          }
+        },
+        {
           "id": "mezz.jei:jei:15.75.0.244@jar",
           "name": "Just Enough Items",
           "type": "ForgeMod",
@@ -897,6 +967,36 @@
             "size": 7442998,
             "url": "https://cdn.modrinth.com/data/ordsPcFz/versions/Zsh14XeQ/kotlinforforge-4.12.0-all.jar",
             "MD5": "d6a40dede74edbe646b34a1bafd53b4d"
+          }
+        },
+        {
+          "id": "dev.latvian.mods:kubejs:2001.6.5-build.26@jar",
+          "name": "KubeJS",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 1658792,
+            "url": "https://cdn.modrinth.com/data/umyGl7zF/versions/hVR2xUSr/kubejs-forge-2001.6.5-build.26.jar",
+            "MD5": "64ee6615f19fb9b2b11fee8b7385eaaf"
+          }
+        },
+        {
+          "id": "com.github.l_ender:cataclysm:3.31@jar",
+          "name": "Cataclysm",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 73916104,
+            "url": "https://cdn.modrinth.com/data/46KJle7n/versions/C3H0azzB/L_Enders_Cataclysm-3.31.jar",
+            "MD5": "a296c93419f679f0da7100da6e6e35af"
+          }
+        },
+        {
+          "id": "com.github.l_ender:lionfishapi:3.0@jar",
+          "name": "LionfishAPI",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 101931,
+            "url": "https://cdn.modrinth.com/data/FoVacERa/versions/CPftDBcY/lionfishapi-3.0.jar",
+            "MD5": "76af08dd2f58d5557d13162d855f4cc9"
           }
         },
         {
@@ -1010,6 +1110,16 @@
           }
         },
         {
+          "id": "com.almostreliable:morejs:0.10.1@jar",
+          "name": "MoreJS",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 173745,
+            "url": "https://cdn.modrinth.com/data/mo64mR1W/versions/KsTniWUD/morejs-forge-1.20.1-0.10.1.jar",
+            "MD5": "3a21bb1bbc96251d4df6a54baeca0afc"
+          }
+        },
+        {
           "id": "yalter.mousetweaks:mousetweaks:2.25.1@jar",
           "name": "Mouse Tweaks",
           "type": "ForgeMod",
@@ -1020,6 +1130,16 @@
           }
         },
         {
+          "id": "com.starfish_studios:naturalist:5.0pre2@jar",
+          "name": "Naturalist",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 3793857,
+            "url": "https://cdn.modrinth.com/data/F8BQNPWX/versions/LbtmTtvK/naturalist-5.0pre2%2Bforge-1.20.1.jar",
+            "MD5": "213db37a474642aaa1693bbfb5c574e8"
+          }
+        },
+        {
           "id": "com.chaosthedude:naturescompass:1.20.1-1.12.0-forge@jar",
           "name": "Nature's Compass",
           "type": "ForgeMod",
@@ -1027,6 +1147,16 @@
             "size": 227495,
             "url": "https://cdn.modrinth.com/data/fPetb5Kh/versions/eRSDvCjN/NaturesCompass-1.20.1-1.12.0-forge.jar",
             "MD5": "cd6c3480c519bc6d5f7532bc5c21820b"
+          }
+        },
+        {
+          "id": "com.scouter:netherdepthsupgrade:3.1.5-1.20@jar",
+          "name": "Nether Depths Upgrade",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 595410,
+            "url": "https://cdn.modrinth.com/data/vI1QKJro/versions/BFX1CDJ6/netherdepthsupgrade-3.1.5-1.20.jar",
+            "MD5": "ba46064717d5a66eca40582a0bd434ba"
           }
         },
         {
@@ -1090,6 +1220,26 @@
           }
         },
         {
+          "id": "net.puffish.attributesmod.main:puffish_attributes:0.8.4@jar",
+          "name": "Pufferfish's Attributes",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 237960,
+            "url": "https://cdn.modrinth.com/data/FCFcFw09/versions/dnlo4pH7/puffish_attributes-0.8.4-1.20-forge.jar",
+            "MD5": "812cdbe7117e6a522ecbd1454c80a682"
+          }
+        },
+        {
+          "id": "net.puffish.skillsmod.main:puffish_skills:0.19.2@jar",
+          "name": "Pufferfish's Skills",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 646512,
+            "url": "https://cdn.modrinth.com/data/hqQqvaa4/versions/zfbPzmtb/puffish_skills-0.19.2-1.20-forge.jar",
+            "MD5": "cb96a929d147a63c7e63be1be1fcacad"
+          }
+        },
+        {
           "id": "fuzs.puzzleslib.impl:puzzleslib:8.1.36@jar",
           "name": "Puzzles Lib",
           "type": "ForgeMod",
@@ -1107,6 +1257,16 @@
             "size": 432753,
             "url": "https://cdn.modrinth.com/data/G1hIVOrD/versions/OhsHaCcW/resourcefullib-forge-1.20.1-2.1.29.jar",
             "MD5": "a040c6cc86f653fddf280ff3af9068f0"
+          }
+        },
+        {
+          "id": "dev.latvian.mods.rhino.mod:rhino:2001.2.3-build.10@jar",
+          "name": "Rhino",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 1798244,
+            "url": "https://cdn.modrinth.com/data/sk9knFPE/versions/uNALdylI/rhino-forge-2001.2.3-build.10.jar",
+            "MD5": "59387620b0ef6becbff02c7c1636ad3e"
           }
         },
         {
@@ -1240,6 +1400,16 @@
           }
         },
         {
+          "id": "net.xalcon:torchmaster:20.1.9@jar",
+          "name": "Torchmaster",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 119348,
+            "url": "https://cdn.modrinth.com/data/Tl8ESrhX/versions/OTbqpyC8/torchmaster-20.1.9.jar",
+            "MD5": "5ccfbdd3ad8436df3b99967e746ac2cd"
+          }
+        },
+        {
           "id": "de.cristelknight999:t_and_t:1.10.2@jar",
           "name": "Towns and Towers",
           "type": "ForgeMod",
@@ -1277,6 +1447,16 @@
             "size": 1429424,
             "url": "https://cdn.modrinth.com/data/NcUtCpym/versions/KtEupJvB/xaeroworldmap-forge-1.20.1-1.47.0.jar",
             "MD5": "68adfbd2bb723adddf2b71ba8e15e51f"
+          }
+        },
+        {
+          "id": "dev.isxander.yacl3.platform:yet_another_config_lib_v3:3.6.6+1.20.1-forge@jar",
+          "name": "YetAnotherConfigLib",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 1105891,
+            "url": "https://cdn.modrinth.com/data/1eAoo2KR/versions/sCWgXDYQ/yet_another_config_lib_v3-3.6.6%2B1.20.1-forge.jar",
+            "MD5": "2437cb642e24726a83f864e345f24479"
           }
         },
         {
@@ -2490,6 +2670,16 @@
           }
         },
         {
+          "id": "cataclysm-common.toml",
+          "name": "cataclysm-common.toml",
+          "type": "File",
+          "artifact": {
+            "size": 26351,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/config/cataclysm-common.toml",
+            "path": "config/cataclysm-common.toml"
+          }
+        },
+        {
           "id": "config.json",
           "name": "config.json",
           "type": "File",
@@ -3017,6 +3207,237 @@
             "size": 75,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/config/xaero/world-map/server_profiles/default.cfg",
             "path": "config/xaero/world-map/server_profiles/default.cfg"
+          }
+        },
+        {
+          "id": "es_es.json",
+          "name": "es_es.json",
+          "type": "File",
+          "artifact": {
+            "size": 286,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/lang/es_es.json",
+            "MD5": "ee3bafed6d24603468d18560d4ed40dc",
+            "path": "kubejs/assets/kubejs/lang/es_es.json"
+          }
+        },
+        {
+          "id": "jade_boots.png",
+          "name": "jade_boots.png",
+          "type": "File",
+          "artifact": {
+            "size": 237,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/item/jade_boots.png",
+            "MD5": "06e82c3d7e2b647e448ef237e061e3e6",
+            "path": "kubejs/assets/kubejs/textures/item/jade_boots.png"
+          }
+        },
+        {
+          "id": "jade_chestplate.png",
+          "name": "jade_chestplate.png",
+          "type": "File",
+          "artifact": {
+            "size": 365,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/item/jade_chestplate.png",
+            "MD5": "6554e8a436073e398e2256cb3fb31e8d",
+            "path": "kubejs/assets/kubejs/textures/item/jade_chestplate.png"
+          }
+        },
+        {
+          "id": "jade_helmet.png",
+          "name": "jade_helmet.png",
+          "type": "File",
+          "artifact": {
+            "size": 230,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/item/jade_helmet.png",
+            "MD5": "053e62bdb3376314ef9d155f120c7fd2",
+            "path": "kubejs/assets/kubejs/textures/item/jade_helmet.png"
+          }
+        },
+        {
+          "id": "jade_ingot.png",
+          "name": "jade_ingot.png",
+          "type": "File",
+          "artifact": {
+            "size": 333,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/item/jade_ingot.png",
+            "MD5": "989a7cde7ed83214f39b4e4c0de9e48e",
+            "path": "kubejs/assets/kubejs/textures/item/jade_ingot.png"
+          }
+        },
+        {
+          "id": "jade_leggings.png",
+          "name": "jade_leggings.png",
+          "type": "File",
+          "artifact": {
+            "size": 228,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/item/jade_leggings.png",
+            "MD5": "be4965c2ac4e9b1dae58ac848d720324",
+            "path": "kubejs/assets/kubejs/textures/item/jade_leggings.png"
+          }
+        },
+        {
+          "id": "jade_sword.png",
+          "name": "jade_sword.png",
+          "type": "File",
+          "artifact": {
+            "size": 338,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/item/jade_sword.png",
+            "MD5": "e57b8ff7cbe70f65b2c2f799cdd181d4",
+            "path": "kubejs/assets/kubejs/textures/item/jade_sword.png"
+          }
+        },
+        {
+          "id": "jade_layer_1.png",
+          "name": "jade_layer_1.png",
+          "type": "File",
+          "artifact": {
+            "size": 1118,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/models/armor/jade_layer_1.png",
+            "MD5": "df70ab62a18eeac79d524a211b847ca4",
+            "path": "kubejs/assets/kubejs/textures/models/armor/jade_layer_1.png"
+          }
+        },
+        {
+          "id": "jade_layer_2.png",
+          "name": "jade_layer_2.png",
+          "type": "File",
+          "artifact": {
+            "size": 514,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/models/armor/jade_layer_2.png",
+            "MD5": "2390c25c276170137d58485d0faf4455",
+            "path": "kubejs/assets/kubejs/textures/models/armor/jade_layer_2.png"
+          }
+        },
+        {
+          "id": "category.json",
+          "name": "category.json",
+          "type": "File",
+          "artifact": {
+            "size": 181,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/data/puffish_skills/puffish_skills/categories/oficios/category.json",
+            "MD5": "1dca98aba1a83552799b7081906a2242",
+            "path": "kubejs/data/puffish_skills/puffish_skills/categories/oficios/category.json"
+          }
+        },
+        {
+          "id": "connections.json",
+          "name": "connections.json",
+          "type": "File",
+          "artifact": {
+            "size": 1283,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/data/puffish_skills/puffish_skills/categories/oficios/connections.json",
+            "MD5": "edf5f84f8b65d364972cd7e2ceb20831",
+            "path": "kubejs/data/puffish_skills/puffish_skills/categories/oficios/connections.json"
+          }
+        },
+        {
+          "id": "definitions.json",
+          "name": "definitions.json",
+          "type": "File",
+          "artifact": {
+            "size": 6201,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/data/puffish_skills/puffish_skills/categories/oficios/definitions.json",
+            "MD5": "3b533fb4e666ce2d3a91b4b850c2d505",
+            "path": "kubejs/data/puffish_skills/puffish_skills/categories/oficios/definitions.json"
+          }
+        },
+        {
+          "id": "experience.json",
+          "name": "experience.json",
+          "type": "File",
+          "artifact": {
+            "size": 1558,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/data/puffish_skills/puffish_skills/categories/oficios/experience.json",
+            "MD5": "cdbdc112f1890829051b47e82c596142",
+            "path": "kubejs/data/puffish_skills/puffish_skills/categories/oficios/experience.json"
+          }
+        },
+        {
+          "id": "skills.json",
+          "name": "skills.json",
+          "type": "File",
+          "artifact": {
+            "size": 2806,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/data/puffish_skills/puffish_skills/categories/oficios/skills.json",
+            "MD5": "584f0fedc1cfd2390e19b9923ce11f6f",
+            "path": "kubejs/data/puffish_skills/puffish_skills/categories/oficios/skills.json"
+          }
+        },
+        {
+          "id": "config.json",
+          "name": "config.json",
+          "type": "File",
+          "artifact": {
+            "size": 50,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/data/puffish_skills/puffish_skills/config.json",
+            "MD5": "cd1cdb9884bdcb724cf8367804b4f325",
+            "path": "kubejs/data/puffish_skills/puffish_skills/config.json"
+          }
+        },
+        {
+          "id": "hitos.js",
+          "name": "hitos.js",
+          "type": "File",
+          "artifact": {
+            "size": 2904,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/server_scripts/hitos.js",
+            "MD5": "b7f4dbcce5454f00843e2431d2ff76b0",
+            "path": "kubejs/server_scripts/hitos.js"
+          }
+        },
+        {
+          "id": "jade.js",
+          "name": "jade.js",
+          "type": "File",
+          "artifact": {
+            "size": 999,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/server_scripts/jade.js",
+            "MD5": "ce0e6f0fe38f0059a1e829ee7a79d209",
+            "path": "kubejs/server_scripts/jade.js"
+          }
+        },
+        {
+          "id": "sistema.js",
+          "name": "sistema.js",
+          "type": "File",
+          "artifact": {
+            "size": 7314,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/server_scripts/sistema.js",
+            "MD5": "02d488c26ab06c7661f5699eeea6ff38",
+            "path": "kubejs/server_scripts/sistema.js"
+          }
+        },
+        {
+          "id": "tacz.js",
+          "name": "tacz.js",
+          "type": "File",
+          "artifact": {
+            "size": 928,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/server_scripts/tacz.js",
+            "MD5": "6dfe43bad2cb8224ee781690453392f6",
+            "path": "kubejs/server_scripts/tacz.js"
+          }
+        },
+        {
+          "id": "eventos.js",
+          "name": "eventos.js",
+          "type": "File",
+          "artifact": {
+            "size": 390,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/startup_scripts/eventos.js",
+            "MD5": "a85ae606c736210bd971a22d9556e3ea",
+            "path": "kubejs/startup_scripts/eventos.js"
+          }
+        },
+        {
+          "id": "jade.js",
+          "name": "jade.js",
+          "type": "File",
+          "artifact": {
+            "size": 1497,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/startup_scripts/jade.js",
+            "MD5": "019e682e66ada1f10d8d523a72113823",
+            "path": "kubejs/startup_scripts/jade.js"
           }
         },
         {

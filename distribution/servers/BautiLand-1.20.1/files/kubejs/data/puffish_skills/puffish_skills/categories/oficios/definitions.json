@@ -1,0 +1,358 @@
+{
+ "c_melee": {
+  "title": "+1% daño cuerpo a cuerpo",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "iron_sword"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:melee_damage",
+     "value": 0.01,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "c_ranged": {
+  "title": "+1% daño con arco",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "bow"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:ranged_damage",
+     "value": 0.01,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "c_res": {
+  "title": "+1% resistencia",
+  "icon": {
+   "type": "effect",
+   "data": {
+    "effect": "resistance"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:resistance",
+     "value": 0.01,
+     "operation": "addition"
+    }
+   }
+  ]
+ },
+ "c_cap": {
+  "title": "Veterano",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "shield"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:melee_damage",
+     "value": 0.04,
+     "operation": "multiply_base"
+    }
+   },
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:resistance",
+     "value": 0.02,
+     "operation": "addition"
+    }
+   }
+  ],
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  },
+  "description": "+4% daño cuerpo a cuerpo y +2% resistencia"
+ },
+ "s_regen": {
+  "title": "+3% regeneración natural",
+  "icon": {
+   "type": "effect",
+   "data": {
+    "effect": "regeneration"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:natural_regeneration",
+     "value": 0.03,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "s_stam": {
+  "title": "-5% gasto de hambre",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "bread"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:stamina",
+     "value": 0.05,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "s_fall": {
+  "title": "-6% daño de caída",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "feather"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:fall_reduction",
+     "value": 0.06,
+     "operation": "addition"
+    }
+   }
+  ]
+ },
+ "s_cap": {
+  "title": "Curtido",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "golden_apple"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:generic.max_health",
+     "value": 2,
+     "operation": "addition"
+    }
+   }
+  ],
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  },
+  "description": "+1 corazón"
+ },
+ "e_speed": {
+  "title": "+1% velocidad",
+  "icon": {
+   "type": "effect",
+   "data": {
+    "effect": "speed"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:generic.movement_speed",
+     "value": 0.01,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "e_jump": {
+  "title": "+3% salto",
+  "icon": {
+   "type": "effect",
+   "data": {
+    "effect": "jump_boost"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:jump",
+     "value": 0.03,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "e_mount": {
+  "title": "+5% velocidad montado",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "saddle"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:mount_speed",
+     "value": 0.05,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "e_cap": {
+  "title": "Trotamundos",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "compass"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:sprinting_speed",
+     "value": 0.05,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  },
+  "description": "+5% velocidad corriendo"
+ },
+ "o_mine": {
+  "title": "+4% velocidad de picado",
+  "icon": {
+   "type": "effect",
+   "data": {
+    "effect": "haste"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:mining_speed",
+     "value": 0.04,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "o_fort": {
+  "title": "+0.1 fortuna",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "diamond"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:fortune",
+     "value": 0.1,
+     "operation": "addition"
+    }
+   }
+  ]
+ },
+ "o_luck": {
+  "title": "+0.25 suerte",
+  "icon": {
+   "type": "effect",
+   "data": {
+    "effect": "luck"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:generic.luck",
+     "value": 0.25,
+     "operation": "addition"
+    }
+   }
+  ]
+ },
+ "o_cap": {
+  "title": "Artesano",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "create:wrench"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:repair_cost",
+     "value": -0.15,
+     "operation": "multiply_base"
+    }
+   },
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:consuming_speed",
+     "value": 0.2,
+     "operation": "multiply_base"
+    }
+   },
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:tamed_damage",
+     "value": 0.15,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  },
+  "description": "Reparar 15% más barato, comer más rápido, mascotas +15% daño"
+ }
+}
