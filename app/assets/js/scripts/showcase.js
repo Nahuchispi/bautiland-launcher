@@ -7,10 +7,17 @@
  */
 (function () {
     const DEFAULT_CREW = [
-        { name: 'Praisedermine12', tag: 'Due\u00f1o y admin' },
-        { name: 'Nahuchispi', tag: '' },
-        { name: 'Brindon03', tag: '' }
+        { name: 'Praisedermine12', tag: 'Due\u00f1o y admin', pose: 'Hero', color: '#f5b700' },
+        { name: 'Nahuchispi', tag: '', pose: 'Pointing', color: '#39d353' },
+        { name: 'Brindon03', tag: '', pose: 'Sword', color: '#3aa0ff' },
+        { name: '_franco1891', tag: '', pose: 'Wave', color: '#ff4f6d' }
     ]
+    // Si un integrante no tiene pose/color propio, se le asigna uno fijo segun su nick (no al azar).
+    const POSE_LIST = ['Hero', 'Pointing', 'Sword', 'Wave', 'Idle', 'Crouch']
+    const COLOR_LIST = ['#f5b700', '#39d353', '#3aa0ff', '#ff4f6d', '#b05cff', '#1fd1c1', '#ff8a3d']
+    function hashName (n) { let h = 0; for (const ch of String(n).toLowerCase()) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h }
+    function poseOf (m) { return m.pose || POSE_LIST[hashName(m.name) % POSE_LIST.length] }
+    function colorOf (m) { return /^#[0-9a-f]{3,8}$/i.test(m.color || '') ? m.color : COLOR_LIST[hashName(m.name) % COLOR_LIST.length] }
     // Sunset palettes: [sky top, sky mid, sky low]
     const PALETTES = [
         ['#2a1240', '#ff5f8f', '#ffb36b'],
@@ -22,6 +29,7 @@
     const ANIMS = ['Walking', 'Idle', 'Wave', 'Running', 'Idle', 'Crouch']
     const POSES = [-0.6, 0.55, -0.35, 0.45, -0.5]
     const SLIDE_MS = 5200
+    const AMBIENT_MS = 11000
 
     let skinview3d = null
     try { skinview3d = require('./assets/js/vendor/skinview3d.bundle.js') } catch (e) { skinview3d = window.skinview3d || null }
@@ -43,7 +51,8 @@
     }
 
     let root, nameEl, tagEl, momentEl, barFill, statusEl, pctEl, viewer, timer = null
-    let crew = shuffle(loadCrew())
+    let crew = loadCrew()
+    let ambientOn = false
     let idx = 0
     let visible = false
     let mode = 'boot'
@@ -80,6 +89,7 @@
                 <div class="bsSky"></div>
                 <div class="bsSun"></div>
                 <div class="bsImg"></div>
+                <div class="bsGlow"></div>
                 <div class="bsCity">${skyline()}</div>
                 <div class="bsChar"><canvas id="bsCanvas"></canvas></div>
             </div>
@@ -168,7 +178,7 @@
             viewer.animation.speed = 1
             return
         }
-        const A = name || ANIMS[i % ANIMS.length]
+        const A = name || 'Idle'
         const Ctor = skinview3d[A + 'Animation'] || skinview3d.IdleAnimation
         viewer.animation = new Ctor()
         if (viewer.animation && 'speed' in viewer.animation) viewer.animation.speed = A === 'Running' ? 0.7 : 0.55
@@ -202,6 +212,7 @@
         root.style.setProperty('--charx', left ? '30%' : '68%')
         root.style.setProperty('--sunx', left ? '70%' : '28%')
         root.style.setProperty('--pan', left ? '1.5%' : '-1.5%')
+        root.style.setProperty('--mc', colorOf(m))
         root.classList.remove('bsIn')
         void root.offsetWidth
         nameEl.textContent = m.name
@@ -213,8 +224,9 @@
         if (viewer) {
             const first = m.skin ? viewer.loadSkin(m.skin) : Promise.reject(new Error('no custom skin'))
             first.catch(() => viewer.loadSkin(skinUrl(m.name))).catch(() => viewer.loadSkin(`https://minotar.net/skin/${encodeURIComponent(m.name)}`)).catch(() => viewer.loadSkin('assets/images/default-skin.png').catch(() => {}))
-            setPose(m.pose, i)
-            viewer.playerObject.rotation.y = left ? Math.abs(POSES[i % POSES.length]) : -Math.abs(POSES[i % POSES.length])
+            setPose(poseOf(m), i)
+            const turn = 0.35 + (hashName(m.name) % 4) * 0.08
+            viewer.playerObject.rotation.y = left ? turn : -turn
         }
     }
 
@@ -225,16 +237,24 @@
 
     function show (newMode) {
         if (!root) build()
+        const prev = visible ? mode : null
         mode = newMode || 'boot'
         root.setAttribute('data-mode', mode)
-        if (visible) return
+        if (visible && prev === mode) return
+        if (!visible) shownAt = Date.now()
         visible = true
-        shownAt = Date.now()
         root.classList.add('bsVisible')
         if (viewer) viewer.renderPaused = false
-        showMember(idx)
+        if (prev === null) showMember(idx)
         clearInterval(timer)
-        timer = setInterval(tick, SLIDE_MS)
+        timer = setInterval(tick, mode === 'ambient' ? AMBIENT_MS : SLIDE_MS)
+    }
+
+    // Fondo del inicio: las mismas fotos, mas tenues y lentas, detras de la UI.
+    function ambient (on) {
+        ambientOn = !!on
+        if (ambientOn) show('ambient')
+        else if (mode === 'ambient') reallyHide()
     }
 
     let shownAt = 0
@@ -245,6 +265,11 @@
             setTimeout(hide, BOOT_MIN_MS - (Date.now() - shownAt))
             return
         }
+        if (ambientOn) { show('ambient'); return }
+        reallyHide()
+    }
+    function reallyHide () {
+        if (!root || !visible) return
         visible = false
         root.classList.remove('bsVisible')
         clearInterval(timer)
@@ -266,12 +291,12 @@
         const okUrl = v => /^(https:\/\/|assets\/)/.test(str(v)) ? v : ''
         const clean = list.filter(x => x && typeof x.name === 'string').map(x => ({
             name: x.name, tag: str(x.tag), moment: str(x.moment),
-            bg: okUrl(x.bg), skin: okUrl(x.skin), pose: str(x.pose)
+            bg: okUrl(x.bg), skin: okUrl(x.skin), pose: str(x.pose), color: str(x.color)
         }))
         if (!clean.length) return
         saveCrew(clean)
-        crew = shuffle(clean)
+        crew = clean
     }
 
-    window.BautiShowcase = { show, hide, setProgress, setCrew }
+    window.BautiShowcase = { show, hide, ambient, setProgress, setCrew }
 })()

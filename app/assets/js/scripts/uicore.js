@@ -38,6 +38,23 @@ webFrame.setVisualZoomLevelLimits(1, 1)
 // Initialize auto updates in production environments.
 let updateCheckListener
 if(!isDev){
+    // BautiLand: avisar en pantalla cuando hay una version nueva del launcher.
+    const bautiUpdateOverlay = (stage, info) => {
+        try {
+            if(typeof isOverlayVisible === 'function' && isOverlayVisible() && stage === 'available') return
+            const v = info && info.version ? ' ' + info.version : ''
+            if(stage === 'available'){
+                setOverlayContent('Hay una versión nueva de BautiLand' + v, 'Se está bajando sola. Cuando termine te pedimos reiniciar el launcher para instalarla.', 'Dale')
+                setOverlayHandler(null)
+                toggleOverlay(true)
+            } else {
+                setOverlayContent('Actualización lista' + v, 'Tenés que actualizar BautiLand para seguir jugando con los demás. Se cierra, se instala y se vuelve a abrir solo.', 'Actualizar ahora', 'Después')
+                setOverlayHandler(() => { if(!isDev){ ipcRenderer.send('autoUpdateAction', 'installUpdateNow') } })
+                setDismissHandler(null)
+                toggleOverlay(true, true)
+            }
+        } catch (e) { loggerAutoUpdater.warn('No se pudo mostrar el aviso de actualización', e) }
+    }
     ipcRenderer.on('autoUpdateNotification', (event, arg, info) => {
         switch(arg){
             case 'checking-for-update':
@@ -53,6 +70,7 @@ if(!isDev){
                 }
                 
                 populateSettingsUpdateInformation(info)
+                bautiUpdateOverlay('available', info)
                 break
             case 'update-downloaded':
                 loggerAutoUpdater.info('Update ' + info.version + ' ready to be installed.')
@@ -62,6 +80,7 @@ if(!isDev){
                     }
                 })
                 showUpdateUI(info)
+                bautiUpdateOverlay('downloaded', info)
                 break
             case 'update-not-available':
                 loggerAutoUpdater.info('No new update found.')

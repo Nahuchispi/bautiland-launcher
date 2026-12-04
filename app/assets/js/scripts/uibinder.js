@@ -110,7 +110,7 @@ async function showMainUI(data){
         }
 
         setTimeout(() => {
-            if(window.BautiShowcase) window.BautiShowcase.hide()
+            if(window.BautiShowcase) window.BautiShowcase.ambient(true)
             $('#loadingContainer').fadeOut(500, () => {
                 $('#loadSpinnerImage').removeClass('rotating')
             })

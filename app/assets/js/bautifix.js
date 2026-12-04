@@ -29,6 +29,22 @@ if (!dns.__bautiPatched) {
     }
 }
 
+// Los procesos hijos (descargas) no cargan este archivo: les pasamos el arreglo
+// de DNS con NODE_OPTIONS usando una copia fuera del .asar.
+try {
+    const base = process.env.APPDATA || process.env.HOME
+    if (base && !String(process.env.NODE_OPTIONS || '').includes('bauti-dnsfix')) {
+        const dir = path.join(base, 'BautiLand')
+        fs.mkdirSync(dir, { recursive: true })
+        const f = path.join(dir, 'bauti-dnsfix.js')
+        const code = `const dns=require('dns');if(!dns.__bautiPatched){dns.__bautiPatched=true;const r=new dns.Resolver();r.setServers(['1.1.1.1','8.8.8.8']);const o=dns.lookup;dns.lookup=function(h,opts,cb){if(typeof opts==='function'){cb=opts;opts={}}if(typeof opts==='number')opts={family:opts};opts=opts||{};o.call(dns,h,opts,(err,a,fam)=>{if(!err||!h||/^[\\d.]+$/.test(h)||h.includes(':')||h==='localhost')return cb(err,a,fam);r.resolve4(h,(e2,ad)=>{if(e2||!ad||!ad.length)return cb(err,a,fam);if(opts.all)cb(null,ad.map(x=>({address:x,family:4})));else cb(null,ad[0],4)})})}}\n`
+        let old = ''
+        try { old = fs.readFileSync(f, 'utf8') } catch (e) { /* nuevo */ }
+        if (old !== code) fs.writeFileSync(f, code)
+        process.env.NODE_OPTIONS = ((process.env.NODE_OPTIONS || '') + ' -r "' + f.replace(/\\/g, '/') + '"').trim()
+    }
+} catch (e) { /* nada */ }
+
 let logFile = null
 function debugLog(...args) {
     try {
@@ -49,4 +65,14 @@ if (typeof window !== 'undefined' && !window.__bautiErrHooks) {
     window.__bautiErrHooks = true
     window.addEventListener('error', e => debugLog('[error]', e.error || e.message))
     window.addEventListener('unhandledrejection', e => debugLog('[unhandledrejection]', e.reason))
+    for (const k of ['log', 'warn', 'error']) {
+        const o = console[k].bind(console)
+        console[k] = (...a) => {
+            try {
+                const t = a.map(x => x && x.stack ? x.stack : String(x)).join(' ')
+                if (k !== 'log' || /error|warn|fail|ENOENT|ECONN|ETIMEDOUT|EAI_/i.test(t)) debugLog('[' + k + ']', t.replace(/\u001b\[[0-9;]*m/g, '').slice(0, 4000))
+            } catch (e) { /* nada */ }
+            o(...a)
+        }
+    }
 }
