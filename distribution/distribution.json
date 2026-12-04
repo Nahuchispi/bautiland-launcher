@@ -3110,6 +3110,12 @@
           "tag": "",
           "pose": "Wave",
           "color": "#ff4f6d"
+        },
+        {
+          "name": "TH3_M0NK3Y",
+          "tag": "",
+          "pose": "Crouch",
+          "color": "#b14dff"
         }
       ]
     }
