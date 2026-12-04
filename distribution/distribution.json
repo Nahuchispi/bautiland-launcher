@@ -3116,6 +3116,12 @@
           "tag": "",
           "pose": "Crouch",
           "color": "#b14dff"
+        },
+        {
+          "name": "TakeoutBard218",
+          "tag": "",
+          "pose": "Idle",
+          "color": "#ff8c1a"
         }
       ]
     }
