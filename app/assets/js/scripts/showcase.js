@@ -115,7 +115,8 @@
         pctEl = root.querySelector('.bsPct')
         const custom = 'assets/images/showcase-bg.jpg'
         const probe = new Image()
-        probe.onload = () => { defaultBg = custom; const cm = crew[idx % crew.length]; if (!cm.bg) setBg(null, colorOf(cm)) }
+        probe.onload = () => { defaultBg = custom; const cm = crew[idx % crew.length]; setBg(cm.bg, colorOf(cm)) }
+        probe.onerror = () => dlog('showcase-bg.jpg no cargo')
         probe.src = custom
         if (skinview3d) {
             try {
@@ -198,6 +199,13 @@
 
     // Fondo propio por integrante (su momento iconico). Si no tiene, va el atardecer generado.
     let defaultBg = null
+    function dlog (t) {
+        try {
+            const fs = require('fs'); const path = require('path')
+            const dir = path.join(process.env.APPDATA || require('os').homedir(), 'BautiLand')
+            fs.appendFileSync(path.join(dir, 'bautiland-debug.log'), new Date().toISOString() + ' [showcase] ' + t + '\n')
+        } catch (e) { /* ignore */ }
+    }
     // El fondo se pinta UNA vez en un canvas con el color del integrante (estilo GTA) y se cachea.
     // Así no hay filtros ni mezclas CSS recalculándose en cada cuadro (eso era lo que daba lag).
     const tintCache = new Map()
@@ -234,6 +242,7 @@
     function setBg (url, color) {
         const img = root.querySelector('.bsImg')
         const use = url || defaultBg
+        dlog('setBg ' + use + ' color=' + color + ' me=' + root.hasAttribute('data-me'))
         const tok = ++bgToken
         if (!use) {
             img.style.backgroundImage = ''
@@ -246,7 +255,8 @@
             if (tok !== bgToken) return
             img.style.backgroundImage = `url("${u}")`
             root.classList.add('tinted')
-        }).catch(() => {
+        }).catch(e => {
+            dlog('tint fallo: ' + (e && e.message))
             if (tok !== bgToken) return
             img.style.backgroundImage = `url("${use.replace(/"/g, '%22')}")`
             root.classList.remove('tinted')
