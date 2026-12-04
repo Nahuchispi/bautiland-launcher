@@ -228,7 +228,7 @@
                         g.globalCompositeOperation = 'color'; g.globalAlpha = 0.9; g.fillStyle = color; g.fillRect(0, 0, w, h)
                         g.globalCompositeOperation = 'screen'; g.globalAlpha = 0.25; g.fillRect(0, 0, w, h)
                     }
-                    c.toBlob(b => b ? resolve(URL.createObjectURL(b)) : reject(new Error('blob')), 'image/jpeg', 0.9)
+                    resolve(c.toDataURL('image/jpeg', 0.9)) // en Electron URL es el de Node (sin createObjectURL)
                 } catch (e) { reject(e) }
             }
             im.onerror = () => reject(new Error('img'))
