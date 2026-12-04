@@ -1,0 +1,4 @@
+resourcePacks:["vanilla","mod_resources","file/FreshAnimations_v1.11.2_1.20+.zip","file/FA+All_Extensions-v1.10.1.zip"]
+lang:es_es
+renderDistance:10
+simulationDistance:6

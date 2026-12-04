@@ -1,0 +1,16 @@
+{
+  "disabled_completely": false,
+  "distance_from_spawn": 2000,
+  "alexscaves_rarity_offset": 0,
+  "continentalness": [
+    0.6,
+    1
+  ],
+  "depth": [
+    0.2,
+    1
+  ],
+  "dimensions": [
+    "minecraft:overworld"
+  ]
+}
