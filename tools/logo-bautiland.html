@@ -32,6 +32,20 @@ for (const [x, y] of cells) for (let sx = 0; sx < S; sx++) for (let sy = 0; sy <
   const d = 4 + Math.floor(rnd() * 5)
   boxes.push([x * S + sx, y * S + sy, d])
 }
+// letras rotas: se caen algunos bloquecitos de las esquinas y bordes
+{
+  const key = (x, y) => x + ',' + y
+  const has = new Set(boxes.map(b => key(b[0], b[1])))
+  const empt = (x, y) => !has.has(key(x, y))
+  const drop = new Set()
+  for (const [x, y] of boxes) {
+    const n = [empt(x - 1, y), empt(x + 1, y), empt(x, y - 1), empt(x, y + 1)].filter(Boolean).length
+    if ((n >= 2 && rnd() < 0.22) || (n === 1 && rnd() < 0.03)) drop.add(key(x, y))
+  }
+  for (let i = boxes.length - 1; i >= 0; i--) if (drop.has(key(boxes[i][0], boxes[i][1]))) boxes.splice(i, 1)
+}
+const HAS = new Set(boxes.map(b => b[0] + ',' + b[1]))
+const filled = (x, y) => HAS.has(x + ',' + y)
 const scene = new THREE.Scene()
 // cara: crema; costado: rosado amarronado. Una caja por sub-bloque; la cara del frente con color de instancia
 const mF = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.06, 1.06), front, boxes.length)
@@ -39,20 +53,54 @@ const mS = new THREE.InstancedMesh(geo, side, boxes.length)
 const m4 = new THREE.Matrix4(), col = new THREE.Color()
 const creams = ['#f6efe9', '#f3ebe4', '#f8f2ed']
 const roses = ['#a8776b', '#966559', '#b5867a', '#8a5a50']
+const mosses = ['#5f9a3a', '#4e8a2f', '#72ad45', '#3f7526', '#6aa83a']
 boxes.forEach(([x, y, d], i) => {
   const ox = x - totalW * S / 2 + 0.5, oy = y - 7 * S / 2 + 0.5
   m4.makeTranslation(ox, oy, 0.001); mF.setMatrixAt(i, m4); mF.setColorAt(i, col.set(creams[Math.floor(rnd() * creams.length)]))
-  m4.makeScale(1, 1, d).setPosition(ox, oy, -d / 2 - 0.25); mS.setMatrixAt(i, m4); mS.setColorAt(i, col.set(roses[Math.floor(rnd() * roses.length)]))
+  m4.makeScale(1, 1, d).setPosition(ox, oy, -d / 2 - 0.25); mS.setMatrixAt(i, m4)
+  const top = !filled(x, y + 1)
+  mS.setColorAt(i, col.set(top && rnd() < 0.7 ? mosses[Math.floor(rnd() * mosses.length)] : roses[Math.floor(rnd() * roses.length)]))
+})
+// musgo: matitas arriba de las letras
+const tufts = []
+boxes.forEach(([x, y, d]) => { if (!filled(x, y + 1) && rnd() < 0.75) tufts.push([x, y, 0.25 + rnd() * 0.45, Math.min(d, 2 + Math.floor(rnd() * 3))]) })
+const mM = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: 0xffffff }), tufts.length)
+tufts.forEach(([x, y, h, d], i) => {
+  const ox = x - totalW * S / 2 + 0.5, oy = y - 7 * S / 2 + 0.5
+  m4.makeScale(1.02, h, d).setPosition(ox, oy + 0.5 + h / 2, -d / 2 + 0.05); mM.setMatrixAt(i, m4); mM.setColorAt(i, col.set(mosses[Math.floor(rnd() * mosses.length)]))
 })
 // frente: un solo plano con textura (sin costuras)
 const GW = totalW * S, GH = 7 * S, U = 8
 const cv = document.createElement('canvas'); cv.width = GW * U; cv.height = GH * U
 const cg = cv.getContext('2d')
 boxes.forEach(([x, y]) => { for (let a = 0; a < U; a += 4) for (let b = 0; b < U; b += 4) { cg.fillStyle = creams[Math.floor(rnd() * creams.length)]; cg.fillRect(x * U + a, (GH - 1 - y) * U + b, 4, 4) } })
+// musgo en el borde de arriba, con chorreaditos
+boxes.forEach(([x, y]) => {
+  if (filled(x, y + 1)) return
+  const px0 = x * U, py0 = (GH - 1 - y) * U
+  for (let a = 0; a < U; a += 2) {
+    const len = 2 + Math.floor(rnd() * 3) * 2 + (rnd() < 0.15 ? 6 : 0)
+    for (let b = 0; b < len; b += 2) { cg.fillStyle = mosses[Math.floor(rnd() * mosses.length)]; cg.fillRect(px0 + a, py0 + b, 2, 2) }
+  }
+})
+// grietas
+for (let k = 0; k < 22; k++) {
+  const b = boxes[Math.floor(rnd() * boxes.length)]
+  let x = b[0] * U + Math.floor(rnd() * U), y = (GH - 1 - b[1]) * U + Math.floor(rnd() * U)
+  const n = 6 + Math.floor(rnd() * 10)
+  const dx = rnd() < 0.5 ? -2 : 2
+  for (let j = 0; j < n; j++) {
+    const gx = Math.floor(x / U), gy = GH - 1 - Math.floor(y / U)
+    if (!filled(gx, gy)) break
+    cg.fillStyle = rnd() < 0.5 ? '#8c7a72' : '#9c8a82'; cg.fillRect(x, y, 2, 2)
+    if (rnd() < 0.6) y += 2; else x += dx
+    if (rnd() < 0.2) x -= dx
+  }
+}
 const ft = new THREE.CanvasTexture(cv); ft.magFilter = THREE.NearestFilter; ft.minFilter = THREE.LinearFilter; ft.colorSpace = THREE.SRGBColorSpace
 const fp = new THREE.Mesh(new THREE.PlaneGeometry(GW, GH), new THREE.MeshLambertMaterial({ map: ft, alphaTest: 0.5, transparent: false }))
 fp.position.set(-0.0, 0, 0.001)
-scene.add(mS)
+scene.add(mS, mM)
 const front2 = new THREE.Scene(); front2.add(fp)
 scene.add(new THREE.AmbientLight(0xffffff, 0.9))
 const dl = new THREE.DirectionalLight(0xfff4ea, 1.6); dl.position.set(-0.35, 0.8, 1.4); scene.add(dl)
