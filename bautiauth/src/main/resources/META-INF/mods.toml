@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="bautiauth"
+version="1.0.0"
+displayName="BautiAuth"
+authors="BautiLand"
+description='''Login con clave del launcher para el server no premium de BautiLand.'''
+
+[[dependencies.bautiauth]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.bautiauth]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.20.2)"
+    ordering="NONE"
+    side="BOTH"

@@ -43,8 +43,15 @@
         ensureViewer()
         const acc = ConfigManager.getSelectedAccount()
         nameEl.textContent = acc ? acc.displayName : 'sin cuenta'
+        const offline = !!(acc && acc.type === 'bautiland')
+        document.querySelectorAll('#bautiSkinSide .bautiSkinBtn, #bautiSkinFileName, #bautiSkinSide .bautiSkinLabel, #bautiSkinModel, #bautiSkinSide .bautiSkinNote').forEach(el => { el.style.display = offline ? 'none' : '' })
+        if (offline) {
+            applyBtn.disabled = false
+            applyBtn.textContent = 'Cambiar skin en minecraft.net'
+            status('Tu skin en BautiLand es la de tu cuenta de Minecraft con el nick ' + acc.displayName + '.', '')
+        }
         if (!viewer) return
-        const id = acc ? (acc.uuid || acc.displayName) : 'MHF_Steve'
+        const id = acc ? (acc.displayName || acc.uuid) : 'MHF_Steve'
         viewer.loadSkin(pickedUrl || `https://mc-heads.net/skin/${encodeURIComponent(id)}`, { model: pickedUrl ? (variant() === 'slim' ? 'slim' : 'default') : 'auto-detect' })
             .catch(() => viewer.loadSkin('assets/images/default-skin.png').catch(() => {}))
     }
@@ -68,8 +75,14 @@
     document.querySelectorAll('input[name="bautiSkinVariant"]').forEach(r => r.addEventListener('change', loadCurrent))
 
     applyBtn.addEventListener('click', async () => {
-        if (!pickedFile) return
         const acc = ConfigManager.getSelectedAccount()
+        if (acc && acc.type === 'bautiland') {
+            // Server no premium: la skin sale de la cuenta premium con el mismo nick.
+            status('En BautiLand se ve la skin de tu cuenta de Minecraft con el nick ' + acc.displayName + '. Te abrimos minecraft.net para cambiarla; en unos minutos se actualiza en el server.', 'ok')
+            require('electron').shell.openExternal('https://www.minecraft.net/msaprofile/mygames/editskin')
+            return
+        }
+        if (!pickedFile) return
         if (!acc || acc.type !== 'microsoft') {
             status('Primero entrá con tu cuenta de Microsoft.', 'error')
             return

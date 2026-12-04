@@ -27,7 +27,7 @@
                 <span class="loginErrorSpan" id="loginPasswordError"><%- lang('login.loginPasswordError') %></span>
                 <input id="loginPassword" class="loginField" type="password" placeholder="<%- lang('login.loginPasswordPlaceholder') %>"/>
             </div>
-            <div id="loginOptions">
+            <div id="loginOptions" style="display:none">
                 <span class="loginSpanDim">
                     <a href="<%- lang('login.loginForgotPasswordLink') %>"><%- lang('login.loginForgotPasswordText') %></a>
                 </span>
@@ -53,7 +53,7 @@
                 </div>
             </button>
             <div id="loginDisclaimer">
-                <span class="loginSpanDim" id="loginRegisterSpan">
+                <span class="loginSpanDim" id="loginRegisterSpan" style="display:none">
                     <a href="<%- lang('login.loginNeedAccountLink') %>"><%- lang('login.loginNeedAccountText') %></a>
                 </span>
                 <p class="loginDisclaimerText"><%- lang('login.loginPasswordDisclaimer1') %></p>

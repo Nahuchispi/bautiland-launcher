@@ -149,7 +149,7 @@ function updateSelectedAccount(authUser){
             username = authUser.displayName
         }
         if(authUser.uuid != null){
-            document.getElementById('avatarContainer').style.backgroundImage = `url('https://mc-heads.net/body/${authUser.uuid}/right')`
+            document.getElementById('avatarContainer').style.backgroundImage = `url('https://mc-heads.net/body/${encodeURIComponent(authUser.displayName)}/right')`
         }
     }
     user_text.innerHTML = username
@@ -598,6 +598,17 @@ async function dlAsync(login = true) {
         const authUser = ConfigManager.getSelectedAccount()
         loggerLaunchSuite.info(`Sending selected account (${authUser.displayName}) to ProcessBuilder.`)
         let pb = new ProcessBuilder(serv, versionData, modLoaderData, authUser, remote.app.getVersion())
+        if(authUser.type === 'bautiland') {
+            // Credenciales para el mod BautiAuth (solo la huella de la clave, nunca la clave).
+            try {
+                const fs = require('fs')
+                const cfgDir = path.join(pb.gameDir, 'config')
+                fs.mkdirSync(cfgDir, { recursive: true })
+                fs.writeFileSync(path.join(cfgDir, 'bautiauth-client.json'), JSON.stringify({ name: authUser.displayName, key: authUser.bautiKey }, null, 2))
+            } catch (err) {
+                loggerLaunchSuite.error('No se pudieron escribir las credenciales de BautiAuth', err)
+            }
+        }
         setLaunchDetails(Lang.queryJS('landing.dlAsync.launchingGame'))
 
         // const SERVER_JOINED_REGEX = /\[.+\]: \[CHAT\] [a-zA-Z0-9_]{1,16} joined the game/

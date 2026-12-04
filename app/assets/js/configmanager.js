@@ -337,6 +337,19 @@ exports.updateMojangAuthAccount = function(uuid, accessToken){
  * 
  * @returns {Object} The authenticated account object created by this action.
  */
+exports.addBautiAuthAccount = function(uuid, name, bautiKey){
+    config.selectedAccount = uuid
+    config.authenticationDatabase[uuid] = {
+        type: 'bautiland',
+        accessToken: '0',
+        username: name.trim(),
+        uuid: uuid.trim(),
+        displayName: name.trim(),
+        bautiKey
+    }
+    return config.authenticationDatabase[uuid]
+}
+
 exports.addMojangAuthAccount = function(uuid, accessToken, username, displayName){
     config.selectedAccount = uuid
     config.authenticationDatabase[uuid] = {

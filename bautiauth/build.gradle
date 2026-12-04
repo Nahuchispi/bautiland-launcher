@@ -1,0 +1,24 @@
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'net.minecraftforge.gradle' version '[6.0.16,6.2)'
+}
+
+version = '1.0.0'
+group = 'uy.bautiland'
+base { archivesName = 'bautiauth-1.20.1' }
+
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+}
+
+repositories { }
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.0'
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 17 }
+
+jar.finalizedBy('reobfJar')

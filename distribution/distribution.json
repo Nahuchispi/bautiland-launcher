@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "servers": [
     {
       "id": "BautiLand-1.20.1",
@@ -3061,6 +3061,16 @@
             "MD5": "d3344fcbaead234ddd9a45e18c05efd9",
             "path": "shaderpacks/BSL_v10.1.8.zip"
           }
+        },
+        {
+          "id": "uy.bautiland:bautiauth:1.0.0@jar",
+          "name": "BautiAuth",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 15053,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautiauth-1.20.1-1.0.0.jar",
+            "MD5": "290c335943a2348354c2bfa5164fec7d"
+          }
         }
       ],
       "bautiExtras": [
@@ -3074,6 +3084,20 @@
             "Chocapic13_V9_Ultra.zip",
             "Chocapic13_V9_Extreme.zip"
           ]
+        }
+      ],
+      "bautiCrew": [
+        {
+          "name": "Praisedermine12",
+          "tag": "Dueño y admin"
+        },
+        {
+          "name": "Nahuchispi",
+          "tag": ""
+        },
+        {
+          "name": "Brindon03",
+          "tag": ""
         }
       ]
     }

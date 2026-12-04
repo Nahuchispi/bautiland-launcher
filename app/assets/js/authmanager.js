@@ -139,6 +139,38 @@ function mojangErrorDisplayable(errorCode) {
  * @param {string} password The account password.
  * @returns {Promise.<Object>} Promise which resolves the resolved authenticated account object.
  */
+/**
+ * Cuenta BautiLand (server no premium). No guarda la clave: guarda
+ * SHA-256("bautiland|nick|clave"), que el mod BautiAuth usa para responder
+ * el desafio del server con HMAC.
+ */
+exports.bautiKey = function(name, password) {
+    return require('crypto').createHash('sha256').update('bautiland|' + name.trim().toLowerCase() + '|' + password, 'utf8').digest('base64')
+}
+
+exports.offlineUUID = function(name) {
+    // Mismo UUID que Minecraft le da a un jugador offline: UUID v3 de "OfflinePlayer:<nick>".
+    const h = require('crypto').createHash('md5').update('OfflinePlayer:' + name, 'utf8').digest()
+    h[6] = (h[6] & 0x0f) | 0x30
+    h[8] = (h[8] & 0x3f) | 0x80
+    const x = h.toString('hex')
+    return `${x.slice(0,8)}-${x.slice(8,12)}-${x.slice(12,16)}-${x.slice(16,20)}-${x.slice(20)}`
+}
+
+exports.addBautiAccount = async function(name, password) {
+    name = name.trim()
+    if(!/^[a-zA-Z0-9_]{3,16}$/.test(name)) {
+        return Promise.reject({ title: 'Nick inválido', desc: 'Usá entre 3 y 16 letras, números o guion bajo, igual que tu nick de Minecraft.' })
+    }
+    if(!password || password.length < 4) {
+        return Promise.reject({ title: 'Clave muy corta', desc: 'Poné una clave de al menos 4 caracteres.' })
+    }
+    const uuid = exports.offlineUUID(name)
+    const ret = ConfigManager.addBautiAuthAccount(uuid, name, exports.bautiKey(name, password))
+    ConfigManager.save()
+    return ret
+}
+
 exports.addMojangAccount = async function(username, password) {
     try {
         const response = await MojangRestAPI.authenticate(username, password, ConfigManager.getClientToken())
@@ -276,6 +308,11 @@ exports.addMicrosoftAccount = async function(authCode) {
 exports.removeMojangAccount = async function(uuid){
     try {
         const authAcc = ConfigManager.getAuthAccount(uuid)
+        if(authAcc && authAcc.type === 'bautiland') {
+            ConfigManager.removeAuthAccount(uuid)
+            ConfigManager.save()
+            return Promise.resolve()
+        }
         const response = await MojangRestAPI.invalidate(authAcc.accessToken, ConfigManager.getClientToken())
         if(response.responseStatus === RestResponseStatus.SUCCESS) {
             ConfigManager.removeAuthAccount(uuid)
@@ -416,7 +453,9 @@ async function validateSelectedMicrosoftAccount(){
 exports.validateSelected = async function(){
     const current = ConfigManager.getSelectedAccount()
 
-    if(current.type === 'microsoft') {
+    if(current.type === 'bautiland') {
+        return true
+    } else if(current.type === 'microsoft') {
         return await validateSelectedMicrosoftAccount()
     } else {
         return await validateSelectedMojangAccount()
