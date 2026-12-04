@@ -180,7 +180,7 @@ function estado(pl) {
     return { txt: m.txt, v: Math.min(m.n, Number(d.getInt('sis_p_' + id))), n: m.n, xp: m.xp, done: hechas.indexOf(id) >= 0 }
   })
   let next = 'Rango máximo alcanzado'
-  if (ri + 1 < RANGOS.length) { const n = RANGOS[ri + 1]; next = `Próximo: Rango ${n[1]}  ·  nivel ${lv}/${n[0]}` + (n[3] > 0 ? `  ·  jefes ${j}/${n[3]}` : '') }
+  if (ri + 1 < RANGOS.length) { next = `Próximo: Rango ${RANGOS[ri + 1][1]}  ·  nivel ${lv}/${RANGOS[ri + 1][0]}` + (RANGOS[ri + 1][3] > 0 ? `  ·  jefes ${j}/${RANGOS[ri + 1][3]}` : '') }
   const payload = {
     name: String(pl.username), rank: r[1], rankColor: COLORES[r[1]], level: lv,
     xp: lv >= SIS_MAX_NIVEL ? 1 : Number(d.getInt('sis_xp')), xpReq: lv >= SIS_MAX_NIVEL ? 1 : xpPara(lv),
