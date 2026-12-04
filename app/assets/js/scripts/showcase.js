@@ -58,9 +58,9 @@
     }
 
     let root, nameEl, tagEl, momentEl, barFill, statusEl, pctEl, viewer, timer = null
-    let crew = loadCrew()
+    let crew = shuffle(loadCrew())
     let ambientOn = false
-    let idx = 0
+    let idx = Math.floor(Math.random() * crew.length)
     let visible = false
     let mode = 'boot'
 
@@ -373,7 +373,8 @@
         }))
         if (!clean.length) return
         saveCrew(clean)
-        crew = clean
+        crew = shuffle(clean)
+        idx = Math.floor(Math.random() * crew.length)
     }
 
     window.BautiShowcase = { show, hide, ambient, setProgress, setCrew }

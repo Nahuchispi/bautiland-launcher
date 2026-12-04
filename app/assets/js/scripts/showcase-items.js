@@ -359,23 +359,23 @@
         },
         // Brindon: levanta el tótem para mostrarlo, el pico al hombro
         Miner: {
+            // Brindon03: pico de diamante al hombro en la izquierda, espada de netherite en la derecha
             still: 1.0,
             setup (v, s) {
-                s.r = hand(v.playerObject.skin.rightArm, tag(buildItem(v, 'diamond_pickaxe')), { rx: -Math.PI + 0.3, gx: 3, gy: 3 })
-                s.l = hand(v.playerObject.skin.leftArm, tag(buildItem(v, 'totem')), { gx: 0, gy: 3.6, z: 1.6 })
+                s.l = hand(v.playerObject.skin.leftArm, tag(buildItem(v, 'diamond_pickaxe')), { rx: -Math.PI + 0.3, gx: 3, gy: 3 })
+                s.r = hand(v.playerObject.skin.rightArm, tag(buildItem(v, 'netherite_sword')), { rz: Math.PI / 4 })
             },
             pose (p, t, s) {
                 alive(p, t)
                 const sk = p.skin
-                sk.rightArm.rotation.x = -2.5 + Math.sin(t * 1.6) * 0.05
-                sk.rightArm.rotation.z = -0.35
-                sk.leftArm.rotation.x = -1.9 + Math.sin(t * 1.2) * 0.08
-                sk.leftArm.rotation.z = 0.55
-                aim(s.l, sk.leftArm, 0.15)
-                if (s.l) s.l.rotation.y = Math.sin(t * 1.5) * 0.5
-                sk.head.rotation.y = -0.3 + Math.sin(t * 0.6) * 0.06
+                sk.leftArm.rotation.x = -2.5 + Math.sin(t * 1.6) * 0.05
+                sk.leftArm.rotation.z = 0.35
+                sk.rightArm.rotation.x = -1.1 + Math.sin(t * 1.2) * 0.05
+                sk.rightArm.rotation.z = -0.25
+                aim(s.r, sk.rightArm, 0.55)
+                sk.head.rotation.y = 0.3 + Math.sin(t * 0.6) * 0.06
                 sk.head.rotation.x = -0.18
-                sk.rightLeg.rotation.x = -0.1; sk.leftLeg.rotation.x = 0.12
+                sk.rightLeg.rotation.x = 0.12; sk.leftLeg.rotation.x = -0.1
             }
         },
         // TH3_M0NK3Y: estira la antorcha de redstone hacia adelante para alumbrar la cueva, pólvora en la otra mano
