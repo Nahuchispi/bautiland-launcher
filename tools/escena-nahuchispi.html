@@ -215,6 +215,23 @@ for (const t of trees.slice(2)) if (rnd() < 0.4) burnAround(t.cx, rr(10, t.h), t
 for (let i = 0; i < 26; i++) { const x = Math.round(rr(hx0, hx1)), z = Math.round(rr(hz0, hz1)); if (get(x, HY + HH, z) && !get(x, HY + HH + 1, z)) fires.push([x, HY + HH + 1, z]) }
 for (let i = 0; i < 70; i++) { const x = Math.round(rr(-45, 45)), z = Math.round(rr(-30, 22)); fires.push([x, 1, z]) }
 
+
+// MÁS FUEGO: llamas pegadas a las paredes de la casa, techo, copas y tronco
+for (let i = 0; i < 140; i++) {
+  const side = Math.floor(rnd() * 3)
+  const y = Math.round(rr(HY + 1, HY + HH + 1))
+  if (side === 0) { const x = Math.round(rr(hx0, hx1)); if (!(get(x, y, hz1) === 'glass')) { fires.push([x, y - 0.6, hz1 + 0.35]); if (rnd() < 0.35) set(x, y, hz1, 'charred') } }
+  else if (side === 1) fires.push([hx0 - 0.35, y - 0.6, Math.round(rr(hz0, hz1))])
+  else fires.push([hx1 + 0.35, y - 0.6, Math.round(rr(hz0, hz1))])
+}
+for (let x = hx0; x <= hx1; x++) for (let z = hz0; z <= hz1; z++) if (rnd() < 0.55 && get(x, HY + HH, z) && !get(x, HY + HH + 1, z)) fires.push([x, HY + HH + 1, z])
+for (let i = 0; i < 22; i++) { const x = Math.round(rr(hx0, hx1)), z = Math.round(rr(hz0, hz1)); del(x, HY + HH, z) } // techo roto
+burnAround(0, MAIN.h - 10, 0, 14, 420)
+burnAround(-10, MAIN.h - 14, 8, 9, 200)
+burnAround(10, MAIN.h - 14, 8, 9, 200)
+for (let y = 2; y < HY; y += 2) if (rnd() < 0.6) fires.push([rr(-1.4, 1.4), y, 2.35])
+for (let i = 0; i < 120; i++) { const x = Math.round(rr(-40, 40)), z = Math.round(rr(-20, 25)); fires.push([x, 1, z]) }
+
 // suelo de pasto rojo
 const GROUND = 1
 for (let x = -170; x <= 170; x++) for (let z = -200; z <= 60; z++) set(x, 0, z, 'grass')
@@ -319,11 +336,11 @@ for (const [t, list] of Object.entries(groups)) {
     const mine = fires.filter((_, i) => i % 3 === fi)
     const im = new THREE.InstancedMesh(pl, mat, mine.length * 2)
     let j = 0
-    for (const [x, y, z] of mine) for (const r of [Math.PI / 4, -Math.PI / 4]) { dummy.position.set(x + 0.5, y + 0.9, z + 0.5); dummy.rotation.set(0, r, 0); dummy.scale.set(1, 1, 1); dummy.updateMatrix(); im.setMatrixAt(j++, dummy.matrix) }
+    for (const [x, y, z] of mine) for (const r of [Math.PI / 4, -Math.PI / 4]) { dummy.position.set(x + 0.5, y + 1.4, z + 0.5); dummy.rotation.set(0, r, 0); dummy.scale.set(1.6, 1.6, 1.6); dummy.updateMatrix(); im.setMatrixAt(j++, dummy.matrix) }
     scene.add(im)
   }
   // luz del fuego
-  const lights = [[hx1, HY + 7, hz1 + 1], [hx0, HY + 4, hz1 + 1], [0, HY + HH + 2, 2], [0, MAIN.h - 6, 6], [-26, 45, 8], [0, 3, 10], [-15, 3, 12], [16, 3, 8]]
+  const lights = [[-6, HY + 4, hz1 + 2], [6, HY + 6, hz1 + 2], [0, MAIN.h - 12, 8], [-10, MAIN.h - 16, 10], [10, MAIN.h - 16, 10], [hx1, HY + 7, hz1 + 1], [hx0, HY + 4, hz1 + 1], [0, HY + HH + 2, 2], [0, MAIN.h - 6, 6], [-26, 45, 8], [0, 3, 10], [-15, 3, 12], [16, 3, 8]]
   for (const [x, y, z] of lights) { const l = new THREE.PointLight('#ff7a22', 90, 30, 1.6); l.position.set(x, y, z); scene.add(l) }
   // luz cálida adentro de la casa (se ve por la ventana)
   const inl = new THREE.PointLight('#ffc070', 120, 22, 1.5); inl.position.set(0, HY + 4, 5); scene.add(inl)
@@ -336,7 +353,7 @@ for (const [t, list] of Object.entries(groups)) {
   const t = new THREE.CanvasTexture(c)
   const mat = new THREE.SpriteMaterial({ map: t, depthWrite: false, fog: true })
   const src = [[hx1, HY + HH + 1, hz1], [0, MAIN.h - 4, 0], [-26, 50, 6], [hx0, HY + 4, hz1]]
-  for (const [x, y, z] of src) for (let i = 0; i < 14; i++) {
+  for (const [x, y, z] of src.concat([[-6, HY + HH + 1, 4], [6, HY + HH + 1, -2], [10, MAIN.h - 8, 6]])) for (let i = 0; i < 14; i++) {
     const s = new THREE.Sprite(mat); const k = i / 14
     s.position.set(x + rr(-2, 2) + k * 10, y + k * 26, z + rr(-2, 2)); s.scale.setScalar(5 + k * 16)
     scene.add(s)

@@ -8,7 +8,7 @@
 (function () {
     const DEFAULT_CREW = [
         { name: 'Praisedermine12', tag: 'Due\u00f1o y admin', pose: 'Boss', color: '#39d353', chat: '/gamemode creative' },
-        { name: 'Nahuchispi', tag: '', pose: 'Pointer', color: '#4fc3f7' },
+        { name: 'Nahuchispi', tag: '', pose: 'Pointer', color: '#ffa62b' },
         { name: 'Brindon03', tag: '', pose: 'Miner', color: '#9e9e9e' },
         { name: '_franco1891', tag: '', pose: 'Sparks', color: '#111111' },
         { name: 'TH3_M0NK3Y', tag: '', pose: 'Explorer', color: '#8b5a2b' },
