@@ -365,16 +365,17 @@
 
     // Integrante logueado (nick de la cuenta seleccionada)
     let meName = ''
+    // Inicio: un integrante al azar cada vez que se abre el launcher (queda fijo mientras esta abierto)
+    let homeName = ''
     function meIndex () {
-        if (!meName) return -1
-        const n = meName.toLowerCase()
-        return crew.findIndex(m => m.name.toLowerCase() === n)
+        if (!crew.length) return -1
+        let i = homeName ? crew.findIndex(m => m.name === homeName) : -1
+        if (i < 0) { i = Math.floor(Math.random() * crew.length); homeName = crew[i].name }
+        return i
     }
     function setMe (nick) {
         const next = typeof nick === 'string' ? nick : ''
-        if (next === meName) return
         meName = next
-        if (visible && mode === 'ambient') { const was = mode; mode = ''; visible = true; show(was) }
     }
 
     // Fondo del inicio: las mismas fotos, mas tenues y lentas, detras de la UI.
