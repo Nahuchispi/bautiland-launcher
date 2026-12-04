@@ -1,6 +1,6 @@
 // BautiLand: preset de teclas sin choques (se aplica UNA vez por version del preset; despues cada uno cambia lo que quiera)
 // y tecla J -> Ventana del Sistema.
-const PRESET_VERSION = 2
+const PRESET_VERSION = 3
 const PRESET = {
   // Shaders: a teclas escondidas del teclado numerico (o desde Opciones > Video > Shaders)
   'iris.keybind.reload': 'key.keyboard.keypad.7',
@@ -39,9 +39,8 @@ const PRESET = {
   // Chat en T (TaCZ tenia Alt+T para su menu y se pisaba)
   'key.chat': 'key.keyboard.t',
   'key.tacz.open_config.desc': 'key.keyboard.unknown',
-  // Sistema y arbol de mejoras
+  // Ventana del Sistema
   'Ventana del Sistema': 'key.keyboard.j',
-  'key.puffish_skills.open': 'key.keyboard.k',
 }
 
 let bautiPresetHecho = false
@@ -53,12 +52,12 @@ function bautiAplicarPreset() {
   const IC = Java.loadClass('com.mojang.blaze3d.platform.InputConstants')
   const KM = Java.loadClass('net.minecraft.client.KeyMapping')
   const KMod = Java.loadClass('net.minecraftforge.client.settings.KeyModifier')
-  let n = 0
-  for (const km of Client.options.keyMappings) {
-    const v = PRESET[String(km.getName())]
-    if (v === undefined) continue
-    const p = v.split(':')
-    km.setKeyModifierAndCode(KMod.valueOf(p.length > 1 ? p[1] : 'NONE'), IC.getKey(p[0]))
+  let n = 0, val = null, partes = null, maps = Client.options.keyMappings
+  for (let i = 0; i < maps.length; i++) {
+    val = PRESET[String(maps[i].getName())]
+    if (val === undefined) continue
+    partes = val.split(':')
+    maps[i].setKeyModifierAndCode(KMod.valueOf(partes.length > 1 ? partes[1] : 'NONE'), IC.getKey(partes[0]))
     n++
   }
   KM.resetMapping()

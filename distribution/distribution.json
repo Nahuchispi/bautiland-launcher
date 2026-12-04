@@ -6,7 +6,7 @@
       "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -524,9 +524,9 @@
           "name": "BautiLand Sistema",
           "type": "ForgeMod",
           "artifact": {
-            "size": 10606,
+            "size": 10500,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautisistema-1.20.1-1.0.0.jar",
-            "MD5": "8c886525c8b44b98e10a5bf2b717a0d4"
+            "MD5": "1cba1185f86df9adb82e3a7257baf5da"
           }
         },
         {
@@ -1247,16 +1247,6 @@
             "size": 237960,
             "url": "https://cdn.modrinth.com/data/FCFcFw09/versions/dnlo4pH7/puffish_attributes-0.8.4-1.20-forge.jar",
             "MD5": "812cdbe7117e6a522ecbd1454c80a682"
-          }
-        },
-        {
-          "id": "net.puffish.skillsmod.main:puffish_skills:0.19.2@jar",
-          "name": "Pufferfish's Skills",
-          "type": "ForgeMod",
-          "artifact": {
-            "size": 646512,
-            "url": "https://cdn.modrinth.com/data/hqQqvaa4/versions/zfbPzmtb/puffish_skills-0.19.2-1.20-forge.jar",
-            "MD5": "cb96a929d147a63c7e63be1be1fcacad"
           }
         },
         {
@@ -3333,76 +3323,10 @@
           "name": "teclas.js",
           "type": "File",
           "artifact": {
-            "size": 4255,
+            "size": 4280,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/client_scripts/teclas.js",
-            "MD5": "1ce549b9aba5732b86852b6cf39b4869",
+            "MD5": "e49f56d0f21ea0ddb73bf7aa832eb1c9",
             "path": "kubejs/client_scripts/teclas.js"
-          }
-        },
-        {
-          "id": "category.json",
-          "name": "category.json",
-          "type": "File",
-          "artifact": {
-            "size": 181,
-            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/data/puffish_skills/puffish_skills/categories/oficios/category.json",
-            "MD5": "1dca98aba1a83552799b7081906a2242",
-            "path": "kubejs/data/puffish_skills/puffish_skills/categories/oficios/category.json"
-          }
-        },
-        {
-          "id": "connections.json",
-          "name": "connections.json",
-          "type": "File",
-          "artifact": {
-            "size": 1283,
-            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/data/puffish_skills/puffish_skills/categories/oficios/connections.json",
-            "MD5": "edf5f84f8b65d364972cd7e2ceb20831",
-            "path": "kubejs/data/puffish_skills/puffish_skills/categories/oficios/connections.json"
-          }
-        },
-        {
-          "id": "definitions.json",
-          "name": "definitions.json",
-          "type": "File",
-          "artifact": {
-            "size": 6165,
-            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/data/puffish_skills/puffish_skills/categories/oficios/definitions.json",
-            "MD5": "0f4307285d8796c57b4d0ffe3407b659",
-            "path": "kubejs/data/puffish_skills/puffish_skills/categories/oficios/definitions.json"
-          }
-        },
-        {
-          "id": "experience.json",
-          "name": "experience.json",
-          "type": "File",
-          "artifact": {
-            "size": 1558,
-            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/data/puffish_skills/puffish_skills/categories/oficios/experience.json",
-            "MD5": "cdbdc112f1890829051b47e82c596142",
-            "path": "kubejs/data/puffish_skills/puffish_skills/categories/oficios/experience.json"
-          }
-        },
-        {
-          "id": "skills.json",
-          "name": "skills.json",
-          "type": "File",
-          "artifact": {
-            "size": 2800,
-            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/data/puffish_skills/puffish_skills/categories/oficios/skills.json",
-            "MD5": "3085a35c91d8630eab06e9207ad038cb",
-            "path": "kubejs/data/puffish_skills/puffish_skills/categories/oficios/skills.json"
-          }
-        },
-        {
-          "id": "config.json",
-          "name": "config.json",
-          "type": "File",
-          "artifact": {
-            "size": 50,
-            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/data/puffish_skills/puffish_skills/config.json",
-            "MD5": "cd1cdb9884bdcb724cf8367804b4f325",
-            "path": "kubejs/data/puffish_skills/puffish_skills/config.json"
           }
         },
         {
@@ -3454,9 +3378,9 @@
           "name": "sistema.js",
           "type": "File",
           "artifact": {
-            "size": 12894,
+            "size": 15916,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/server_scripts/sistema.js",
-            "MD5": "f4d3afbc9ae76ba93ed28720f29c0f7a",
+            "MD5": "5861fe38ec2f7d1dcb6b4873514986fe",
             "path": "kubejs/server_scripts/sistema.js"
           }
         },
@@ -3498,9 +3422,9 @@
           "name": "teclas.js",
           "type": "File",
           "artifact": {
-            "size": 424,
+            "size": 476,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/startup_scripts/teclas.js",
-            "MD5": "2248d32251d5f055c6e3e76afd83796b",
+            "MD5": "ac4f14823d35c58196e4c86289524394",
             "path": "kubejs/startup_scripts/teclas.js"
           }
         },
