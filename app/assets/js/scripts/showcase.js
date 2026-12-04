@@ -293,6 +293,8 @@
         const rimg = root.querySelector('.bsRender')
         const useRender = !!m.render
         root.toggleAttribute('data-render', useRender)
+        // Con render PNG no hace falta el skin 3D: se pausa el WebGL (ahorra mucha CPU/GPU)
+        if (viewer) viewer.renderPaused = useRender
         if (useRender) {
             const local = 'assets/images/crew/' + m.name + '.png'
             let tries = 0
@@ -301,7 +303,7 @@
                 dlog('render no cargo (' + tries + '): ' + rimg.src)
                 if (tries === 1) rimg.src = m.render + (m.render.includes('?') ? '&' : '?') + 'r=' + Date.now()
                 else if (tries === 2 && rimg.src.indexOf(local) < 0) rimg.src = local
-                else root.removeAttribute('data-render')
+                else { root.removeAttribute('data-render'); if (viewer && visible) viewer.renderPaused = false }
             }
             rimg.src = m.render
             const nx = crew[(i + 1) % crew.length]
@@ -350,7 +352,7 @@
         if (!visible) shownAt = Date.now()
         visible = true
         root.classList.add('bsVisible')
-        if (viewer) viewer.renderPaused = false
+        if (viewer) viewer.renderPaused = root.hasAttribute('data-render')
         clearInterval(timer)
         const me = mode === 'ambient' ? meIndex() : -1
         root.toggleAttribute('data-me', me >= 0)
