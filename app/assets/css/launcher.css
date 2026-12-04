@@ -4212,3 +4212,7 @@ body {
 #bautiShowcase[data-mode="ambient"] { --charx: 70% !important; }
 #bautiShowcase[data-mode="ambient"] .bsChar { opacity: 0.6; transform: translateX(-50%) scale(0.85); transform-origin: 50% 100%; }
 #bautiShowcase[data-mode="ambient"] .bsGlow { opacity: 0.45; }
+
+/* Color de integrante oscuro (negro): sombra en vez de luz */
+#bautiShowcase[data-dark] .bsGlow { mix-blend-mode: multiply; opacity: 0.85; }
+#bautiShowcase[data-dark][data-mode="ambient"] .bsGlow { opacity: 0.6; }

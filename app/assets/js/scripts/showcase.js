@@ -7,14 +7,16 @@
  */
 (function () {
     const DEFAULT_CREW = [
-        { name: 'Praisedermine12', tag: 'Due\u00f1o y admin', pose: 'Hero', color: '#f5b700' },
-        { name: 'Nahuchispi', tag: '', pose: 'Pointing', color: '#39d353' },
-        { name: 'Brindon03', tag: '', pose: 'Sword', color: '#3aa0ff' },
-        { name: '_franco1891', tag: '', pose: 'Wave', color: '#ff4f6d' }
+        { name: 'Praisedermine12', tag: 'Due\u00f1o y admin', pose: 'Hero', color: '#39d353' },
+        { name: 'Nahuchispi', tag: '', pose: 'Pointing', color: '#4fc3f7' },
+        { name: 'Brindon03', tag: '', pose: 'Sword', color: '#9e9e9e' },
+        { name: '_franco1891', tag: '', pose: 'Wave', color: '#111111' }
     ]
     // Si un integrante no tiene pose/color propio, se le asigna uno fijo segun su nick (no al azar).
     const POSE_LIST = ['Hero', 'Pointing', 'Sword', 'Wave', 'Idle', 'Crouch']
     const COLOR_LIST = ['#f5b700', '#39d353', '#3aa0ff', '#ff4f6d', '#b05cff', '#1fd1c1', '#ff8a3d']
+    // Colores oscuros (ej. negro) no se ven con 'screen': se marcan para que el CSS los pinte como sombra.
+    function isDarkColor (c) { let h = c.replace('#', ''); if (h.length === 3) h = h.split('').map(x => x + x).join(''); const r = parseInt(h.substr(0, 2), 16), g = parseInt(h.substr(2, 2), 16), b = parseInt(h.substr(4, 2), 16); return (0.299 * r + 0.587 * g + 0.114 * b) < 60 }
     function hashName (n) { let h = 0; for (const ch of String(n).toLowerCase()) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h }
     function poseOf (m) { return m.pose || POSE_LIST[hashName(m.name) % POSE_LIST.length] }
     function colorOf (m) { return /^#[0-9a-f]{3,8}$/i.test(m.color || '') ? m.color : COLOR_LIST[hashName(m.name) % COLOR_LIST.length] }
@@ -213,6 +215,7 @@
         root.style.setProperty('--sunx', left ? '70%' : '28%')
         root.style.setProperty('--pan', left ? '1.5%' : '-1.5%')
         root.style.setProperty('--mc', colorOf(m))
+        root.toggleAttribute('data-dark', isDarkColor(colorOf(m)))
         root.classList.remove('bsIn')
         void root.offsetWidth
         nameEl.textContent = m.name
