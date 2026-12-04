@@ -1,0 +1,203 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three'
+const W = 1920, H = 1080
+let seed = 4242
+const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646 }
+const rr = (a, b) => a + rnd() * (b - a)
+const px = (g, x, y, c) => { g.fillStyle = c; g.fillRect(x, y, 1, 1) }
+const pick = a => a[Math.floor(rnd() * a.length)]
+function tex (draw, w = 16, h = 16) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h
+  const g = c.getContext('2d'); draw(g)
+  const t = new THREE.CanvasTexture(c)
+  t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestMipmapNearestFilter; t.colorSpace = THREE.SRGBColorSpace
+  return t
+}
+function noise (g, cols, w = 16, h = 16) { for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) px(g, x, y, pick(cols)) }
+
+const T = {}
+T.planks = tex(g => { noise(g, ['#b8945f', '#a8864f', '#c29f68', '#9c7b47']); g.fillStyle = '#6f5531'; for (const y of [3, 7, 11, 15]) g.fillRect(0, y, 16, 1); for (const [x, y] of [[5, 0], [12, 4], [3, 8], [9, 12]]) g.fillRect(x, y, 1, 3) })
+T.spruce = tex(g => { noise(g, ['#7a5a36', '#6b4e2e', '#82623c']); g.fillStyle = '#4a3420'; for (const y of [3, 7, 11, 15]) g.fillRect(0, y, 16, 1) })
+T.log = tex(g => { noise(g, ['#6b5233', '#5c452a', '#76593a']); g.fillStyle = '#463420'; for (const x of [2, 6, 11, 14]) g.fillRect(x, 0, 1, 16) })
+T.logTop = tex(g => { noise(g, ['#6b5233']); g.fillStyle = '#b8945f'; g.fillRect(1, 1, 14, 14); g.fillStyle = '#9c7b47'; g.fillRect(4, 4, 8, 8); g.fillStyle = '#b8945f'; g.fillRect(6, 6, 4, 4) })
+T.cobble = tex(g => { noise(g, ['#7f7f7f', '#6a6a6a', '#959595', '#5a5a5a']) })
+T.dirt = tex(g => noise(g, ['#8a5e3c', '#79522f', '#96694a', '#6b4828']))
+T.grassTop = tex(g => noise(g, ['#6aa83a', '#5c9a30', '#79b845', '#4f8a28']))
+T.grassSide = tex(g => { noise(g, ['#8a5e3c', '#79522f', '#96694a']); for (let x = 0; x < 16; x++) { const d = 2 + Math.floor(rnd() * 3); for (let y = 0; y < d; y++) px(g, x, y, pick(['#6aa83a', '#5c9a30', '#79b845'])) } })
+T.leaves = tex(g => { g.clearRect(0, 0, 16, 16); for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) if (rnd() > 0.15) px(g, x, y, pick(['#3f7a22', '#4a8a2a', '#356b1c', '#58a034'])) })
+T.glass = tex(g => { g.fillStyle = 'rgba(220,240,250,0.12)'; g.fillRect(0, 0, 16, 16); g.fillStyle = '#e8f6fb'; g.fillRect(0, 0, 16, 1); g.fillRect(0, 15, 16, 1); g.fillRect(0, 0, 1, 16); g.fillRect(15, 0, 1, 16); px(g, 4, 4, '#fff'); px(g, 5, 5, '#fff') })
+// bloques de trabajo (versiones simples)
+T.composter = tex(g => { noise(g, ['#8a6a3a']); g.fillStyle = '#5a4122'; g.fillRect(0, 0, 16, 2); g.fillRect(0, 7, 16, 2); g.fillRect(0, 14, 16, 2) })
+T.barrel = tex(g => { noise(g, ['#7a5a32', '#6b4e2a']); g.fillStyle = '#3a3a3a'; g.fillRect(0, 2, 16, 2); g.fillRect(0, 12, 16, 2) })
+T.smoker = tex(g => { noise(g, ['#5a5a5a', '#4a4a4a']); g.fillStyle = '#2a2a2a'; g.fillRect(3, 7, 10, 7); g.fillStyle = '#ff9a2a'; g.fillRect(4, 11, 8, 2) })
+T.blast = tex(g => { noise(g, ['#6a6a70', '#5a5a60']); g.fillStyle = '#222'; g.fillRect(3, 6, 10, 8); g.fillStyle = '#ff7a1a'; g.fillRect(4, 11, 8, 2) })
+T.carto = tex(g => { noise(g, ['#7a5a32']); g.fillStyle = '#e8dcb0'; g.fillRect(1, 1, 14, 14); g.fillStyle = '#5a8a4a'; g.fillRect(4, 4, 5, 4); g.fillStyle = '#4a6ab0'; g.fillRect(8, 8, 5, 4) })
+T.fletch = tex(g => { noise(g, ['#d8c48c']); g.fillStyle = '#8a6a3a'; g.fillRect(0, 12, 16, 4); g.fillStyle = '#e8e8e8'; g.fillRect(4, 3, 2, 6); g.fillRect(9, 3, 2, 6) })
+T.lectern = tex(g => { noise(g, ['#9c7b47', '#8a6a3a']); g.fillStyle = '#5a3a1a'; g.fillRect(2, 2, 12, 5); g.fillStyle = '#f2e8c8'; g.fillRect(3, 3, 10, 3) })
+T.torch = tex(g => { g.clearRect(0, 0, 16, 16); g.fillStyle = '#6b4a2a'; g.fillRect(7, 6, 2, 10); g.fillStyle = '#ffd34a'; g.fillRect(7, 4, 2, 2); g.fillStyle = '#ff8a1a'; g.fillRect(7, 5, 2, 1) })
+
+// ---------- mundo ----------
+const world = new Map()
+const k = (x, y, z) => x + ',' + y + ',' + z
+const set = (x, y, z, t) => world.set(k(x, y, z), t)
+const get = (x, y, z) => world.get(k(x, y, z))
+const del = (x, y, z) => world.delete(k(x, y, z))
+
+// Trading hall crotísimo: 7 celdas de 1 de ancho, pared de madera atrás, paredes entre celdas,
+// techo desparejo, bloque de trabajo adelante de cada aldeano. Hecho a las apuradas.
+const N = 7
+const X0 = -Math.floor((N * 2 + 1) / 2) // celdas separadas por paredes de 1
+const stations = ['composter', 'lectern', 'barrel', 'smoker', 'carto', 'fletch', 'blast']
+const villagers = []
+for (let i = 0; i <= N; i++) { // paredes divisorias (madera mezclada, a las apuradas)
+  const x = X0 + i * 2
+  for (let y = 1; y <= 3; y++) for (let z = 0; z <= 2; z++) {
+    if (z === 2 && y === 3 && rnd() < 0.5) continue
+    set(x, y, z, (i === 0 || i === N) ? (rnd() < 0.7 ? 'log' : 'planks') : (rnd() < 0.82 ? 'planks' : (rnd() < 0.5 ? 'spruce' : 'cobble')))
+  }
+}
+for (let x = X0; x <= X0 + N * 2; x++) { // pared de atrás y piso
+  for (let y = 1; y <= 3; y++) set(x, y, 0, rnd() < 0.85 ? 'planks' : (rnd() < 0.5 ? 'spruce' : 'dirt'))
+  set(x, 0, 1, 'planks'); set(x, 0, 2, rnd() < 0.8 ? 'planks' : 'cobble')
+}
+for (let i = 0; i < N; i++) { // celdas
+  const x = X0 + 1 + i * 2
+  villagers.push([x + 0.5, 1, 1.5])
+  set(x, 1, 2, stations[i]) // bloque de trabajo adelante (encierra al aldeano)
+  set(x, 3, 2, rnd() < 0.5 ? 'planks' : 'glass')
+}
+// techo desparejo: losas tiradas, faltan algunas
+for (let x = X0 - 1; x <= X0 + N * 2 + 1; x++) for (let z = -1; z <= 3; z++) {
+  if (rnd() < 0.12) continue
+  set(x, 4, z, rnd() < 0.85 ? 'planks' : 'spruce')
+}
+for (let i = 0; i < 6; i++) set(Math.round(rr(X0, X0 + N * 2)), 5, Math.round(rr(-1, 3)), 'planks') // bloques sueltos arriba
+set(X0 - 1, 1, 3, 'dirt'); set(X0 - 1, 2, 3, 'dirt') // pilar de tierra que quedó
+set(X0 + N * 2 + 2, 1, 2, 'cobble')
+// antorchas mal puestas
+const torches = [[X0 + 2, 3, 3], [X0 + 8, 3, 3], [X0 + 13, 2, 3]]
+
+// árboles
+function oak (cx, cz, h) {
+  for (let y = 1; y <= h; y++) set(cx, y, cz, 'log')
+  for (let y = h - 2; y <= h + 1; y++) for (let x = -2; x <= 2; x++) for (let z = -2; z <= 2; z++) {
+    const r = y >= h ? 1 : 2
+    if (Math.abs(x) > r || Math.abs(z) > r) continue
+    if (Math.abs(x) === r && Math.abs(z) === r && rnd() < 0.6) continue
+    if (!get(cx + x, y, cz + z)) set(cx + x, y, cz + z, 'leaves')
+  }
+}
+for (const [x, z] of [[-26, -10], [24, -14], [-40, -30], [38, -28], [12, -36], [-14, -40], [52, -10], [-55, -14], [30, 8], [-32, 6]]) oak(x, z, 4 + Math.floor(rnd() * 3))
+
+// ---------- render ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })
+renderer.setSize(W, H); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1
+renderer.outputColorSpace = THREE.SRGBColorSpace
+document.body.appendChild(renderer.domElement)
+const scene = new THREE.Scene()
+// cielo azul con degradé
+{
+  const c = document.createElement('canvas'); c.width = 2; c.height = 256; const g = c.getContext('2d')
+  const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#3d86e0'); gr.addColorStop(0.6, '#79b6f2'); gr.addColorStop(1, '#bfe0fa')
+  g.fillStyle = gr; g.fillRect(0, 0, 2, 256)
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; scene.background = t
+}
+scene.fog = new THREE.Fog('#bfe0fa', 45, 140)
+const cam = new THREE.PerspectiveCamera(38, W / H, 0.1, 500)
+cam.position.set(5, 5.5, 29)
+cam.lookAt(0, 3.2, 0)
+scene.add(new THREE.HemisphereLight('#d8ecff', '#5a7a32', 1.2))
+const sun = new THREE.DirectionalLight('#fff4dc', 2.6)
+sun.position.set(30, 50, 40); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096)
+Object.assign(sun.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, near: 1, far: 200 }); sun.shadow.bias = -0.0004
+scene.add(sun)
+{ const f = new THREE.DirectionalLight('#ffe8d0', 0.9); f.position.set(0, 3, 30); scene.add(f) }
+
+// nubes de Minecraft
+{
+  const mat = new THREE.MeshLambertMaterial({ color: '#ffffff', transparent: true, opacity: 0.92 })
+  for (let i = 0; i < 26; i++) {
+    const w = rr(8, 22), d = rr(6, 14)
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, 2, d), mat)
+    m.position.set(rr(-90, 90), rr(34, 44), rr(-120, -20)); scene.add(m)
+  }
+}
+const M = {
+  planks: T.planks, spruce: T.spruce, cobble: T.cobble, dirt: T.dirt, leaves: T.leaves, glass: T.glass,
+  log: [T.log, T.log, T.logTop, T.logTop, T.log, T.log],
+  composter: [T.composter, T.composter, T.dirt, T.composter, T.composter, T.composter],
+  barrel: [T.barrel, T.barrel, T.logTop, T.logTop, T.barrel, T.barrel],
+  smoker: [T.cobble, T.cobble, T.cobble, T.cobble, T.smoker, T.cobble],
+  blast: [T.cobble, T.cobble, T.cobble, T.cobble, T.blast, T.cobble],
+  carto: [T.spruce, T.spruce, T.carto, T.spruce, T.spruce, T.spruce],
+  fletch: [T.planks, T.planks, T.fletch, T.planks, T.fletch, T.fletch],
+  lectern: [T.planks, T.planks, T.lectern, T.planks, T.planks, T.planks]
+}
+function mk (t, key) {
+  const o = { map: t, roughness: 0.95 }
+  if (key === 'leaves') { o.alphaTest = 0.5; o.side = THREE.DoubleSide }
+  if (key === 'glass') { o.transparent = true; o.depthWrite = false }
+  return new THREE.MeshStandardMaterial(o)
+}
+const box = new THREE.BoxGeometry(1, 1, 1); const d = new THREE.Object3D()
+const groups = {}
+for (const [kk, t] of world) (groups[t] = groups[t] || []).push(kk.split(',').map(Number))
+for (const [t, list] of Object.entries(groups)) {
+  const m = M[t]; const mat = Array.isArray(m) ? m.map(x => mk(x, t)) : mk(m, t)
+  const im = new THREE.InstancedMesh(box, mat, list.length)
+  list.forEach(([x, y, z], i) => { d.position.set(x + 0.5, y + 0.5, z + 0.5); d.updateMatrix(); im.setMatrixAt(i, d.matrix) })
+  im.castShadow = t !== 'glass'; im.receiveShadow = true; scene.add(im)
+}
+// pasto
+{
+  const mats = [T.grassSide, T.grassSide, T.grassTop, T.dirt, T.grassSide, T.grassSide].map(x => mk(x, 'g'))
+  const cells = []; for (let x = -90; x <= 90; x++) for (let z = -130; z <= 25; z++) if (!(get(x, 0, z))) cells.push([x, z])
+  const im = new THREE.InstancedMesh(box, mats, cells.length)
+  cells.forEach(([x, z], i) => { d.position.set(x + 0.5, 0.5, z + 0.5); d.updateMatrix(); im.setMatrixAt(i, d.matrix) })
+  im.receiveShadow = true; scene.add(im)
+  // pastito
+  const c = document.createElement('canvas'); c.width = c.height = 16; const g = c.getContext('2d')
+  for (let x = 1; x < 15; x += 2) { const h = 4 + Math.floor(rnd() * 9); for (let y = 0; y < h; y++) px(g, x, 15 - y, pick(['#6aa83a', '#5c9a30', '#79b845'])) }
+  const t = new THREE.CanvasTexture(c); t.magFilter = THREE.NearestFilter; t.colorSpace = THREE.SRGBColorSpace
+  const gm = new THREE.MeshStandardMaterial({ map: t, alphaTest: 0.5, side: THREE.DoubleSide })
+  const pim = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), gm, 6000); let j = 0
+  for (let i = 0; i < 1400; i++) { const x = Math.floor(rr(-40, 40)), z = Math.floor(rr(-40, 14)); if (get(x, 1, z) || (z >= -1 && z <= 3 && x >= X0 - 1 && x <= X0 + N * 2 + 1)) continue; for (const r of [Math.PI / 4, -Math.PI / 4]) { d.position.set(x + 0.5, 1.5, z + 0.5); d.rotation.set(0, r, 0); d.updateMatrix(); pim.setMatrixAt(j++, d.matrix) } }
+  pim.count = j; scene.add(pim)
+  d.rotation.set(0, 0, 0)
+}
+// antorchas
+{
+  const mat = new THREE.MeshBasicMaterial({ map: T.torch, alphaTest: 0.5, side: THREE.DoubleSide })
+  for (const [x, y, z] of torches) for (const r of [Math.PI / 4, -Math.PI / 4]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat); m.position.set(x + 0.5, y + 0.5, z + 0.3); m.rotation.y = r; scene.add(m) }
+}
+// aldeanos (figura de bloques: cabeza grande, nariz, túnica, brazos cruzados)
+function villager (x, y, z, robe, yaw) {
+  const g = new THREE.Group()
+  const S = 1 / 16
+  const skin = new THREE.MeshStandardMaterial({ color: '#d9a27e', roughness: 0.9 })
+  const robeM = new THREE.MeshStandardMaterial({ color: robe, roughness: 0.95 })
+  const dark = new THREE.MeshStandardMaterial({ color: '#4a3020', roughness: 0.9 })
+  const add = (w, h, dd, px_, py, pz, m) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w * S, h * S, dd * S), m); b.position.set(px_ * S, py * S, pz * S); b.castShadow = true; b.receiveShadow = true; g.add(b); return b }
+  add(8, 18, 6, 0, 9, 0, robeM) // cuerpo/túnica
+  add(8, 10, 8, 0, 23, 0, skin) // cabeza
+  add(2, 4, 2, 0, 21, 5, skin) // nariz
+  add(8, 1, 1, 0, 25.5, 4.2, dark) // ceja
+  add(2, 1, 0.5, -2, 24, 4.1, new THREE.MeshStandardMaterial({ color: '#2a7a3a' })) // ojos
+  add(2, 1, 0.5, 2, 24, 4.1, new THREE.MeshStandardMaterial({ color: '#2a7a3a' }))
+  const arms = add(12, 4, 4, 0, 13, 4.5, robeM); arms.rotation.x = -0.6 // brazos cruzados
+  add(4, 4, 4.2, 0, 13, 4.6, skin).rotation.x = -0.6
+  g.position.set(x, y, z); g.rotation.y = yaw
+  scene.add(g)
+}
+const robes = ['#6b8f3a', '#f0f0f0', '#5a4a3a', '#c2a46a', '#e8e2d0', '#7a5a3a', '#4a4a52']
+villagers.forEach(([x, y, z], i) => villager(x, y, z, robes[i], rr(-0.3, 0.3)))
+
+renderer.render(scene, cam)
+window.__done = true
+</script></body></html>
