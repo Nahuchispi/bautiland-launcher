@@ -4216,3 +4216,16 @@ body {
 /* Color de integrante oscuro (negro): sombra en vez de luz */
 #bautiShowcase[data-dark] .bsGlow { mix-blend-mode: multiply; opacity: 0.85; }
 #bautiShowcase[data-dark][data-mode="ambient"] .bsGlow { opacity: 0.6; }
+
+/* Estilo GTA 6: la foto de fondo se pinta entera con el color del integrante */
+#bautiShowcase .bsImg { filter: grayscale(1) contrast(0.85) brightness(1.7); }
+#bautiShowcase .bsGlow { background: var(--mc, #39d353); mix-blend-mode: color; opacity: 0.9; transition: background 1.2s ease; }
+#bautiShowcase .bsGlow::after { content: ''; position: absolute; inset: 0; background: inherit; mix-blend-mode: screen; opacity: 0.25; }
+#bautiShowcase[data-mode="ambient"] .bsGlow { opacity: 0.9; }
+/* Negro: blanco y negro oscuro */
+#bautiShowcase[data-dark] .bsImg { filter: grayscale(1) contrast(1.15) brightness(1.05); }
+#bautiShowcase[data-dark] .bsGlow, #bautiShowcase[data-dark][data-mode="ambient"] .bsGlow { background: #1a1a22; mix-blend-mode: multiply; opacity: 0.35; }
+/* Blanco: blanco y negro claro */
+#bautiShowcase[data-light] .bsImg { filter: grayscale(1) contrast(0.8) brightness(1.6); }
+#bautiShowcase[data-light] .bsGlow, #bautiShowcase[data-light][data-mode="ambient"] .bsGlow { background: #fff; mix-blend-mode: screen; opacity: 0.15; }
+#bautiShowcase[data-dark] .bsGlow::after, #bautiShowcase[data-light] .bsGlow::after { display: none; }
