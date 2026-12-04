@@ -1,0 +1,36 @@
+appId: 'uy.bautiland.launcher'
+productName: 'BautiLand'
+artifactName: 'BautiLand-Setup-${version}.${ext}'
+
+copyright: 'BautiLand. Basado en Helios Launcher (MIT) de Daniel Scalzi.'
+
+asar: true
+compression: 'maximum'
+
+files:
+  - '!{dist,.gitignore,.vscode,docs,dev-app-update.yml,.nvmrc,eslint.config.mjs,distribution}'
+
+extraResources:
+  - 'libraries'
+
+publish:
+  provider: 'github'
+  owner: 'Nahuchispi'
+  repo: 'bautiland-launcher'
+  releaseType: 'release'
+
+win:
+  target:
+    - target: 'nsis'
+      arch: 'x64'
+
+nsis:
+  oneClick: true
+  perMachine: false
+  shortcutName: 'BautiLand'
+  createDesktopShortcut: 'always'
+  runAfterFinish: true
+
+directories:
+  buildResources: 'build'
+  output: 'dist'

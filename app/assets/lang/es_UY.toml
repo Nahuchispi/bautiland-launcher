@@ -1,0 +1,344 @@
+[ejs.landing]
+updateAvailableTooltip = "Hay una actualización"
+usernamePlaceholder = "Usuario"
+usernameEditButton = "Cambiar"
+settingsTooltip = "Ajustes"
+serverStatus = "SERVER"
+serverStatusPlaceholder = "CERRADO"
+mojangStatus = "ESTADO MOJANG"
+mojangStatusTooltipTitle = "Servicios"
+mojangStatusNETitle = "No&nbsp;esenciales"
+newsButton = "NOVEDADES"
+launchButton = "JUGAR"
+launchButtonPlaceholder = "&#8226; Ningún server elegido"
+launchDetails = "Esperá un toque.."
+newsNavigationStatus = "{currentPage} de {totalPages}"
+newsErrorLoadSpan = "Buscando novedades.."
+newsErrorFailedSpan = "No se pudieron cargar las novedades"
+newsErrorRetryButton = "Probar de nuevo"
+newsErrorNoneSpan = "No hay novedades"
+
+[ejs.login]
+loginCancelText = "Cancelar"
+loginSubheader = "INICIAR SESIÓN"
+loginEmailError = "* Valor inválido"
+loginEmailPlaceholder = "EMAIL O USUARIO"
+loginPasswordError = "* Obligatorio"
+loginPasswordPlaceholder = "CONTRASEÑA"
+loginForgotPasswordLink = "https://minecraft.net/password/forgot/"
+loginForgotPasswordText = "¿olvidaste la contraseña?"
+loginRememberMeText = "¿recordarme?"
+loginButtonText = "ENTRAR"
+loginNeedAccountLink = "https://minecraft.net/store/minecraft-java-edition/"
+loginNeedAccountText = "¿No tenés cuenta?"
+loginPasswordDisclaimer1 = "Tu contraseña va directo a Microsoft y nunca se guarda."
+loginPasswordDisclaimer2 = "{appName} no está afiliado a Mojang ni a Microsoft."
+
+[ejs.loginOptions]
+loginOptionsTitle = "Iniciar sesión"
+loginWithMicrosoft = "Entrar con Microsoft"
+loginWithMojang = "Entrar con Mojang"
+cancelButton = "Cancelar"
+
+[ejs.overlay]
+serverSelectHeader = "Servers disponibles"
+serverSelectConfirm = "Elegir"
+serverSelectCancel = "Cancelar"
+accountSelectHeader = "Elegí una cuenta"
+accountSelectConfirm = "Elegir"
+accountSelectCancel = "Cancelar"
+
+[ejs.settings]
+navHeaderText = "Ajustes"
+navAccount = "Cuenta"
+navMinecraft = "Minecraft"
+navMods = "Mods"
+navJava = "Java"
+navLauncher = "Launcher"
+navAbout = "Acerca de"
+navUpdates = "Actualizaciones"
+navDone = "Listo"
+tabAccountHeaderText = "Cuentas"
+tabAccountHeaderDesc = "Agregá cuentas nuevas o administrá las que tenés."
+microsoftAccount = "Microsoft"
+addMicrosoftAccount = "+ Agregar cuenta de Microsoft"
+mojangAccount = "Mojang"
+addMojangAccount = "+ Agregar cuenta de Mojang"
+minecraftTabHeaderText = "Ajustes de Minecraft"
+minecraftTabHeaderDesc = "Opciones para abrir el juego."
+gameResolutionTitle = "Resolución"
+launchFullscreenTitle = "Abrir en pantalla completa."
+autoConnectTitle = "Entrar directo al server al abrir el juego."
+launchDetachedTitle = "Abrir el juego separado del launcher."
+launchDetachedDesc = "Si no está separado, cerrar el launcher también cierra el juego."
+tabModsHeaderText = "Mods"
+tabModsHeaderDesc = "Prendé o apagá mods."
+switchServerButton = "Cambiar"
+requiredMods = "Mods obligatorios"
+optionalMods = "Mods opcionales"
+dropinMods = "Mods propios"
+addMods = "Agregar mods"
+dropinRefreshNote = "(F5 para refrescar)"
+shaderpacks = "Shaders"
+shaderpackDesc = "Prendé o apagá shaders. Ojo: solo andan bien en PCs potentes. Podés agregar los tuyos acá."
+selectShaderpack = "Elegir shader"
+tabJavaHeaderText = "Java"
+tabJavaHeaderDesc = "Configuración de Java (avanzado)."
+memoryTitle = "Memoria"
+maxRAM = "RAM máxima"
+minRAM = "RAM mínima"
+memoryDesc = "Para BautiLand recomendamos 6 a 8 GB. Poner el mínimo igual al máximo puede bajar el lag."
+memoryTotalTitle = "Total"
+memoryAvailableTitle = "Libre"
+javaExecutableTitle = "Ejecutable de Java"
+javaExecSelDialogTitle = "Elegí el ejecutable de Java"
+javaExecSelButtonText = "Elegir archivo"
+javaExecDesc = "El ejecutable de Java se revisa antes de abrir el juego."
+javaPathDesc = "La ruta tiene que terminar en <strong>{pathSuffix}</strong>."
+jvmOptsTitle = "Opciones extra de JVM"
+jvmOptsDesc = "Opciones que se le pasan a Java al abrir. No pongas <em>-Xms</em> ni <em>-Xmx</em>."
+launcherTabHeaderText = "Ajustes del launcher"
+launcherTabHeaderDesc = "Opciones del launcher."
+allowPrereleaseTitle = "Permitir versiones de prueba."
+allowPrereleaseDesc = "Las versiones de prueba traen cosas nuevas que pueden no estar del todo probadas.<br>Siempre queda activado si ya usás una versión de prueba."
+dataDirectoryTitle = "Carpeta de datos"
+selectDataDirectory = "Elegir carpeta de datos"
+chooseFolder = "Elegir carpeta"
+dataDirectoryDesc = "Acá se guardan los archivos del juego y el Java del launcher.<br>Las capturas y los mundos se guardan en la carpeta de la instancia."
+aboutTabHeaderText = "Acerca de"
+aboutTabHeaderDesc = "Información y novedades de esta versión."
+aboutTitle = "{appName}"
+stableRelease = "Versión estable"
+versionText = "Versión "
+sourceGithub = "Código (GitHub)"
+support = "Ayuda"
+devToolsConsole = "Consola DevTools"
+releaseNotes = "Notas de la versión"
+changelog = "Cambios"
+noReleaseNotes = "Sin notas"
+viewReleaseNotes = "Ver notas en GitHub"
+launcherUpdatesHeaderText = "Actualizaciones del launcher"
+launcherUpdatesHeaderDesc = "Bajá, instalá y revisá actualizaciones del launcher."
+checkForUpdates = "Buscar actualizaciones"
+whatsNew = "Novedades"
+updateReleaseNotes = "Notas de la actualización"
+
+[ejs.waiting]
+waitingText = "Esperando a Microsoft.."
+
+[ejs.welcome]
+continueButton = "SEGUIR"
+
+
+[js.discord]
+waiting = "Esperando al cliente.."
+state = "Server: {shortId}"
+
+[js.index]
+microsoftLoginTitle = "Entrar con Microsoft"
+microsoftLogoutTitle = "Salir de Microsoft"
+
+[js.login]
+login = "ENTRAR"
+loggingIn = "ENTRANDO"
+success = "LISTO"
+tryAgain = "Probar de nuevo"
+
+[js.login.error]
+invalidValue = "* Valor inválido"
+requiredValue = "* Obligatorio"
+
+[js.login.error.unknown]
+title = "Error desconocido al entrar"
+desc = "Pasó algo raro. Mirá la consola para más detalles."
+
+[js.landing.launch]
+pleaseWait = "Esperá un toque.."
+failureTitle = "Error al abrir el juego"
+failureText = "Mirá la consola (CTRL + Shift + i) para más detalles."
+okay = "Dale"
+
+[js.landing.selectedAccount]
+noAccountSelected = "Sin cuenta"
+
+[js.landing.selectedServer]
+noSelection = "Ningún server elegido"
+loading = "Cargando.."
+
+[js.landing.serverStatus]
+server = "SERVER"
+offline = "CERRADO"
+players = "JUGANDO"
+
+[js.landing.systemScan]
+checking = "Revisando tu PC.."
+noCompatibleJava = "No se encontró<br>un Java compatible"
+installJavaMessage = "Para jugar necesitás Java {major} de 64 bits. ¿Lo instalamos nosotros?"
+installJava = "Instalar Java"
+installJavaManually = "Lo instalo yo"
+javaDownloadPrepare = "Preparando descarga de Java.."
+javaDownloadFailureTitle = "Error al bajar Java"
+javaDownloadFailureText = "Mirá la consola (CTRL + Shift + i) para más detalles."
+javaRequired = "Necesitás Java<br>para jugar"
+javaRequiredMessage = 'Para jugar necesitás Java {major} de 64 bits.<br><br>Mirá la <a href="https://github.com/dscalzi/HeliosLauncher/wiki/Java-Management#manually-installing-a-valid-version-of-java">guía de Java</a> para instalarlo a mano.'
+javaRequiredDismiss = "Entendido"
+javaRequiredCancel = "Volver"
+
+[js.landing.downloadJava]
+findJdkFailure = "No se encontró una versión de Java para bajar."
+javaDownloadCorruptedError = "El Java que se bajó está dañado. Probá de nuevo."
+extractingJava = "Descomprimiendo Java"
+javaInstalled = "¡Java instalado!"
+
+[js.landing.dlAsync]
+loadingServerInfo = "Cargando info del server.."
+fatalError = "Error grave"
+unableToLoadDistributionIndex = "No se pudo cargar la lista de mods. Mirá la consola (CTRL + Shift + i) para más detalles."
+pleaseWait = "Esperá un toque.."
+errorDuringLaunchTitle = "Error al abrir el juego"
+seeConsoleForDetails = "Mirá la consola (CTRL + Shift + i) para más detalles."
+validatingFileIntegrity = "Revisando archivos.."
+errorDuringFileVerificationTitle = "Error al revisar archivos"
+downloadingFiles = "Bajando mods y archivos.."
+errorDuringFileDownloadTitle = "Error al bajar archivos"
+preparingToLaunch = "Preparando todo.."
+launchingGame = "Abriendo Minecraft.."
+launchWrapperNotDownloaded = "Un archivo principal no se bajó bien y el juego no puede abrir.<br><br>Apagá el antivirus un momento y probá de nuevo."
+doneEnjoyServer = "¡Listo! Disfrutá BautiLand"
+checkConsoleForDetails = "Mirá la consola (CTRL + Shift + i) para más detalles."
+
+[js.landing.news]
+checking = "Buscando novedades"
+
+[js.landing.discord]
+loading = "Cargando el juego.."
+joining = "Entrando a BautiLand"
+joined = "Jugando en BautiLand"
+
+[js.overlay]
+dismiss = "Cerrar"
+
+[js.settings.fileSelectors]
+executables = "Ejecutables"
+allFiles = "Todos los archivos"
+
+[js.settings.mstfLogin]
+errorTitle = "Algo salió mal"
+errorMessage = "No se pudo entrar con Microsoft. Probá de nuevo."
+okButton = "OK"
+
+[js.settings.mstfLogout]
+errorTitle = "Algo salió mal"
+errorMessage = "No se pudo salir de Microsoft. Probá de nuevo."
+okButton = "OK"
+
+[js.settings.authAccountSelect]
+selectButton = "Usar esta cuenta"
+selectedButton = "Cuenta en uso &#10004;"
+
+[js.settings.authAccountLogout]
+lastAccountWarningTitle = "Ojo<br>Es tu última cuenta"
+lastAccountWarningMessage = "Para usar el launcher necesitás al menos una cuenta. Vas a tener que entrar de nuevo.<br><br>¿Seguro que querés salir?"
+confirmButton = "Sí, salir"
+cancelButton = "Cancelar"
+
+[js.settings.authAccountPopulate]
+username = "Usuario"
+uuid = "UUID"
+selectAccount = "Usar esta cuenta"
+selectedAccount = "Cuenta en uso ✓"
+logout = "Salir"
+
+[js.settings.dropinMods]
+removeButton = "Sacar"
+deleteFailedTitle = "No se pudo borrar<br>el mod {fullName}"
+deleteFailedMessage = "Fijate que el archivo no esté en uso y probá de nuevo."
+failedToggleTitle = "No se pudieron cambiar<br>uno o más mods"
+okButton = "Dale"
+
+[js.settings.serverListing]
+mainServer = "Server principal"
+
+[js.settings.java]
+selectedJava = "Elegido: Java {version} ({vendor})"
+invalidSelection = "Elección inválida"
+requiresJava = "Necesita Java {major} x64."
+availableOptions = "Opciones para Java {major} (HotSpot VM)"
+
+[js.settings.about]
+preReleaseTitle = "Versión de prueba"
+stableReleaseTitle = "Versión estable"
+releaseNotesFailed = "No se pudieron cargar las notas."
+
+[js.settings.updates]
+newReleaseTitle = "Hay una versión nueva"
+newPreReleaseTitle = "Hay una versión de prueba nueva"
+downloadingButton = "Bajando.."
+downloadButton = 'Bajar de GitHub<span style="font-size: 10px;color: gray;text-shadow: none !important;">Cerrá el launcher e instalá la versión nueva.</span>'
+latestVersionTitle = "Tenés la última versión"
+checkForUpdatesButton = "Buscar actualizaciones"
+checkingForUpdatesButton = "Buscando actualizaciones.."
+
+[js.settings.msftLogin]
+errorTitle = "No se pudo entrar con Microsoft"
+errorMessage = "No pudimos verificar tu cuenta de Microsoft. Probá de nuevo."
+okButton = "OK"
+
+[js.uibinder.startup]
+fatalErrorTitle = "Error: no se pudo cargar la lista de mods"
+fatalErrorMessage = "No pudimos conectarnos para bajar la lista de mods y no hay una copia guardada.<br><br>Fijate que tengas internet y abrí el launcher de nuevo."
+closeButton = "Cerrar"
+
+[js.uibinder.validateAccount]
+failedMessageTitle = "Se venció tu sesión"
+failedMessage = "No pudimos renovar la sesión de <strong>{account}</strong>. Elegí otra cuenta o entrá de nuevo."
+failedMessageSelectAnotherAccount = "No pudimos renovar la sesión de <strong>{account}</strong>. Entrá de nuevo."
+loginButton = "Entrar"
+selectAnotherAccountButton = "Elegir otra cuenta"
+
+[js.uicore.autoUpdate]
+checkingForUpdateButton = "Buscando actualizaciones..."
+installNowButton = "Instalar ahora"
+checkForUpdatesButton = "Buscar actualizaciones"
+
+[js.auth.microsoft.error]
+noProfileTitle = "Error al entrar:<br>No tenés perfil de Minecraft"
+noProfileDesc = "Tu cuenta de Microsoft todavía no tiene un perfil de Minecraft. Si recién compraste el juego o lo tenés por Game Pass, creá tu perfil en <a href=\"https://minecraft.net/\">Minecraft.net</a>."
+noXboxAccountTitle = "Error al entrar:<br>Sin cuenta de Xbox"
+noXboxAccountDesc = "Tu cuenta de Microsoft no tiene una cuenta de Xbox asociada."
+xblBannedTitle = "Error al entrar:<br>Xbox Live no disponible"
+xblBannedDesc = "Tu cuenta de Microsoft es de un país donde Xbox Live no está disponible."
+under18Title = "Error al entrar:<br>Necesitás permiso de un adulto"
+under18Desc = "Las cuentas de menores de 18 tienen que estar en una Familia de Microsoft con un adulto."
+unknownTitle = "Error desconocido al entrar"
+unknownDesc = "Pasó algo raro. Mirá la consola para más detalles."
+
+[js.auth.mojang.error]
+methodNotAllowedTitle = "Error interno"
+methodNotAllowedDesc = "Método no permitido."
+notFoundTitle = "Error interno"
+notFoundDesc = "No se encontró el servidor de login."
+accountMigratedTitle = "Error al entrar:<br>Cuenta migrada"
+accountMigratedDesc = "Esa cuenta se pasó a Microsoft. Entrá con Microsoft."
+invalidCredentialsTitle = "Error al entrar:<br>Datos incorrectos"
+invalidCredentialsDesc = "El email o la contraseña no son correctos."
+tooManyAttemptsTitle = "Error al entrar:<br>Demasiados intentos"
+tooManyAttemptsDesc = "Probaste muchas veces. Esperá un rato."
+invalidTokenTitle = "Error al entrar:<br>Token inválido"
+invalidTokenDesc = "El token de acceso no es válido."
+tokenHasProfileTitle = "Error al entrar"
+tokenHasProfileDesc = "El token ya tiene un perfil asignado."
+credentialsMissingTitle = "Error al entrar:<br>Faltan datos"
+credentialsMissingDesc = "Falta el usuario o la contraseña."
+invalidSaltVersionTitle = "Error al entrar"
+invalidSaltVersionDesc = "Versión inválida."
+unsupportedMediaTypeTitle = "Error interno"
+unsupportedMediaTypeDesc = "Tipo de dato no soportado."
+accountGoneTitle = "Error al entrar:<br>Cuenta migrada"
+accountGoneDesc = "Esa cuenta se pasó a Microsoft. Entrá con Microsoft."
+unreachableTitle = "Error al entrar:<br>Sin conexión"
+unreachableDesc = "No se pudo llegar a los servidores de login. Fijate tu internet."
+gameNotPurchasedTitle = "Error al entrar:<br>No tenés Minecraft"
+gameNotPurchasedDesc = "Esa cuenta no compró Minecraft Java. Lo podés comprar en <a href=\"https://minecraft.net/\">Minecraft.net</a>."
+unknownErrorTitle = "Error desconocido al entrar"
+unknownErrorDesc = "Pasó algo raro. Mirá la consola para más detalles."

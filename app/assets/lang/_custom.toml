@@ -1,0 +1,20 @@
+# Custom Language File for Launcher Customizer
+
+[ejs.app]
+title = "BautiLand"
+
+[ejs.landing]
+mediaGitHubURL = "https://github.com/Nahuchispi/bautiland-launcher"
+mediaXURL = "#"
+mediaInstagramURL = "#"
+mediaYouTubeURL = "#"
+mediaDiscordURL = "#"
+
+[ejs.settings]
+sourceGithubLink = "https://github.com/Nahuchispi/bautiland-launcher"
+supportLink = "https://github.com/Nahuchispi/bautiland-launcher/issues"
+
+[ejs.welcome]
+welcomeHeader = "BIENVENIDO A BAUTILAND"
+welcomeDescription = "Somos los de BautiLand. Este launcher te instala el modpack, lo mantiene al día y te mete directo al server. Entrá con tu cuenta de Microsoft, apretá JUGAR y listo. Si el server dice CERRADO, es que todavía no lo abrieron: esperá a que se prenda."
+welcomeDescCTA = "Estás a un par de clics de BautiLand."
