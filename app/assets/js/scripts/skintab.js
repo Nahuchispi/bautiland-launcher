@@ -84,7 +84,7 @@
         }
         if (!pickedFile) return
         if (!acc || acc.type !== 'microsoft') {
-            status('Primero entrá con tu cuenta de Microsoft.', 'error')
+            status('Primero iniciá sesión.', 'error')
             return
         }
         applyBtn.disabled = true
