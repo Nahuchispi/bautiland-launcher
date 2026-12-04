@@ -6,7 +6,7 @@
       "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -510,6 +510,16 @@
           }
         },
         {
+          "id": "uy.bautiland.sistema:bautisistema:1.0.0@jar",
+          "name": "BautiLand Sistema",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 10606,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautisistema-1.20.1-1.0.0.jar",
+            "MD5": "8c886525c8b44b98e10a5bf2b717a0d4"
+          }
+        },
+        {
           "id": "com.teamabnormals.blueprint.core:blueprint:7.1.5@jar",
           "name": "Blueprint",
           "type": "ForgeMod",
@@ -577,6 +587,16 @@
             "size": 3185275,
             "url": "https://cdn.modrinth.com/data/jJfV67b1/versions/lTAAe4sZ/citadel-2.6.3-1.20.1.jar",
             "MD5": "da80c09b998d829b6d580e5be76dcc7b"
+          }
+        },
+        {
+          "id": "me.shedaniel.clothconfig:cloth_config:11.1.136@jar",
+          "name": "Cloth Config v10 API",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 1181413,
+            "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/t8TXrZvZ/cloth-config-11.1.136-forge.jar",
+            "MD5": "ca5de5acbcb4a30c010aa6953bd7ef53"
           }
         },
         {
@@ -3303,9 +3323,9 @@
           "name": "teclas.js",
           "type": "File",
           "artifact": {
-            "size": 3495,
+            "size": 4255,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/client_scripts/teclas.js",
-            "MD5": "d0426e53be31c075e9db496d5c1861ba",
+            "MD5": "1ce549b9aba5732b86852b6cf39b4869",
             "path": "kubejs/client_scripts/teclas.js"
           }
         },
@@ -3336,9 +3356,9 @@
           "name": "definitions.json",
           "type": "File",
           "artifact": {
-            "size": 6201,
+            "size": 6165,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/data/puffish_skills/puffish_skills/categories/oficios/definitions.json",
-            "MD5": "3b533fb4e666ce2d3a91b4b850c2d505",
+            "MD5": "0f4307285d8796c57b4d0ffe3407b659",
             "path": "kubejs/data/puffish_skills/puffish_skills/categories/oficios/definitions.json"
           }
         },
@@ -3358,9 +3378,9 @@
           "name": "skills.json",
           "type": "File",
           "artifact": {
-            "size": 2806,
+            "size": 2800,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/data/puffish_skills/puffish_skills/categories/oficios/skills.json",
-            "MD5": "584f0fedc1cfd2390e19b9923ce11f6f",
+            "MD5": "3085a35c91d8630eab06e9207ad038cb",
             "path": "kubejs/data/puffish_skills/puffish_skills/categories/oficios/skills.json"
           }
         },
@@ -3398,6 +3418,17 @@
           }
         },
         {
+          "id": "jefes.js",
+          "name": "jefes.js",
+          "type": "File",
+          "artifact": {
+            "size": 1434,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/server_scripts/jefes.js",
+            "MD5": "22f2c2271b401cdbe86cdcdfea6ff6d4",
+            "path": "kubejs/server_scripts/jefes.js"
+          }
+        },
+        {
           "id": "madlab-fix.js",
           "name": "madlab-fix.js",
           "type": "File",
@@ -3413,9 +3444,9 @@
           "name": "sistema.js",
           "type": "File",
           "artifact": {
-            "size": 12445,
+            "size": 12894,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/server_scripts/sistema.js",
-            "MD5": "257afcfeffa6ec9ccb88f23cbf4cf6a0",
+            "MD5": "f4d3afbc9ae76ba93ed28720f29c0f7a",
             "path": "kubejs/server_scripts/sistema.js"
           }
         },

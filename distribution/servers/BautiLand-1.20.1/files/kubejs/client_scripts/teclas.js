@@ -1,6 +1,6 @@
 // BautiLand: preset de teclas sin choques (se aplica UNA vez por version del preset; despues cada uno cambia lo que quiera)
 // y tecla J -> Ventana del Sistema.
-const PRESET_VERSION = 1
+const PRESET_VERSION = 2
 const PRESET = {
   // Shaders: a teclas escondidas del teclado numerico (o desde Opciones > Video > Shaders)
   'iris.keybind.reload': 'key.keyboard.keypad.7',
@@ -36,6 +36,9 @@ const PRESET = {
   'gui.xaero_enlarge_map': 'key.keyboard.unknown',
   // Emotes en el punto
   'key.emotecraft.fastchoose': 'key.keyboard.period',
+  // Chat en T (TaCZ tenia Alt+T para su menu y se pisaba)
+  'key.chat': 'key.keyboard.t',
+  'key.tacz.open_config.desc': 'key.keyboard.unknown',
   // Sistema y arbol de mejoras
   'Ventana del Sistema': 'key.keyboard.j',
   'key.puffish_skills.open': 'key.keyboard.k',
@@ -67,11 +70,21 @@ function bautiAplicarPreset() {
 
 ClientEvents.loggedIn(e => {
   if (!bautiPresetHecho && bautiAplicarPreset())
-    e.player.tell(Text.of('[BautiLand] Teclas ordenadas: J = Sistema, K = mejoras, shaders en el teclado numérico (7/8/9).').color(0x4fc3f7))
+    e.player.tell(Text.of('[BautiLand] Teclas ordenadas: J = Sistema, T = chat, shaders en el teclado numérico (7/8/9).').color(0x4fc3f7))
 })
 
 ClientEvents.tick(e => {
   const k = global.bautiTeclaSistema
   if (!k || !Client.player) return
   while (k.consumeClick()) Client.player.sendData('bauti_sistema', {})
+})
+
+// Pantalla y avisos del Sistema (mod bautisistema)
+NetworkEvents.dataReceived('bauti_sistema_ui', e => {
+  try { Java.loadClass('uy.bautiland.sistema.SistemaScreen').open(e.data.getString('json')) }
+  catch (err) { console.error('[BautiLand] sin pantalla del Sistema: ' + err) }
+})
+NetworkEvents.dataReceived('bauti_sistema_toast', e => {
+  try { Java.loadClass('uy.bautiland.sistema.SistemaToast').show(e.data.getString('t'), e.data.getString('l'), e.data.getInt('s')) }
+  catch (err) { if (Client.player) Client.player.tell(Text.of(e.data.getString('t') + ' ' + e.data.getString('l').replace(/\n/g, ' · '))) }
 })

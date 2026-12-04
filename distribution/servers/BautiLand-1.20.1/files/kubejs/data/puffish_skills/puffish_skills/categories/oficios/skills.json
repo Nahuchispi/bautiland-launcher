@@ -58,18 +58,18 @@
  "s0": {
   "x": 0,
   "y": -66,
-  "definition": "s_regen",
+  "definition": "s_vida",
   "root": true
  },
  "s1": {
   "x": 0,
   "y": -110,
-  "definition": "s_regen"
+  "definition": "s_vida"
  },
  "s2": {
   "x": 0,
   "y": -154,
-  "definition": "s_regen"
+  "definition": "s_vida"
  },
  "s2s0": {
   "x": -48,
@@ -84,17 +84,17 @@
  "s3": {
   "x": 0,
   "y": -198,
-  "definition": "s_regen"
+  "definition": "s_vida"
  },
  "s4": {
   "x": 0,
   "y": -242,
-  "definition": "s_regen"
+  "definition": "s_vida"
  },
  "s5": {
   "x": 0,
   "y": -286,
-  "definition": "s_regen"
+  "definition": "s_vida"
  },
  "s5s0": {
   "x": -48,

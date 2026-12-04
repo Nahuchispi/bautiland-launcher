@@ -53,43 +53,16 @@ function revisarRango(pl, anunciar) {
     pl.server.runCommandSilent(`tellraw @a {"text":"[SISTEMA] ${pl.username} ascendió a Cazador de rango ${r[1]}","color":"${r[2]}","bold":true}`)
     pl.server.runCommandSilent(`title ${pl.username} title {"text":"RANGO ${r[1]}","color":"${r[2]}","bold":true}`)
     pl.server.runCommandSilent(`execute at ${pl.username} run playsound minecraft:ui.toast.challenge_complete master ${pl.username}`)
-    ventana(pl, '§e§l¡ ASCENSO !', [
+    aviso(pl, '§e§l¡ ASCENSO !', [
       `§fAhora sos Cazador de rango ${r[4]}§l${r[1]}`, '',
-      '§7Tu nombre muestra el rango nuevo.', '§7J = Sistema · K = mejoras'
+      '§7Tu nombre muestra el rango nuevo.'
     ], 8)
   }
 }
 
-// ---------- Ventana del Sistema (Painter de KubeJS, se dibuja en el cliente)
-const VW = 240, VMAX = 16
-function ventana(pl, titulo, lineas, segundos) {
-  const h = 30 + lineas.length * 11
-  const x0 = `$screenW/2-${VW / 2}`, y0 = `$screenH/2-${Math.round(h / 2) + 20}`
-  const o = {
-    sis_bg: { type: 'rectangle', x: x0, y: y0, w: VW, h: h, color: '#E0060E22', visible: true },
-    sis_b1: { type: 'rectangle', x: x0, y: y0, w: VW, h: 1, color: '#FF46C8FF', visible: true },
-    sis_b2: { type: 'rectangle', x: x0, y: `${y0}+${h - 1}`, w: VW, h: 1, color: '#FF46C8FF', visible: true },
-    sis_b3: { type: 'rectangle', x: x0, y: y0, w: 1, h: h, color: '#FF46C8FF', visible: true },
-    sis_b4: { type: 'rectangle', x: `${x0}+${VW - 1}`, y: y0, w: 1, h: h, color: '#FF46C8FF', visible: true },
-    sis_b5: { type: 'rectangle', x: `${x0}+8`, y: `${y0}+19`, w: VW - 16, h: 1, color: '#8046C8FF', visible: true },
-    sis_t: { type: 'text', text: titulo, x: '$screenW/2', y: `${y0}+7`, alignX: 'center', shadow: true, visible: true }
-  }
-  for (let i = 0; i < VMAX; i++) {
-    o['sis_l' + i] = i < lineas.length
-      ? { type: 'text', text: lineas[i] || ' ', x: `${x0}+9`, y: `${y0}+${25 + i * 11}`, shadow: true, visible: true }
-      : { type: 'text', text: ' ', visible: false }
-  }
-  pl.paint(o)
-  const d = pl.persistentData, tok = d.getInt('sis_win') + 1
-  d.putInt('sis_win', tok); d.putBoolean('sis_open', true)
-  if (segundos > 0) pl.server.scheduleInTicks(segundos * 20, () => { if (d.getInt('sis_win') == tok) cerrar(pl) })
-}
-function cerrar(pl) {
-  const o = {}
-  for (const k of ['sis_bg', 'sis_b1', 'sis_b2', 'sis_b3', 'sis_b4', 'sis_b5', 'sis_t']) o[k] = { visible: false }
-  for (let i = 0; i < VMAX; i++) o['sis_l' + i] = { visible: false }
-  pl.paint(o)
-  pl.persistentData.putBoolean('sis_open', false)
+// ---------- Avisos (toast del mod bautisistema en el cliente)
+function aviso(pl, titulo, lineas, segundos) {
+  pl.sendData('bauti_sistema_toast', { t: titulo, l: lineas.filter(x => x != '').join('\n'), s: segundos || 6 })
 }
 
 // ---------- Misiones diarias (3 al azar por dia, hora de Uruguay). No castigan.
@@ -144,42 +117,76 @@ function avanzar(pl, id, cant) {
       d.putInt('sis_racha', racha); d.putString('sis_racha_dia', hoy())
       darXP(pl, 200 + Math.min(racha, 5) * 40, `todas las misiones del día (racha ${racha})`)
     }
-    ventana(pl, '§a§lMISIÓN COMPLETADA', [`§f${m.txt}`, `§b+${m.xp} XP`].concat(todas ? ['', '§e¡Terminaste las misiones de hoy!'] : []), 5)
+    aviso(pl, '§a§lMISIÓN COMPLETADA', [`§f${m.txt}`, `§b+${m.xp} XP`].concat(todas ? ['', '§e¡Terminaste las misiones de hoy!'] : []), 5)
   } else if (id != 'caminar' && v % Math.max(1, Math.floor(m.n / 5)) == 0) {
     pl.setStatusMessage(Text.of(`${m.txt}: ${v}/${m.n}`).color(0x4fc3f7))
   }
 }
 
+// ---------- Pantalla del Sistema (mod bautisistema): datos en JSON, botones "+" mandan /sistema subir <rama>
+const RAMAS = [
+  { id: 'fuerza', k: 'c', nombre: 'FUERZA' }, { id: 'vitalidad', k: 's', nombre: 'VITALIDAD' },
+  { id: 'agilidad', k: 'e', nombre: 'AGILIDAD' }, { id: 'sentidos', k: 'o', nombre: 'SENTIDOS' }
+]
+const COLORES = { E: 0xAAAAAA, D: 0x55FF55, C: 0x55FFFF, B: 0x6E8BFF, A: 0xFF66FF, S: 0xFFB300 }
+function nodos(k) { return [k + '0', k + '1', k + '2', k + '2s0', k + '2s1', k + '3', k + '4', k + '5', k + '5s0', k + '5s1', k + 'cap'] }
+function estadoNodo(pl, id) { const c = cat(); if (!c) return ''; const sk = c.getSkill(id); return sk.isPresent() ? String(sk.get().getState(pl)) : '' }
+function desbloqueados(pl, k) { return nodos(k).filter(id => estadoNodo(pl, id) == 'UNLOCKED') }
+function bonus(k, u) {
+  const n = f => u.filter(f).length
+  const spine = n(id => /^[a-z]\d$/.test(id)), s0 = n(id => id.endsWith('s0')), s1 = n(id => id.endsWith('s1')), cap = u.indexOf(k + 'cap') >= 0 ? 1 : 0
+  if (k == 'c') return `+${spine * 2 + cap * 4}% daño · +${s1 + cap * 2}% resist.`
+  if (k == 's') return `+${spine * 0.5 + cap} ❤ · -${s0 * 5}% hambre`
+  if (k == 'e') return `+${spine}% velocidad · +${s0 * 3}% salto`
+  return `+${spine * 4}% picado · +${Math.round(s0 * 10) / 100 * 10} fortuna`
+}
 function estado(pl) {
   revisarRango(pl, true)
-  const x = xpApi(), c = cat(), lv = nivel(pl), ri = idxRango(pl), r = RANGOS[ri], j = jefes(pl)
-  const cur = x ? x.getCurrent(pl) : 0, req = x ? x.getRequired(pl, lv) : 0, pts = c ? c.getPointsLeft(pl) : 0
-  const vida = Math.round(pl.getAttributeValue(SisAttr.MAX_HEALTH)) / 2
-  const dmg = Math.round(pl.getAttributeValue(SisAttr.ATTACK_DAMAGE) * 10) / 10
-  const L = [
-    `§7Cazador: §f${pl.username}    §7Rango: ${r[4]}§l${r[1]}`,
-    `§7Nivel: §f${lv}   §7XP: §f${cur}§7/§f${req}`,
-    `§7Vida: §c${vida} ❤   §7Daño: §6${dmg}   §7Jefes: §c${j}`,
-    pts > 0 ? `§e§l${pts} punto(s) para mejorar §r§7→ tecla §fK` : '§7Mejoras (vida, daño, etc.): tecla §fK',
-    '',
-    `§b§lMISIONES DIARIAS  §r§7racha: §f${pl.persistentData.getInt('sis_racha')} día(s)`
-  ].concat(lineasMisiones(pl))
-  L.push('')
-  if (ri + 1 < RANGOS.length) {
-    const n = RANGOS[ri + 1]
-    L.push(`§7Próximo: ${n[4]}Rango ${n[1]} §7→ nivel §f${lv}/${n[0]}` + (n[3] > 0 ? ` §7+ jefes §f${j}/${n[3]}` : ''))
-  } else L.push('§6§lRango máximo alcanzado')
-  ventana(pl, '§b§l[ SISTEMA ]', L, 30)
+  const x = xpApi(), c = cat(), lv = Number(nivel(pl)), ri = idxRango(pl), r = RANGOS[ri], j = Number(jefes(pl)), d = pl.persistentData
+  const stats = RAMAS.map(b => {
+    const u = desbloqueados(pl, b.k)
+    return { id: b.id, name: b.nombre, have: u.length, max: 11, can: u.length < 11, bonus: bonus(b.k, u) }
+  })
+  const act = misiones(pl), hechas = String(d.getString('sis_hechas')).split(',')
+  const quests = act.map(id => {
+    const m = POOL.find(q => q.id == id)
+    return { txt: m.txt, v: Math.min(m.n, Number(d.getInt('sis_p_' + id))), n: m.n, xp: m.xp, done: hechas.indexOf(id) >= 0 }
+  })
+  let next = 'Rango máximo alcanzado'
+  if (ri + 1 < RANGOS.length) { const n = RANGOS[ri + 1]; next = `Próximo: Rango ${n[1]}  ·  nivel ${lv}/${n[0]}` + (n[3] > 0 ? `  ·  jefes ${j}/${n[3]}` : '') }
+  const payload = {
+    name: String(pl.username), rank: r[1], rankColor: COLORES[r[1]], level: lv,
+    xp: x ? Number(x.getCurrent(pl)) : 0, xpReq: x ? Number(x.getRequired(pl, lv)) : 0,
+    hp: Number(pl.getAttributeValue(SisAttr.MAX_HEALTH)) / 2, dmg: Math.round(Number(pl.getAttributeValue(SisAttr.ATTACK_DAMAGE)) * 10) / 10,
+    jefes: j, points: c ? Number(c.getPointsLeft(pl)) : 0, racha: Number(d.getInt('sis_racha')), stats: stats, quests: quests, next: next
+  }
+  pl.sendData('bauti_sistema_ui', { json: JSON.stringify(payload) })
 }
-function alternar(pl) { if (pl.persistentData.getBoolean('sis_open')) cerrar(pl); else estado(pl) }
+function subir(pl, rama) {
+  const b = RAMAS.find(x => x.id == rama), c = cat(); if (!b || !c) return
+  if (c.getPointsLeft(pl) > 0) {
+    const id = nodos(b.k).find(n => estadoNodo(pl, n) == 'AFFORDABLE')
+    if (id) {
+      c.getSkill(id).get().unlock(pl)
+      pl.server.runCommandSilent(`execute at ${pl.username} run playsound minecraft:block.amethyst_block.chime master ${pl.username} ~ ~ ~ 1 1.5`)
+    }
+  }
+  estado(pl)
+}
 
 ServerEvents.commandRegistry(e => {
   const { commands: C } = e
+  let subirCmd = C.literal('subir')
+  for (const b of RAMAS) {
+    const id = b.id
+    subirCmd = subirCmd.then(C.literal(id).executes(ctx => { subir(ctx.source.player, id); return 1 }))
+  }
   e.register(C.literal('sistema')
     .executes(ctx => { estado(ctx.source.player); return 1 })
+    .then(subirCmd)
     .then(C.literal('arbol').executes(ctx => { const c = cat(); if (c) c.openScreen(ctx.source.player); return 1 })))
 })
-NetworkEvents.dataReceived('bauti_sistema', e => alternar(e.player))
+NetworkEvents.dataReceived('bauti_sistema', e => estado(e.player))
 
 PlayerEvents.loggedIn(e => {
   const pl = e.player
@@ -190,7 +197,7 @@ PlayerEvents.loggedIn(e => {
     const d = pl.persistentData
     const L = d.getBoolean('sis_aviso') ? ['§fTenés misiones nuevas:'] : ['§fMisiones de hoy:']
     d.putBoolean('sis_aviso', false)
-    ventana(pl, '§b§l[ SISTEMA ]  §r§fBienvenido, Cazador', L.concat(lineasMisiones(pl), ['', '§7J = ventana del Sistema · K = mejoras']), 10)
+    aviso(pl, '§b§l[ SISTEMA ]  §r§fBienvenido, Cazador', L.concat(lineasMisiones(pl), ['', '§7Tecla J: ver estado y subir stats']), 10)
   })
 })
 
@@ -201,13 +208,13 @@ PlayerEvents.tick(e => {
   if (lv > antes) {
     d.putInt('sis_lv', lv)
     const c = cat(), pts = c ? c.getPointsLeft(pl) : 0
-    ventana(pl, '§b§lSUBISTE DE NIVEL', [`§fNivel §b§l${lv}`, `§e${pts} punto(s) para mejorar §7→ tecla §fK`], 6)
+    aviso(pl, '§b§lSUBISTE DE NIVEL', [`§fNivel §b§l${lv}`, `§e${pts} punto(s) para mejorar §7→ tecla §fJ`], 6)
   } else if (lv != antes) d.putInt('sis_lv', lv)
   revisarRango(pl, true)
   misiones(pl)
   if (d.getBoolean('sis_aviso')) {
     d.putBoolean('sis_aviso', false)
-    ventana(pl, '§b§l[ SISTEMA ]  §r§fNuevo día', ['§fMisiones de hoy:'].concat(lineasMisiones(pl)), 10)
+    aviso(pl, '§b§l[ SISTEMA ]  §r§fNuevo día', ['§fMisiones de hoy:'].concat(lineasMisiones(pl)), 10)
   }
   if (d.contains('sis_x')) {
     const dx = pl.x - d.getDouble('sis_x'), dz = pl.z - d.getDouble('sis_z'), dist = Math.sqrt(dx * dx + dz * dz)

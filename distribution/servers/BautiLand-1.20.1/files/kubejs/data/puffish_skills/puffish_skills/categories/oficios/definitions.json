@@ -1,6 +1,6 @@
 {
  "c_melee": {
-  "title": "+1% daño cuerpo a cuerpo",
+  "title": "+2% daño cuerpo a cuerpo",
   "icon": {
    "type": "item",
    "data": {
@@ -12,7 +12,7 @@
     "type": "puffish_skills:attribute",
     "data": {
      "attribute": "puffish_attributes:melee_damage",
-     "value": 0.01,
+     "value": 0.02,
      "operation": "multiply_base"
     }
    }
@@ -90,21 +90,21 @@
   },
   "description": "+4% daño cuerpo a cuerpo y +2% resistencia"
  },
- "s_regen": {
-  "title": "+3% regeneración natural",
+ "s_vida": {
+  "title": "+½ corazón de vida",
   "icon": {
-   "type": "effect",
+   "type": "item",
    "data": {
-    "effect": "regeneration"
+    "item": "apple"
    }
   },
   "rewards": [
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "puffish_attributes:natural_regeneration",
-     "value": 0.03,
-     "operation": "multiply_base"
+     "attribute": "minecraft:generic.max_health",
+     "value": 1,
+     "operation": "addition"
     }
    }
   ]
