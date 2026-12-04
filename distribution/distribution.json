@@ -6,7 +6,7 @@
       "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -937,16 +937,6 @@
             "size": 553487,
             "url": "https://cdn.modrinth.com/data/nvQzSEkH/versions/xJQHCmWJ/Jade-1.20.1-Forge-11.13.3.jar",
             "MD5": "a53aade6b5915ebe8357abb68cf1f778"
-          }
-        },
-        {
-          "id": "mezz.jei:jei:15.56.0.205@jar",
-          "name": "Just Enough Items",
-          "type": "ForgeMod",
-          "artifact": {
-            "size": 1778129,
-            "url": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/9jqubC9n/jei-1.20.1-forge-15.56.0.205.jar",
-            "MD5": "44bb8a6e9634ca96bfab19e515db3318"
           }
         },
         {
@@ -2944,7 +2934,7 @@
           "name": "modernfix-mixins.properties",
           "type": "File",
           "artifact": {
-            "size": 6910,
+            "size": 6950,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/config/modernfix-mixins.properties",
             "path": "config/modernfix-mixins.properties"
           }
@@ -3309,6 +3299,17 @@
           }
         },
         {
+          "id": "teclas.js",
+          "name": "teclas.js",
+          "type": "File",
+          "artifact": {
+            "size": 3495,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/client_scripts/teclas.js",
+            "MD5": "d0426e53be31c075e9db496d5c1861ba",
+            "path": "kubejs/client_scripts/teclas.js"
+          }
+        },
+        {
           "id": "category.json",
           "name": "category.json",
           "type": "File",
@@ -3379,9 +3380,9 @@
           "name": "hitos.js",
           "type": "File",
           "artifact": {
-            "size": 2904,
+            "size": 3012,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/server_scripts/hitos.js",
-            "MD5": "b7f4dbcce5454f00843e2431d2ff76b0",
+            "MD5": "3865ca257a4892a8b73a16e26b6b93c9",
             "path": "kubejs/server_scripts/hitos.js"
           }
         },
@@ -3397,13 +3398,24 @@
           }
         },
         {
+          "id": "madlab-fix.js",
+          "name": "madlab-fix.js",
+          "type": "File",
+          "artifact": {
+            "size": 1123,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/server_scripts/madlab-fix.js",
+            "MD5": "b0b7aab8c18de714754285afa0e7b7bd",
+            "path": "kubejs/server_scripts/madlab-fix.js"
+          }
+        },
+        {
           "id": "sistema.js",
           "name": "sistema.js",
           "type": "File",
           "artifact": {
-            "size": 7314,
+            "size": 12445,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/server_scripts/sistema.js",
-            "MD5": "02d488c26ab06c7661f5699eeea6ff38",
+            "MD5": "257afcfeffa6ec9ccb88f23cbf4cf6a0",
             "path": "kubejs/server_scripts/sistema.js"
           }
         },
@@ -3438,6 +3450,17 @@
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/startup_scripts/jade.js",
             "MD5": "019e682e66ada1f10d8d523a72113823",
             "path": "kubejs/startup_scripts/jade.js"
+          }
+        },
+        {
+          "id": "teclas.js",
+          "name": "teclas.js",
+          "type": "File",
+          "artifact": {
+            "size": 424,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/startup_scripts/teclas.js",
+            "MD5": "2248d32251d5f055c6e3e76afd83796b",
+            "path": "kubejs/startup_scripts/teclas.js"
           }
         },
         {

@@ -20,6 +20,8 @@ function aplicar(pl) {
   return n
 }
 
+global.bautiJefes = pl => Object.keys(JEFES).filter(t => pl.persistentData.getBoolean('hito_' + t)).length
+
 PlayerEvents.loggedIn(e => aplicar(e.player))
 PlayerEvents.respawned(e => aplicar(e.player))
 
