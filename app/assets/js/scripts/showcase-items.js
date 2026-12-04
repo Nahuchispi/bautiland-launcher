@@ -433,6 +433,30 @@
                 stepSparks(s.sp, dt)
             }
         },
+        // m1la_01 (Mila): un tótem en cada mano, levantados como mostrando que no se muere más
+        Totems: {
+            setup (v, s) {
+                s.r = hand(v.playerObject.skin.rightArm, tag(buildItem(v, 'totem')), { gx: 0, gy: 3.6, z: 1.6 })
+                s.l = hand(v.playerObject.skin.leftArm, tag(buildItem(v, 'totem')), { gx: 0, gy: 3.6, z: 1.6 })
+            },
+            pose (p, t, s) {
+                alive(p, t)
+                const sk = p.skin
+                const b = Math.sin(t * 2.4)
+                sk.rightArm.rotation.x = -1.95 + b * 0.12
+                sk.rightArm.rotation.z = -0.5
+                sk.leftArm.rotation.x = -1.95 - b * 0.12
+                sk.leftArm.rotation.z = 0.5
+                aim(s.r, sk.rightArm, 0.1)
+                aim(s.l, sk.leftArm, 0.1)
+                if (s.r) s.r.rotation.y = Math.sin(t * 1.6) * 0.5
+                if (s.l) s.l.rotation.y = -Math.sin(t * 1.6) * 0.5
+                sk.head.rotation.x = -0.15
+                sk.head.rotation.y = Math.sin(t * 0.7) * 0.12
+                sk.rightLeg.rotation.z = 0.08; sk.leftLeg.rotation.z = -0.08
+                p.position.y += Math.max(0, b) * 0.4
+            }
+        },
         // Praisedermine12: el dueño, manos atrás, mentón arriba, escribiendo en el chat
         Boss: {
             setup () {},
