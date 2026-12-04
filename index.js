@@ -1,3 +1,4 @@
+require('./app/assets/js/bautifix')
 const remoteMain = require('@electron/remote/main')
 remoteMain.initialize()
 

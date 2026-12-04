@@ -1,3 +1,4 @@
+require('./bautifix')
 const {ipcRenderer}  = require('electron')
 const fs             = require('fs-extra')
 const os             = require('os')
@@ -39,13 +40,17 @@ function onDistroLoad(data){
             ConfigManager.save()
         }
     }
+    _bl('preloader: sending distributionIndexDone', data != null)
     ipcRenderer.send('distributionIndexDone', data != null)
 }
 
 // Ensure Distribution is downloaded and cached.
+const _bl = require('./bautifix').debugLog
+_bl('preloader: getDistribution start')
 DistroAPI.getDistribution()
     .then(heliosDistro => {
         logger.info('Loaded distribution index.')
+        _bl('preloader: distribution loaded')
 
         onDistroLoad(heliosDistro)
     })
@@ -53,6 +58,7 @@ DistroAPI.getDistribution()
         logger.info('Failed to load an older version of the distribution index.')
         logger.info('Application cannot run.')
         logger.error(err)
+        _bl('preloader: distribution FAILED', err)
 
         onDistroLoad(null)
     })

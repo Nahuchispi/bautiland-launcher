@@ -58,16 +58,29 @@ function getCurrentView(){
 }
 
 async function showMainUI(data){
+    const _bl = require('./assets/js/bautifix').debugLog
+    _bl('showMainUI start')
+    // Red de seguridad: si algo se traba, mostrar igual la UI a los 20 s.
+    const _failsafe = setTimeout(() => {
+        _bl('showMainUI failsafe: UI forzada')
+        if(window.BautiShowcase) window.BautiShowcase.hide()
+        $('#main').show()
+        if(!currentView){ currentView = VIEWS.loginOptions; $(VIEWS.loginOptions).fadeIn(500) }
+        $('#loadingContainer').fadeOut(250)
+    }, 20000)
 
     if(!isDev){
         loggerAutoUpdater.info('Initializing..')
         ipcRenderer.send('autoUpdateAction', 'initAutoUpdater', ConfigManager.getAllowPrerelease())
     }
 
-    await prepareSettings(true)
-    updateSelectedServer(data.getServerById(ConfigManager.getSelectedServer()))
-    refreshServerStatus()
+    try { await prepareSettings(true) } catch (e) { _bl('prepareSettings error', e) }
+    _bl('prepareSettings done')
+    try { updateSelectedServer(data.getServerById(ConfigManager.getSelectedServer())) } catch (e) { _bl('updateSelectedServer error', e) }
+    try { refreshServerStatus() } catch (e) { _bl('refreshServerStatus error', e) }
     setTimeout(() => {
+        clearTimeout(_failsafe)
+        _bl('showing main UI')
         document.getElementById('frameBar').style.backgroundColor = 'rgba(0, 0, 0, 0.5)'
         document.body.style.backgroundImage = `url('assets/images/backgrounds/${document.body.getAttribute('bkid')}.jpg')`
         $('#main').show()
@@ -439,6 +452,7 @@ document.addEventListener('readystatechange', async () => {
 
 // Actions that must be performed after the distribution index is downloaded.
 ipcRenderer.on('distributionIndexDone', async (event, res) => {
+    require('./assets/js/bautifix').debugLog('distributionIndexDone', res, document.readyState)
     if(res) {
         const data = await DistroAPI.getDistribution()
         syncModConfigurations(data)
