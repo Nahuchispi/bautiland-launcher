@@ -3089,15 +3089,27 @@
       "bautiCrew": [
         {
           "name": "Praisedermine12",
-          "tag": "Dueño y admin"
+          "tag": "Dueño y admin",
+          "pose": "Hero",
+          "color": "#f5b700"
         },
         {
           "name": "Nahuchispi",
-          "tag": ""
+          "tag": "",
+          "pose": "Pointing",
+          "color": "#39d353"
         },
         {
           "name": "Brindon03",
-          "tag": ""
+          "tag": "",
+          "pose": "Sword",
+          "color": "#3aa0ff"
+        },
+        {
+          "name": "_franco1891",
+          "tag": "",
+          "pose": "Wave",
+          "color": "#ff4f6d"
         }
       ]
     }
