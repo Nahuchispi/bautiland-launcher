@@ -34,3 +34,10 @@ nsis:
 directories:
   buildResources: 'build'
   output: 'dist'
+
+linux:
+  target: 'AppImage'
+  category: 'Game'
+  maintainer: 'BautiLand'
+  synopsis: 'Launcher de BautiLand'
+  description: 'Launcher del server de Minecraft BautiLand.'
