@@ -3128,7 +3128,9 @@
         {
           "name": "m1la_01",
           "tag": "",
-          "pose": "Totems"
+          "pose": "Totems",
+          "color": "#1f3f9e",
+          "bg": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/crew/m1la_01.jpg"
         }
       ]
     }
