@@ -3098,7 +3098,8 @@
           "name": "Nahuchispi",
           "tag": "",
           "pose": "Pointer",
-          "color": "#4fc3f7"
+          "color": "#4fc3f7",
+          "bg": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/crew/nahuchispi.jpg"
         },
         {
           "name": "Brindon03",

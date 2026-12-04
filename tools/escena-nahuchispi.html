@@ -1,0 +1,355 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three'
+
+const W = 1920, H = 1080
+// ---------- RNG determinista ----------
+let seed = 1337
+const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646 }
+const rr = (a, b) => a + rnd() * (b - a)
+
+// ---------- Texturas pixel art procedurales (16x16) ----------
+function tex (draw) {
+  const c = document.createElement('canvas'); c.width = c.height = 16
+  const g = c.getContext('2d'); draw(g)
+  const t = new THREE.CanvasTexture(c)
+  t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestMipmapNearestFilter
+  t.colorSpace = THREE.SRGBColorSpace
+  return t
+}
+const px = (g, x, y, c) => { g.fillStyle = c; g.fillRect(x, y, 1, 1) }
+function noiseFill (g, cols) { for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) px(g, x, y, cols[Math.floor(rnd() * cols.length)]) }
+
+const T = {}
+// corteza de abedul: blanco con manchas negras horizontales
+T.bark = tex(g => {
+  noiseFill(g, ['#e8e4dc', '#dedad1', '#f2efe8', '#d4d0c6'])
+  for (let i = 0; i < 7; i++) {
+    const y = Math.floor(rnd() * 16), x = Math.floor(rnd() * 14), l = 2 + Math.floor(rnd() * 4)
+    for (let k = 0; k < l; k++) px(g, (x + k) % 16, y, rnd() < 0.7 ? '#2a2826' : '#4a4643')
+    if (rnd() < 0.5) px(g, x, (y + 1) % 16, '#3a3734')
+  }
+})
+T.logTop = tex(g => {
+  noiseFill(g, ['#e8e4dc', '#dedad1'])
+  g.fillStyle = '#d9c38f'; g.fillRect(1, 1, 14, 14)
+  g.fillStyle = '#c4aa72'; g.fillRect(3, 3, 10, 10)
+  g.fillStyle = '#d9c38f'; g.fillRect(5, 5, 6, 6)
+  g.fillStyle = '#b89a5e'; g.fillRect(7, 7, 2, 2)
+})
+// tronco acostado (paredes de la casa)
+T.barkSide = tex(g => {
+  noiseFill(g, ['#e8e4dc', '#dedad1', '#f2efe8', '#d4d0c6'])
+  for (let i = 0; i < 7; i++) {
+    const x = Math.floor(rnd() * 16), y = Math.floor(rnd() * 14), l = 2 + Math.floor(rnd() * 4)
+    for (let k = 0; k < l; k++) px(g, x, (y + k) % 16, rnd() < 0.7 ? '#2a2826' : '#4a4643')
+  }
+})
+T.charred = tex(g => noiseFill(g, ['#1c1a19', '#262321', '#151312', '#33302d', '#3d2a1f']))
+T.leaves = tex(g => {
+  g.clearRect(0, 0, 16, 16)
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+    if (rnd() < 0.13) continue
+    px(g, x, y, ['#b3121b', '#cf1f23', '#8f0c16', '#e0362c', '#a51420', '#d9472a'][Math.floor(rnd() * 6)])
+  }
+})
+T.leavesBurnt = tex(g => {
+  g.clearRect(0, 0, 16, 16)
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+    if (rnd() < 0.3) continue
+    px(g, x, y, ['#3a1612', '#5a1a12', '#2a0f0c', '#7a2a12', '#ff7a1a'][Math.floor(rnd() * 5)])
+  }
+})
+T.grassTop = tex(g => noiseFill(g, ['#b8222a', '#a51d26', '#c9302c', '#9a1822', '#d23a2e']))
+T.grassSide = tex(g => {
+  noiseFill(g, ['#7a5236', '#6b4630', '#86603f', '#5e3d29'])
+  for (let x = 0; x < 16; x++) { const d = 2 + Math.floor(rnd() * 3); for (let y = 0; y < d; y++) px(g, x, y, ['#b8222a', '#a51d26', '#c9302c'][Math.floor(rnd() * 3)]) }
+})
+T.dirt = tex(g => noiseFill(g, ['#7a5236', '#6b4630', '#86603f', '#5e3d29']))
+T.glass = tex(g => {
+  g.clearRect(0, 0, 16, 16)
+  g.fillStyle = 'rgba(210,235,245,0.18)'; g.fillRect(0, 0, 16, 16)
+  g.fillStyle = '#e9f6fb'
+  g.fillRect(0, 0, 16, 1); g.fillRect(0, 15, 16, 1); g.fillRect(0, 0, 1, 16); g.fillRect(15, 0, 1, 16)
+  px(g, 3, 3, '#ffffff'); px(g, 4, 4, '#ffffff'); px(g, 5, 5, '#ffffff'); px(g, 3, 5, '#ffffff')
+})
+T.planks = tex(g => {
+  noiseFill(g, ['#d8c48c', '#cdb67c', '#e0cd98'])
+  g.fillStyle = '#a48c56'; for (const y of [3, 7, 11, 15]) g.fillRect(0, y, 16, 1)
+})
+T.shelf = tex(g => {
+  noiseFill(g, ['#8a6a3a'])
+  const cs = ['#3d5ba8', '#a83d3d', '#3da85a', '#c9a23a', '#6a3da8']
+  for (const y of [1, 9]) for (let x = 1; x < 15; x++) { g.fillStyle = cs[Math.floor(rnd() * cs.length)]; g.fillRect(x, y, 1, 6) }
+})
+T.lantern = tex(g => { noiseFill(g, ['#ffcf6a', '#ffb547', '#ffe08f']); g.fillStyle = '#3a2a1a'; g.fillRect(0, 0, 16, 2); g.fillRect(0, 14, 16, 2) })
+
+// llama tipo Minecraft (sprite 16x32 con alfa)
+function fireTex (s) {
+  const c = document.createElement('canvas'); c.width = 16; c.height = 32
+  const g = c.getContext('2d')
+  seed = s
+  for (let x = 0; x < 16; x++) {
+    const h = 10 + Math.floor(rnd() * 20)
+    for (let y = 0; y < h; y++) {
+      const t = y / h
+      const col = t < 0.35 ? '#fff3a0' : t < 0.65 ? '#ffb02a' : t < 0.85 ? '#ff6a10' : '#d2300a'
+      if (rnd() < 0.08 + t * 0.25) continue
+      g.fillStyle = col; g.fillRect(x, 31 - y, 1, 1)
+    }
+  }
+  const t = new THREE.CanvasTexture(c)
+  t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.colorSpace = THREE.SRGBColorSpace
+  return t
+}
+seed = 1337
+
+// ---------- Mundo de bloques ----------
+const world = new Map() // "x,y,z" -> tipo
+const key = (x, y, z) => x + ',' + y + ',' + z
+const set = (x, y, z, t) => world.set(key(x, y, z), t)
+const get = (x, y, z) => world.get(key(x, y, z))
+const del = (x, y, z) => world.delete(key(x, y, z))
+
+const fires = [] // posiciones de fuego
+const trees = []
+
+function canopy (cx, cy, cz, rx, ry, burnt) {
+  for (let x = -rx; x <= rx; x++) for (let y = -ry; y <= ry; y++) for (let z = -rx; z <= rx; z++) {
+    const n = (x * x) / (rx * rx) + (y * y) / (ry * ry) + (z * z) / (rx * rx)
+    const wob = 0.82 + 0.25 * Math.sin(x * 0.7 + z * 0.4) * Math.cos(y * 0.6 + x * 0.3)
+    if (n > wob) continue
+    if (n < wob - 0.35) continue // hueco por dentro (no se ve)
+    if (rnd() < 0.1) continue // huecos sueltos
+    const X = cx + x, Y = cy + y, Z = cz + z
+    if (get(X, Y, Z)) continue
+    set(X, Y, Z, burnt && rnd() < burnt ? 'leavesBurnt' : 'leaves')
+  }
+}
+
+function tree (cx, cz, w, h, cr, opts = {}) {
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) for (let z = 0; z < w; z++) set(cx + x, y, cz + z, 'log')
+  const mid = (w - 1) / 2
+  // ramas
+  for (let i = 0; i < 4; i++) {
+    const by = Math.floor(h * rr(0.62, 0.9)); const dx = rnd() < 0.5 ? -1 : 1; const dz = rnd() < 0.5 ? -1 : 1
+    for (let k = 1; k < 6; k++) set(Math.round(cx + mid + dx * k), by + Math.floor(k / 2), Math.round(cz + mid + dz * k * 0.5), 'log')
+  }
+  canopy(Math.round(cx + mid), Math.round(h - cr * 0.15), Math.round(cz + mid), cr, Math.round(cr * 0.75), opts.burnt)
+  // copas secundarias para que sea tupido
+  for (let i = 0; i < 4; i++) canopy(Math.round(cx + mid + rr(-cr * 0.7, cr * 0.7)), Math.round(h - cr * rr(0.3, 0.7)), Math.round(cz + mid + rr(-cr * 0.7, cr * 0.7)), Math.round(cr * 0.6), Math.round(cr * 0.45), opts.burnt)
+  trees.push({ cx, cz, w, h })
+}
+
+// --- árbol de Nahuel: abedul 3x3 gigante con la casa 10x10x5 ---
+const MAIN = { x: -1, z: -1, w: 3, h: 64 }
+tree(MAIN.x, MAIN.z, MAIN.w, MAIN.h, 17, { burnt: 0.12 })
+const HY = 26 // altura de la casa
+// casa: 10x10 de planta, 5 de alto, paredes de troncos de abedul acostados
+const hx0 = -5, hx1 = 5, hz0 = -5, hz1 = 5
+for (let x = hx0; x <= hx1; x++) for (let z = hz0; z <= hz1; z++) for (let y = HY; y < HY + 6; y++) {
+  const edge = x === hx0 || x === hx1 || z === hz0 || z === hz1
+  const floor = y === HY, roof = y === HY + 5
+  if (floor) set(x, y, z, 'planks')
+  else if (roof) set(x, y, z, 'logH')
+  else if (edge) set(x, y, z, 'logH')
+  else if (!get(x, y, z)) del(x, y, z)
+}
+// tronco por dentro de la casa se mantiene (es el árbol)
+// ventanas: una larga al frente y ventanitas a los costados
+for (let x = hx0 + 2; x <= hx1 - 2; x++) for (let y = HY + 2; y <= HY + 3; y++) set(x, y, hz1, 'glass')
+for (const z of [-2, -1, 1, 2]) { set(hx0, HY + 2, z, 'glass'); set(hx0, HY + 3, z, 'glass'); set(hx1, HY + 2, z, 'glass'); set(hx1, HY + 3, z, 'glass') }
+// algo de adentro (borroso tras el vidrio)
+for (let x = hx0 + 1; x <= hx1 - 1; x++) { set(x, HY + 1, hz0 + 1, 'shelf'); set(x, HY + 2, hz0 + 1, 'shelf') }
+set(hx0 + 2, HY + 4, 2, 'lantern'); set(hx1 - 2, HY + 4, 2, 'lantern')
+// borde/plataforma debajo de la casa
+for (let x = hx0 - 1; x <= hx1 + 1; x++) for (let z = hz0 - 1; z <= hz1 + 1; z++) if (x === hx0 - 1 || x === hx1 + 1 || z === hz0 - 1 || z === hz1 + 1) if (rnd() < 0.85) set(x, HY, z, 'logH')
+
+// árbol a la izquierda (como en el boceto)
+tree(-27, 6, 2, 56, 13, { burnt: 0.25 })
+
+// bosque tupido alrededor y al fondo
+const spots = []
+function free (x, z, d) { return spots.every(s => (s.x - x) ** 2 + (s.z - z) ** 2 > d * d) }
+spots.push({ x: 0, z: 0 }, { x: -27, z: 6 })
+for (let i = 0; i < 900 && spots.length < 95; i++) {
+  const x = Math.round(rr(-140, 140)), z = Math.round(rr(-170, 25))
+  if (z > -8 && Math.abs(x) < 16) continue // frente despejado de la casa
+  if (z > 10 && Math.abs(x) < 34) continue
+  if (!free(x, z, 15)) continue
+  spots.push({ x, z })
+  const w = rnd() < 0.55 ? 2 : (rnd() < 0.5 ? 3 : 1)
+  tree(x, z, w, Math.round(rr(44, 74)), Math.round(rr(11, 17)), { burnt: rnd() < 0.3 ? rr(0.1, 0.4) : 0 })
+}
+
+// ---------- daño por fuego: bloques rotos, chamuscados y fuego ----------
+function burnAround (cx, cy, cz, r, n) {
+  for (let i = 0; i < n; i++) {
+    const x = Math.round(cx + rr(-r, r)), y = Math.round(cy + rr(-r, r)), z = Math.round(cz + rr(-r, r))
+    const t = get(x, y, z)
+    if (!t || t === 'glass') continue
+    const roll = rnd()
+    if (roll < 0.4) { del(x, y, z) } // bloque roto
+    else if (roll < 0.75 && t !== 'leaves' && t !== 'leavesBurnt') set(x, y, z, 'charred')
+    else if (t === 'leaves') set(x, y, z, 'leavesBurnt')
+    if (rnd() < 0.55 && !get(x, y + 1, z)) fires.push([x, y + 1, z])
+  }
+}
+// la casa y el árbol principal se están quemando
+burnAround(hx1, HY + 4, hz1, 3, 70)
+burnAround(hx1 - 1, HY + 1, hz1, 2, 25)
+burnAround(hx0 + 1, HY + 5, hz1, 2, 25)
+burnAround(hx0, HY + 2, hz1, 3, 40)
+burnAround(hx1, HY + 5, hz0, 3, 30)
+burnAround(0, HY + 6, 0, 4, 40)
+burnAround(1, 12, 1, 3, 30)
+burnAround(0, MAIN.h - 6, 0, 9, 160)
+burnAround(-26, 30, 6, 3, 40)
+burnAround(-26, 50, 6, 8, 120)
+for (const t of trees.slice(2)) if (rnd() < 0.4) burnAround(t.cx, rr(10, t.h), t.cz, 5, 40)
+// fuego sobre el techo y el pasto
+for (let i = 0; i < 26; i++) { const x = Math.round(rr(hx0, hx1)), z = Math.round(rr(hz0, hz1)); if (get(x, HY + 5, z) && !get(x, HY + 6, z)) fires.push([x, HY + 6, z]) }
+for (let i = 0; i < 70; i++) { const x = Math.round(rr(-45, 45)), z = Math.round(rr(-30, 22)); fires.push([x, 1, z]) }
+
+// suelo de pasto rojo
+const GROUND = 1
+for (let x = -170; x <= 170; x++) for (let z = -200; z <= 60; z++) set(x, 0, z, 'grass')
+// bloques rotos/caídos por el piso cerca de la casa
+for (let i = 0; i < 120; i++) { const x = Math.round(rr(-20, 20)), z = Math.round(rr(-14, 18)); if (!get(x, 1, z) && rnd() < 0.6) set(x, 1, z, rnd() < 0.5 ? 'charred' : 'log') }
+
+// ---------- three.js ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })
+renderer.setSize(W, H); renderer.setPixelRatio(1)
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05
+renderer.outputColorSpace = THREE.SRGBColorSpace
+document.body.appendChild(renderer.domElement)
+const scene = new THREE.Scene()
+const sky = new THREE.Color('#9fd8ef')
+scene.background = sky
+scene.fog = new THREE.Fog('#bcd9e6', 70, 260)
+
+const cam = new THREE.PerspectiveCamera(52, W / H, 0.5, 900)
+cam.position.set(5, 17, 44)
+cam.lookAt(-1, 32, 0)
+
+scene.add(new THREE.HemisphereLight('#cfeeff', '#7a1a14', 1.15))
+const sun = new THREE.DirectionalLight('#fff1d6', 2.4)
+sun.position.set(-80, 140, 90); sun.target.position.set(0, 20, 0)
+sun.castShadow = true
+sun.shadow.mapSize.set(4096, 4096)
+Object.assign(sun.shadow.camera, { left: -110, right: 110, top: 110, bottom: -110, near: 10, far: 400 })
+sun.shadow.bias = -0.0006
+scene.add(sun, sun.target)
+
+const mats = {
+  log: [T.bark, T.bark, T.logTop, T.logTop, T.bark, T.bark],
+  logH: [T.logTop, T.logTop, T.barkSide, T.barkSide, T.barkSide, T.barkSide],
+  leaves: T.leaves, leavesBurnt: T.leavesBurnt, charred: T.charred,
+  grass: [T.grassSide, T.grassSide, T.grassTop, T.dirt, T.grassSide, T.grassSide],
+  glass: T.glass, planks: T.planks, shelf: T.shelf, lantern: T.lantern
+}
+function material (t, k) {
+  const o = { map: t, roughness: 0.95, metalness: 0 }
+  if (k === 'leaves' || k === 'leavesBurnt') { o.alphaTest = 0.5; o.side = THREE.DoubleSide }
+  if (k === 'glass') { o.transparent = true; o.depthWrite = false; o.roughness = 0.1 }
+  if (k === 'lantern') { o.emissive = new THREE.Color('#ffb547'); o.emissiveMap = t; o.emissiveIntensity = 1.6 }
+  if (k === 'leavesBurnt') { o.emissive = new THREE.Color('#ff5a10'); o.emissiveIntensity = 0.25 }
+  return new THREE.MeshStandardMaterial(o)
+}
+
+// solo bloques con alguna cara expuesta
+const solidish = t => t && t !== 'glass' && t !== 'leaves' && t !== 'leavesBurnt'
+const groups = {}
+for (const [k, t] of world) {
+  const [x, y, z] = k.split(',').map(Number)
+  if (t === 'grass') { // el pasto: solo el de arriba hace falta, se dibuja aparte como plano
+    continue
+  }
+  if (solidish(get(x + 1, y, z)) && solidish(get(x - 1, y, z)) && solidish(get(x, y + 1, z)) && solidish(get(x, y - 1, z)) && solidish(get(x, y, z + 1)) && solidish(get(x, y, z - 1))) continue
+  ;(groups[t] = groups[t] || []).push([x, y, z])
+}
+const box = new THREE.BoxGeometry(1, 1, 1)
+const dummy = new THREE.Object3D()
+for (const [t, list] of Object.entries(groups)) {
+  const m = mats[t]
+  const mat = Array.isArray(m) ? m.map(tt => material(tt, t)) : material(m, t)
+  const im = new THREE.InstancedMesh(box, mat, list.length)
+  list.forEach(([x, y, z], i) => { dummy.position.set(x + 0.5, y + 0.5, z + 0.5); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix) })
+  im.castShadow = t !== 'glass'; im.receiveShadow = true
+  scene.add(im)
+}
+// suelo: grilla de bloques de pasto (solo la capa de arriba visible)
+{
+  const cnt = []
+  for (let x = -170; x <= 170; x++) for (let z = -200; z <= 60; z++) cnt.push([x, z])
+  const mat = mats.grass.map(tt => material(tt, 'grass'))
+  const im = new THREE.InstancedMesh(box, mat, cnt.length)
+  cnt.forEach(([x, z], i) => { dummy.position.set(x + 0.5, 0.5 - (rnd() < 0.04 ? 0.0 : 0), z + 0.5); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix) })
+  im.receiveShadow = true
+  scene.add(im)
+}
+// pastito rojo alto (cruces)
+{
+  const c = document.createElement('canvas'); c.width = c.height = 16; const g = c.getContext('2d')
+  for (let x = 1; x < 15; x += 2) { const h = 6 + Math.floor(rnd() * 9); for (let y = 0; y < h; y++) px(g, x + (y > h / 2 ? (rnd() < 0.5 ? -1 : 0) : 0), 15 - y, ['#c42a2c', '#a51d26', '#e04a36'][Math.floor(rnd() * 3)]) }
+  const t = new THREE.CanvasTexture(c); t.magFilter = THREE.NearestFilter; t.colorSpace = THREE.SRGBColorSpace
+  const mat = new THREE.MeshStandardMaterial({ map: t, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 1 })
+  const pl = new THREE.PlaneGeometry(1, 1)
+  const n = 9000
+  const im = new THREE.InstancedMesh(pl, mat, n * 2)
+  let j = 0
+  for (let i = 0; i < n; i++) {
+    const x = Math.floor(rr(-90, 90)), z = Math.floor(rr(-80, 50))
+    if (get(x, 1, z)) continue
+    for (const r of [Math.PI / 4, -Math.PI / 4]) { dummy.position.set(x + 0.5, 1.5, z + 0.5); dummy.rotation.set(0, r, 0); dummy.updateMatrix(); im.setMatrixAt(j++, dummy.matrix) }
+  }
+  im.count = j; im.receiveShadow = true; scene.add(im)
+}
+// fuego: dos planos cruzados por bloque, que brillan
+{
+  const fts = [fireTex(11), fireTex(23), fireTex(37)]
+  const pl = new THREE.PlaneGeometry(1, 2)
+  for (const [fi, ft] of fts.entries()) {
+    const mat = new THREE.MeshBasicMaterial({ map: ft, transparent: true, alphaTest: 0.05, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, color: new THREE.Color(1.6, 1.25, 1.0) })
+    const mine = fires.filter((_, i) => i % 3 === fi)
+    const im = new THREE.InstancedMesh(pl, mat, mine.length * 2)
+    let j = 0
+    for (const [x, y, z] of mine) for (const r of [Math.PI / 4, -Math.PI / 4]) { dummy.position.set(x + 0.5, y + 0.9, z + 0.5); dummy.rotation.set(0, r, 0); dummy.scale.set(1, 1, 1); dummy.updateMatrix(); im.setMatrixAt(j++, dummy.matrix) }
+    scene.add(im)
+  }
+  // luz del fuego
+  const lights = [[hx1, HY + 5, hz1 + 1], [hx0, HY + 3, hz1 + 1], [0, HY + 8, 2], [0, MAIN.h - 6, 6], [-26, 45, 8], [0, 3, 10], [-15, 3, 12], [16, 3, 8]]
+  for (const [x, y, z] of lights) { const l = new THREE.PointLight('#ff7a22', 90, 30, 1.6); l.position.set(x, y, z); scene.add(l) }
+  // luz cálida adentro de la casa (se ve por la ventana)
+  const inl = new THREE.PointLight('#ffc070', 60, 14, 1.5); inl.position.set(0, HY + 3, 3); scene.add(inl)
+}
+// humo
+{
+  const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d')
+  const gr = g.createRadialGradient(32, 32, 2, 32, 32, 32); gr.addColorStop(0, 'rgba(70,64,62,0.55)'); gr.addColorStop(1, 'rgba(70,64,62,0)')
+  g.fillStyle = gr; g.fillRect(0, 0, 64, 64)
+  const t = new THREE.CanvasTexture(c)
+  const mat = new THREE.SpriteMaterial({ map: t, depthWrite: false, fog: true })
+  const src = [[hx1, HY + 6, hz1], [0, MAIN.h - 4, 0], [-26, 50, 6], [hx0, HY + 4, hz1]]
+  for (const [x, y, z] of src) for (let i = 0; i < 14; i++) {
+    const s = new THREE.Sprite(mat); const k = i / 14
+    s.position.set(x + rr(-2, 2) + k * 10, y + k * 26, z + rr(-2, 2)); s.scale.setScalar(5 + k * 16)
+    scene.add(s)
+  }
+}
+// brasas flotando
+{
+  const g = new THREE.BufferGeometry(); const p = []
+  for (let i = 0; i < 700; i++) p.push(rr(-35, 30), rr(2, 70), rr(-20, 30))
+  g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3))
+  scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: '#ffaa40', size: 0.35, transparent: true, opacity: 0.9, toneMapped: false })))
+}
+
+renderer.render(scene, cam)
+window.__done = true
+</script></body></html>
