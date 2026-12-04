@@ -333,6 +333,7 @@
     const RIGS = {
         // TakeoutBard: látigo en la derecha que restalla, carrito colgando en la izquierda, actitud de showman
         Showman: {
+            still: 1.45,
             setup (v, s) {
                 s.r = hand(v.playerObject.skin.rightArm, tag(buildItem(v, 'whip')), { rz: Math.PI / 4 })
                 s.l = hand(v.playerObject.skin.leftArm, tag(buildItem(v, 'minecart')), { rx: 0, gx: 0, gy: -3, z: 1.5 })
@@ -358,6 +359,7 @@
         },
         // Brindon: levanta el tótem para mostrarlo, el pico al hombro
         Miner: {
+            still: 1.0,
             setup (v, s) {
                 s.r = hand(v.playerObject.skin.rightArm, tag(buildItem(v, 'diamond_pickaxe')), { rx: -Math.PI + 0.3, gx: 3, gy: 3 })
                 s.l = hand(v.playerObject.skin.leftArm, tag(buildItem(v, 'totem')), { gx: 0, gy: 3.6, z: 1.6 })
@@ -378,6 +380,7 @@
         },
         // TH3_M0NK3Y: estira la antorcha de redstone hacia adelante para alumbrar la cueva, pólvora en la otra mano
         Explorer: {
+            still: 1.2,
             setup (v, s) {
                 s.r = hand(v.playerObject.skin.rightArm, tag(buildItem(v, 'redstone_torch')), { gx: 0, gy: 2.8, z: 0.8 })
                 s.l = hand(v.playerObject.skin.leftArm, tag(buildItem(v, 'gunpowder')), { rx: 0, gx: 0, gy: 1, z: 1.4 })
@@ -402,6 +405,7 @@
         },
         // _franco1891: raspa la espada de netherite encantada contra el mechero y saltan chispas
         Sparks: {
+            still: 0.3,
             setup (v, s) {
                 s.r = hand(v.playerObject.skin.rightArm, tag(buildItem(v, 'netherite_sword')), { rz: Math.PI / 4 })
                 s.l = hand(v.playerObject.skin.leftArm, tag(buildItem(v, 'flint_and_steel')), { gx: 1, gy: 1 })
@@ -435,6 +439,7 @@
         },
         // m1la_01 (Mila): un tótem en cada mano, levantados como mostrando que no se muere más
         Totems: {
+            still: 0.65,
             setup (v, s) {
                 s.r = hand(v.playerObject.skin.rightArm, tag(buildItem(v, 'totem')), { gx: 0, gy: 3.6, z: 1.6 })
                 s.l = hand(v.playerObject.skin.leftArm, tag(buildItem(v, 'totem')), { gx: 0, gy: 3.6, z: 1.6 })
@@ -459,19 +464,27 @@
         },
         // Praisedermine12: el dueño, manos atrás, mentón arriba, escribiendo en el chat
         Boss: {
+            live: true, // Praise sí se mueve: escribe el comando con las manos
             setup () {},
             pose (p, t) {
-                alive(p, t)
+                alive(p, t, 0.4)
                 const sk = p.skin
-                sk.rightArm.rotation.x = 0.35; sk.rightArm.rotation.z = 0.05
-                sk.leftArm.rotation.x = 0.35; sk.leftArm.rotation.z = -0.05
-                sk.head.rotation.x = -0.18 + Math.sin(t * 0.8) * 0.03
-                sk.head.rotation.y = 0.15 + Math.sin(t * 0.5) * 0.1
-                sk.rightLeg.rotation.z = 0.1; sk.leftLeg.rotation.z = -0.1
+                const r = Math.max(0, Math.sin(t * 17)) ; const l = Math.max(0, Math.sin(t * 17 + 2.1))
+                const pause = (t % 4.5) > 3.2 ? 0 : 1 // tipea, para, vuelve a tipear
+                sk.rightArm.rotation.x = -1.05 - r * 0.16 * pause
+                sk.rightArm.rotation.z = 0.08
+                sk.rightArm.rotation.y = 0
+                sk.leftArm.rotation.x = -1.05 - l * 0.16 * pause
+                sk.leftArm.rotation.z = -0.08
+                sk.leftArm.rotation.y = 0
+                sk.head.rotation.x = 0.28
+                sk.head.rotation.y = Math.sin(t * 0.6) * 0.05
+                sk.body.rotation.x = 0.06
             }
         },
         // Nahuchispi (sin items por ahora): señala a cámara, canchero
         Pointer: {
+            still: 1.6,
             setup () {},
             pose (p, t) {
                 alive(p, t)
@@ -498,7 +511,9 @@
             if (!rig || !skinview3d.FunctionAnimation) return false
             const state = {}
             try { rig.setup(viewer, state) } catch (e) { console.warn('[Showcase] items', e) }
-            viewer.animation = new skinview3d.FunctionAnimation((player, progress) => rig.pose(player, progress, state))
+            // Por ahora quietos: se congela la pose en un cuadro lindo (salvo los que tienen live)
+            const T0 = rig.live ? null : (rig.still != null ? rig.still : 1)
+            viewer.animation = new skinview3d.FunctionAnimation((player, progress) => rig.pose(player, T0 == null ? progress : T0, state))
             viewer.animation.speed = 1
             return true
         },
