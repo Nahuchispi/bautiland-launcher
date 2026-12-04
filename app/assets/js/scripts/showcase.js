@@ -201,8 +201,8 @@
     // El fondo se pinta UNA vez en un canvas con el color del integrante (estilo GTA) y se cachea.
     // Así no hay filtros ni mezclas CSS recalculándose en cada cuadro (eso era lo que daba lag).
     const tintCache = new Map()
-    function tinted (url, color) {
-        const k = url + '|' + color
+    function tinted (url, color, blur) {
+        const k = url + '|' + color + '|' + (blur || 0)
         if (tintCache.has(k)) return tintCache.get(k)
         const p = new Promise((resolve, reject) => {
             const im = new Image()
@@ -214,7 +214,7 @@
                     const g = c.getContext('2d')
                     const dark = isDarkColor(color); const light = isLightColor(color)
                     g.filter = dark ? 'grayscale(1) contrast(1.15) brightness(1.05)' : light ? 'grayscale(1) contrast(0.8) brightness(1.6)' : 'grayscale(1) contrast(0.85) brightness(1.7)'
-                    g.drawImage(im, 0, 0, w, h)
+                    if (blur) { g.filter += ` blur(${blur}px)`; const m = blur * 3; g.drawImage(im, -m, -m, w + 2 * m, h + 2 * m) } else g.drawImage(im, 0, 0, w, h)
                     g.filter = 'none'
                     if (dark) { g.globalCompositeOperation = 'multiply'; g.globalAlpha = 0.35; g.fillStyle = '#1a1a22'; g.fillRect(0, 0, w, h) } else if (light) { g.globalCompositeOperation = 'screen'; g.globalAlpha = 0.15; g.fillStyle = '#fff'; g.fillRect(0, 0, w, h) } else {
                         g.globalCompositeOperation = 'color'; g.globalAlpha = 0.9; g.fillStyle = color; g.fillRect(0, 0, w, h)
@@ -241,7 +241,8 @@
             return
         }
         root.classList.add('hasImg')
-        tinted(use, color || '#39d353').then(u => {
+        const blur = root.hasAttribute('data-me') ? 9 : 0
+        tinted(use, color || '#39d353', blur).then(u => {
             if (tok !== bgToken) return
             img.style.backgroundImage = `url("${u}")`
             root.classList.add('tinted')
