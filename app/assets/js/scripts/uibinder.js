@@ -110,7 +110,7 @@ async function showMainUI(data){
         }
 
         setTimeout(() => {
-            if(window.BautiShowcase) window.BautiShowcase.ambient(true)
+            if(window.BautiShowcase) { const acc = ConfigManager.getSelectedAccount(); window.BautiShowcase.ambient(true, acc ? acc.displayName : '') }
             $('#loadingContainer').fadeOut(500, () => {
                 $('#loadSpinnerImage').removeClass('rotating')
             })

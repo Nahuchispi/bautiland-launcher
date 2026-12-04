@@ -4257,3 +4257,8 @@ body {
 #bautiShowcase[data-mode="ambient"] .bsScene { filter: none !important; }
 #bautiShowcase[data-mode="ambient"] .bsScene::after { content: ''; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.38); pointer-events: none; }
 #bautiShowcase[data-mode="ambient"].bsIn .bsScene { animation-duration: 8.4s; }
+
+/* Inicio: el integrante logueado, fijo y protagonista */
+#bautiShowcase[data-mode="ambient"][data-me] .bsChar { opacity: 1; transform: translateX(-50%) scale(1); }
+#bautiShowcase[data-mode="ambient"][data-me] .bsScene { filter: brightness(0.72) saturate(0.95); }
+#bautiShowcase[data-mode="ambient"][data-me] .bsCaption { opacity: 0.8; }

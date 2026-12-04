@@ -323,13 +323,35 @@
         visible = true
         root.classList.add('bsVisible')
         if (viewer) viewer.renderPaused = false
-        if (prev === null) showMember(idx)
         clearInterval(timer)
+        const me = mode === 'ambient' ? meIndex() : -1
+        root.toggleAttribute('data-me', me >= 0)
+        if (me >= 0) {
+            // Inicio: se queda fijo el integrante que inicio sesion, con su pose
+            if (prev !== 'ambient' || (idx % crew.length) !== me) { idx = me; showMember(idx) }
+            return
+        }
+        if (prev === null) showMember(idx)
         timer = setInterval(tick, mode === 'ambient' ? AMBIENT_MS : SLIDE_MS)
     }
 
+    // Integrante logueado (nick de la cuenta seleccionada)
+    let meName = ''
+    function meIndex () {
+        if (!meName) return -1
+        const n = meName.toLowerCase()
+        return crew.findIndex(m => m.name.toLowerCase() === n)
+    }
+    function setMe (nick) {
+        const next = typeof nick === 'string' ? nick : ''
+        if (next === meName) return
+        meName = next
+        if (visible && mode === 'ambient') { const was = mode; mode = ''; visible = true; show(was) }
+    }
+
     // Fondo del inicio: las mismas fotos, mas tenues y lentas, detras de la UI.
-    function ambient (on) {
+    function ambient (on, nick) {
+        if (nick !== undefined) meName = typeof nick === 'string' ? nick : ''
         ambientOn = !!on
         if (ambientOn) show('ambient')
         else if (mode === 'ambient') reallyHide()
@@ -375,7 +397,8 @@
         saveCrew(clean)
         crew = shuffle(clean)
         idx = Math.floor(Math.random() * crew.length)
+        if (visible && mode === 'ambient' && meIndex() >= 0) { idx = meIndex(); showMember(idx) }
     }
 
-    window.BautiShowcase = { show, hide, ambient, setProgress, setCrew }
+    window.BautiShowcase = { show, hide, ambient, setProgress, setCrew, setMe }
 })()

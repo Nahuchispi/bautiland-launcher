@@ -153,6 +153,7 @@ function updateSelectedAccount(authUser){
         }
     }
     user_text.innerHTML = username
+    if(window.BautiShowcase && window.BautiShowcase.setMe) window.BautiShowcase.setMe(authUser && authUser.displayName ? authUser.displayName : '')
 }
 updateSelectedAccount(ConfigManager.getSelectedAccount())
 
