@@ -4262,3 +4262,7 @@ body {
 #bautiShowcase[data-mode="ambient"][data-me] .bsChar { opacity: 1; transform: translateX(-50%) scale(1); }
 #bautiShowcase[data-mode="ambient"][data-me] .bsScene { filter: brightness(0.72) saturate(0.95); }
 #bautiShowcase[data-mode="ambient"][data-me] .bsCaption { opacity: 0.8; }
+/* Inicio: foto del grupo con blur, pintada del color del integrante (quieta, sin Ken Burns para no laguear) */
+#bautiShowcase[data-mode="ambient"][data-me] .bsScene { animation: none !important; }
+#bautiShowcase[data-mode="ambient"][data-me] .bsImg { filter: blur(10px) !important; transform: scale(1.08); }
+#bautiShowcase[data-mode="ambient"][data-me]:not(.tinted) .bsImg { filter: grayscale(1) blur(10px) !important; }
