@@ -33,8 +33,8 @@
     ]
     const ANIMS = ['Walking', 'Idle', 'Wave', 'Running', 'Idle', 'Crouch']
     const POSES = [-0.6, 0.55, -0.35, 0.45, -0.5]
-    const SLIDE_MS = 5200
-    const AMBIENT_MS = 11000
+    const SLIDE_MS = 4200
+    const AMBIENT_MS = 8000
 
     let skinview3d = null
     let items = null
@@ -115,7 +115,7 @@
         pctEl = root.querySelector('.bsPct')
         const custom = 'assets/images/showcase-bg.jpg'
         const probe = new Image()
-        probe.onload = () => { defaultBg = custom; if (!crew[idx % crew.length].bg) setBg(null) }
+        probe.onload = () => { defaultBg = custom; const cm = crew[idx % crew.length]; if (!cm.bg) setBg(null, colorOf(cm)) }
         probe.src = custom
         if (skinview3d) {
             try {
@@ -124,6 +124,7 @@
                     width: 520, height: 720
                 })
                 viewer.zoom = 0.78
+                try { viewer.pixelRatio = Math.min(1, window.devicePixelRatio || 1) } catch (e) { /* ignore */ }
                 viewer.fov = 35
                 viewer.autoRotate = false
                 viewer.controls.enableZoom = false
@@ -197,16 +198,58 @@
 
     // Fondo propio por integrante (su momento iconico). Si no tiene, va el atardecer generado.
     let defaultBg = null
-    function setBg (url) {
+    // El fondo se pinta UNA vez en un canvas con el color del integrante (estilo GTA) y se cachea.
+    // Así no hay filtros ni mezclas CSS recalculándose en cada cuadro (eso era lo que daba lag).
+    const tintCache = new Map()
+    function tinted (url, color) {
+        const k = url + '|' + color
+        if (tintCache.has(k)) return tintCache.get(k)
+        const p = new Promise((resolve, reject) => {
+            const im = new Image()
+            im.crossOrigin = 'anonymous'
+            im.onload = () => {
+                try {
+                    const w = Math.min(1600, im.naturalWidth); const h = Math.round(im.naturalHeight * w / im.naturalWidth)
+                    const c = document.createElement('canvas'); c.width = w; c.height = h
+                    const g = c.getContext('2d')
+                    const dark = isDarkColor(color); const light = isLightColor(color)
+                    g.filter = dark ? 'grayscale(1) contrast(1.15) brightness(1.05)' : light ? 'grayscale(1) contrast(0.8) brightness(1.6)' : 'grayscale(1) contrast(0.85) brightness(1.7)'
+                    g.drawImage(im, 0, 0, w, h)
+                    g.filter = 'none'
+                    if (dark) { g.globalCompositeOperation = 'multiply'; g.globalAlpha = 0.35; g.fillStyle = '#1a1a22'; g.fillRect(0, 0, w, h) } else if (light) { g.globalCompositeOperation = 'screen'; g.globalAlpha = 0.15; g.fillStyle = '#fff'; g.fillRect(0, 0, w, h) } else {
+                        g.globalCompositeOperation = 'color'; g.globalAlpha = 0.9; g.fillStyle = color; g.fillRect(0, 0, w, h)
+                        g.globalCompositeOperation = 'screen'; g.globalAlpha = 0.25; g.fillRect(0, 0, w, h)
+                    }
+                    c.toBlob(b => b ? resolve(URL.createObjectURL(b)) : reject(new Error('blob')), 'image/jpeg', 0.9)
+                } catch (e) { reject(e) }
+            }
+            im.onerror = () => reject(new Error('img'))
+            im.src = url
+        })
+        p.catch(() => tintCache.delete(k))
+        tintCache.set(k, p)
+        return p
+    }
+    let bgToken = 0
+    function setBg (url, color) {
         const img = root.querySelector('.bsImg')
         const use = url || defaultBg
-        if (use) {
-            img.style.backgroundImage = `url("${use.replace(/"/g, '%22')}")`
-            root.classList.add('hasImg')
-        } else {
+        const tok = ++bgToken
+        if (!use) {
             img.style.backgroundImage = ''
-            root.classList.remove('hasImg')
+            root.classList.remove('hasImg', 'tinted')
+            return
         }
+        root.classList.add('hasImg')
+        tinted(use, color || '#39d353').then(u => {
+            if (tok !== bgToken) return
+            img.style.backgroundImage = `url("${u}")`
+            root.classList.add('tinted')
+        }).catch(() => {
+            if (tok !== bgToken) return
+            img.style.backgroundImage = `url("${use.replace(/"/g, '%22')}")`
+            root.classList.remove('tinted')
+        })
     }
     function preload (m) {
         if (!m) return
@@ -232,7 +275,8 @@
         tagEl.textContent = m.tag || ''
         momentEl.textContent = m.moment || ''
         typeChat(m.chat)
-        setBg(m.bg)
+        setBg(m.bg, colorOf(m))
+        if (crew.length > 1) { const nx = crew[(i + 1) % crew.length]; if (nx.bg || defaultBg) tinted(nx.bg || defaultBg, colorOf(nx)).catch(() => {}) }
         preload(crew[(i + 1) % crew.length])
         root.classList.add('bsIn')
         if (viewer) {
@@ -273,6 +317,7 @@
         const prev = visible ? mode : null
         mode = newMode || 'boot'
         root.setAttribute('data-mode', mode)
+        if (viewer) { try { viewer.pixelRatio = mode === 'ambient' ? 0.7 : Math.min(1, window.devicePixelRatio || 1) } catch (e) { /* ignore */ } }
         if (visible && prev === mode) return
         if (!visible) shownAt = Date.now()
         visible = true

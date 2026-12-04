@@ -4094,7 +4094,7 @@ body {
     position: absolute; inset: 0;
     transform-origin: 50% 60%;
 }
-#bautiShowcase.bsIn .bsScene { animation: bsKen 5.4s linear both; }
+#bautiShowcase.bsIn .bsScene { animation: bsKen 4.4s linear both; }
 #bautiShowcase .bsSky {
     position: absolute; inset: 0;
     background: linear-gradient(180deg, var(--c3) 0%, var(--c1) 48%, var(--c2) 72%, #ffe2a8 100%);
@@ -4247,3 +4247,13 @@ body {
 #bautiShowcase .bsChatSys { color: #aaaaaa; font-style: italic; font-size: 17px; }
 #bautiShowcase .bsChatSys:empty { display: none; }
 @keyframes bsCaret { 50% { opacity: 0; } }
+
+/* Rendimiento: con el fondo ya pintado en canvas, sin filtros ni mezclas por cuadro */
+#bautiShowcase .bsScene { will-change: transform; }
+#bautiShowcase.tinted .bsImg { filter: none !important; }
+#bautiShowcase.tinted .bsGlow { display: none !important; }
+#bautiShowcase .bsChar { filter: drop-shadow(0 0 3px #120818) !important; will-change: transform; }
+#bautiShowcase[data-mode="ambient"] .bsChar { filter: none !important; }
+#bautiShowcase[data-mode="ambient"] .bsScene { filter: none !important; }
+#bautiShowcase[data-mode="ambient"] .bsScene::after { content: ''; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.38); pointer-events: none; }
+#bautiShowcase[data-mode="ambient"].bsIn .bsScene { animation-duration: 8.4s; }
