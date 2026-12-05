@@ -6,7 +6,7 @@
       "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.13",
+      "version": "1.0.14",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -3415,9 +3415,9 @@
           "name": "blueskies.js",
           "type": "File",
           "artifact": {
-            "size": 1562,
+            "size": 1799,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/server_scripts/blueskies.js",
-            "MD5": "6c1d9c9780ab646a10f0cffe4f69b367",
+            "MD5": "1755483c0d997665670c247ed2cacb2c",
             "path": "kubejs/server_scripts/blueskies.js"
           }
         },
@@ -3492,9 +3492,9 @@
           "name": "blueskies.js",
           "type": "File",
           "artifact": {
-            "size": 2949,
+            "size": 3050,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/startup_scripts/blueskies.js",
-            "MD5": "912c8d740ebdd891e52c04ccaa77b006",
+            "MD5": "d448c1d28413c4585dbc91ba3e8cbe1c",
             "path": "kubejs/startup_scripts/blueskies.js"
           }
         },

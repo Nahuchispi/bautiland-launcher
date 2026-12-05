@@ -33,16 +33,17 @@ ItemEvents.modification(e => {
   })
 })
 
-// End trabado: hay que haber vencido 2 jefes de Blue Skies (se cuentan en server_scripts/blueskies.js)
-var BS_JEFES_KEYS = ['bs_summoner', 'bs_starlit_crusher', 'bs_alchemist', 'bs_arachnarch']
+// End sellado para TODO el server hasta encender los 4 sellos (4 jefes custom: overworld, nether, Everbright, Everdawn).
+// Los sellos se guardan en server.persistentData 'bauti_sello_<n>' (server_scripts/blueskies.js).
+var SELLOS_N = ['overworld', 'nether', 'luz', 'oscuridad']
 ForgeEvents.onEvent('net.minecraftforge.event.entity.EntityTravelToDimensionEvent', ev => {
   var en = ev.entity
   if (!en || !en.isPlayer()) return
   if (String(ev.dimension.location()) !== 'minecraft:the_end') return
   if (en.isCreative() || en.isSpectator()) return
-  var n = 0
-  BS_JEFES_KEYS.forEach(k => { if (en.persistentData.getBoolean(k)) n++ })
-  if (n >= 2) return
+  var pd = en.server.persistentData, n = 0
+  SELLOS_N.forEach(k => { if (pd.getBoolean('bauti_sello_' + k)) n++ })
+  if (n >= 4) return
   ev.setCanceled(true)
-  en.setStatusMessage(Text.of('El End está sellado: vencé 2 jefes de Blue Skies (' + n + '/2)').red())
+  en.setStatusMessage(Text.of('El End está sellado (' + n + '/4 sellos encendidos)').red())
 })
