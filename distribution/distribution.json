@@ -6,7 +6,7 @@
       "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -514,9 +514,9 @@
           "name": "BautiAdmin",
           "type": "ForgeMod",
           "artifact": {
-            "size": 134252,
+            "size": 136100,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautiadmin-1.20.1-1.0.0.jar",
-            "MD5": "85695ad55c8f30d5a5a6d9b4cdd438c5"
+            "MD5": "531b6b57032fbc46fe7b051a1fb0b61d"
           }
         },
         {
@@ -2764,9 +2764,10 @@
           "name": "DistantHorizons.toml",
           "type": "File",
           "artifact": {
-            "size": 39182,
+            "size": 39181,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/config/DistantHorizons.toml",
-            "path": "config/DistantHorizons.toml"
+            "path": "config/DistantHorizons.toml",
+            "MD5": "a1fbd488445debd1dbba6d3b86a6f297"
           }
         },
         {
@@ -2987,6 +2988,16 @@
             "size": 174,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/config/numismatics-common.toml",
             "path": "config/numismatics-common.toml"
+          }
+        },
+        {
+          "id": "oculus.properties",
+          "name": "oculus.properties",
+          "type": "File",
+          "artifact": {
+            "size": 63,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/config/oculus.properties",
+            "path": "config/oculus.properties"
           }
         },
         {
@@ -3378,9 +3389,9 @@
           "name": "sistema.js",
           "type": "File",
           "artifact": {
-            "size": 15942,
+            "size": 16965,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/server_scripts/sistema.js",
-            "MD5": "914720145ada4ac383a817edc995b616",
+            "MD5": "6ebbdf4aca7b05766bc7c432e146407c",
             "path": "kubejs/server_scripts/sistema.js"
           }
         },
@@ -3469,6 +3480,28 @@
             "url": "https://cdn.modrinth.com/data/Q1vvjJYV/versions/Y68yiql9/BSL_v10.1.8.zip",
             "MD5": "d3344fcbaead234ddd9a45e18c05efd9",
             "path": "shaderpacks/BSL_v10.1.8.zip"
+          }
+        },
+        {
+          "id": "ComplementaryReimagined_r5.10.1.zip",
+          "name": "ComplementaryReimagined_r5.10.1.zip",
+          "type": "File",
+          "artifact": {
+            "size": 567666,
+            "url": "https://cdn.modrinth.com/data/HVnmMxH1/versions/fokAwHpM/ComplementaryReimagined_r5.10.1.zip",
+            "MD5": "61c264649b99c8b419dba79ef213d5fd",
+            "path": "shaderpacks/ComplementaryReimagined_r5.10.1.zip"
+          }
+        },
+        {
+          "id": "ComplementaryUnbound_r5.10.1.zip",
+          "name": "ComplementaryUnbound_r5.10.1.zip",
+          "type": "File",
+          "artifact": {
+            "size": 567670,
+            "url": "https://cdn.modrinth.com/data/R6NEzAwj/versions/6R8q1g3h/ComplementaryUnbound_r5.10.1.zip",
+            "MD5": "304deb5d517e994e5d8745a641b8e850",
+            "path": "shaderpacks/ComplementaryUnbound_r5.10.1.zip"
           }
         },
         {

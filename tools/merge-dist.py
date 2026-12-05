@@ -18,8 +18,18 @@ keep = [m for m in os_['modules'] if 'bautiauth' in m['id'] and m['id'] not in n
 os_['modules'] = ns['modules'] + keep
 print('removed', sorted(i for i in oldids - newids if 'bautiauth' not in i)); print('added', sorted(newids - oldids))
 v = os_['version'].split('.'); v[-1] = str(int(v[-1]) + 1); os_['version'] = '.'.join(v); print('server version', os_['version'])
-json.dump(old, open('distribution/distribution.json', 'w'), indent=2, ensure_ascii=False)
 shutil.rmtree(D + '/files', ignore_errors=True); shutil.copytree(tmp + '/servers/BautiLand-1.20.1/files', D + '/files')
+# Archivos de config FORZADOS: con MD5 el launcher los pisa si difieren (config/** es untracked = solo si faltan)
+FORCE = ['config/DistantHorizons.toml']
+def force(ms):
+    for m in ms:
+        a = m.get('artifact', {})
+        if a.get('path') in FORCE:
+            f = D + '/files/' + a['path']; b = open(f, 'rb').read()
+            a['MD5'] = hashlib.md5(b).hexdigest(); a['size'] = len(b); print('forzado', a['path'], a['MD5'])
+        force(m.get('subModules', []))
+force(os_['modules'])
+json.dump(old, open('distribution/distribution.json', 'w'), indent=2, ensure_ascii=False)
 for f in os.listdir(tmp + '/servers/BautiLand-1.20.1/forgemods/required'):
     shutil.copy(tmp + '/servers/BautiLand-1.20.1/forgemods/required/' + f, D + '/forgemods/required/')
 B = 'https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/'

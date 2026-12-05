@@ -413,7 +413,7 @@ _version = 6
 				# NOTE: There WILL be performance hit! 
 				#    Additionally, only stuff that's loaded after you enable this 
 				#    will render their debug wireframes.
-				enableRendering = false
+				enableRendering = true
 
 			[client.advanced.debugging.openGl]
 				#

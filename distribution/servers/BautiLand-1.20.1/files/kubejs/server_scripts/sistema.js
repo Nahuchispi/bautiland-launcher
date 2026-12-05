@@ -11,7 +11,8 @@ const SisRL = Java.loadClass('net.minecraft.resources.ResourceLocation')
 
 // ---------- Niveles y XP
 const SIS_MAX_NIVEL = 44
-function xpPara(lv) { return Math.round(Math.min(60 + 12 * Math.pow(lv, 1.4), 3000)) }
+// v4: subir cuesta ~3 veces mas que antes (nivel 44 = ~160.000 XP en total)
+function xpPara(lv) { return Math.round(Math.min(150 + 30 * Math.pow(lv, 1.5), 9000)) }
 function nivel(pl) { return pl.persistentData.getInt('sis_nivel') }
 function darXP(pl, n, motivo) {
   n = Math.round(n); if (n <= 0) return
@@ -31,8 +32,9 @@ function jefes(pl) { return global.bautiJefes ? global.bautiJefes(pl) : 0 }
 
 // ---------- Stats: cada punto suma esto (11 puntos max por stat)
 const RAMAS = [
-  { id: 'fuerza', nombre: 'FUERZA', mods: [['puffish_attributes:melee_damage', 0.016, 'multiply_base'], ['puffish_attributes:resistance', 0.004, 'add']],
-    bonus: n => `+${Math.round(n * 16) / 10}% daño · +${Math.round(n * 4) / 10}% resist.` },
+  // fuerza sube el daño BASE del jugador: asi se ve en el numero de la espada/hacha
+  { id: 'fuerza', nombre: 'FUERZA', mods: [['minecraft:generic.attack_damage', 0.25, 'base'], ['puffish_attributes:resistance', 0.004, 'add']],
+    bonus: n => `+${n * 0.25} daño de arma · +${Math.round(n * 4) / 10}% resist.` },
   { id: 'vitalidad', nombre: 'VITALIDAD', mods: [['minecraft:generic.max_health', 1, 'add'], ['puffish_attributes:stamina', 0.01, 'multiply_base']],
     bonus: n => `+${n / 2} ❤ · -${n}% hambre` },
   { id: 'agilidad', nombre: 'AGILIDAD', mods: [['minecraft:generic.movement_speed', 0.01, 'multiply_base'], ['puffish_attributes:jump', 0.01, 'multiply_base']],
@@ -41,14 +43,21 @@ const RAMAS = [
     bonus: n => `+${n * 3}% picado · +${Math.round(n) / 10} suerte` },
 ]
 const SIS_POR_RAMA = 11
-function gastados(pl) { let t = 0; for (const b of RAMAS) t += pl.persistentData.getInt('sis_pt_' + b.id); return t }
+// Tope de puntos por stat segun el rango: E 2, D 4, C 6, B 8, A 10, S 11 (el maximo solo en S)
+const SIS_TOPE = [2, 4, 6, 8, 10, 11]
+function tope(pl) { return SIS_TOPE[idxRango(pl)] }
+function gastados(pl) { let t = 0; RAMAS.forEach(b => { t += pl.persistentData.getInt('sis_pt_' + b.id) }); return t }
 function puntos(pl) { return Math.max(0, nivel(pl) - gastados(pl)) }
 function uuidDe(i, j) { return `b4a71a11-0000-4000-8000-0000005150${i}${j}` }
 function aplicarStats(pl) {
+  let tp = tope(pl)
+  // v3 daba la fuerza como melee_damage: sacarlo (ahora es daño base)
+  pl.server.runCommandSilent(`attribute ${pl.username} puffish_attributes:melee_damage modifier remove ${uuidDe(0, 0)}`)
   RAMAS.forEach((b, i) => {
-    const n = pl.persistentData.getInt('sis_pt_' + b.id)
+    let n = Math.min(tp, pl.persistentData.getInt('sis_pt_' + b.id))
     b.mods.forEach((m, j) => {
-      const u = uuidDe(i, j)
+      if (m[2] == 'base') { pl.server.runCommandSilent(`attribute ${pl.username} ${m[0]} base set ${1 + Math.round(m[1] * n * 100) / 100}`); return }
+      let u = uuidDe(i, j)
       pl.server.runCommandSilent(`attribute ${pl.username} ${m[0]} modifier remove ${u}`)
       if (n > 0) pl.server.runCommandSilent(`attribute ${pl.username} ${m[0]} modifier add ${u} bauti_sistema ${Math.round(m[1] * n * 10000) / 10000} ${m[2]}`)
     })
@@ -84,17 +93,18 @@ function idxRango(pl) {
 }
 
 ServerEvents.loaded(e => {
-  for (const r of RANGOS) {
-    const t = 'rango_' + r[1].toLowerCase()
+  RANGOS.forEach(r => {
+    let t = 'rango_' + r[1].toLowerCase()
     e.server.runCommandSilent(`team add ${t}`)
     e.server.runCommandSilent(`team modify ${t} prefix {"text":"[${r[1]}] ","color":"${r[2]}","bold":true}`)
-  }
+  })
 })
 
 function revisarRango(pl, anunciar) {
   const r = RANGOS[idxRango(pl)], d = pl.persistentData, prev = d.getString('sis_rango')
   if (prev == r[1]) return
   d.putString('sis_rango', r[1])
+  aplicarStats(pl)
   pl.server.runCommandSilent(`team join rango_${r[1].toLowerCase()} ${pl.username}`)
   if (anunciar && prev != '') {
     pl.server.runCommandSilent(`tellraw @a {"text":"[SISTEMA] ${pl.username} ascendió a Cazador de rango ${r[1]}","color":"${r[2]}","bold":true}`)
@@ -131,7 +141,7 @@ function misiones(pl) {
     let disp = POOL.slice(); let elegidas = []
     while (elegidas.length < 3) elegidas.push(disp.splice(Math.floor(Math.random() * disp.length), 1)[0].id)
     d.putString('sis_dia', hoy()); d.putString('sis_mis', elegidas.join(',')); d.putString('sis_hechas', '')
-    for (const m of POOL) d.putInt('sis_p_' + m.id, 0)
+    POOL.forEach(m => d.putInt('sis_p_' + m.id, 0))
     d.putBoolean('sis_aviso', true)
   }
   return d.getString('sis_mis').split(',').filter(x => x != '')
@@ -170,9 +180,10 @@ const COLORES = { E: 0xAAAAAA, D: 0x55FF55, C: 0x55FFFF, B: 0x6E8BFF, A: 0xFF66F
 function estado(pl) {
   revisarRango(pl, true)
   const lv = Number(nivel(pl)), ri = idxRango(pl), r = RANGOS[ri], j = Number(jefes(pl)), d = pl.persistentData
+  const tp = tope(pl)
   const stats = RAMAS.map(b => {
-    const n = Number(d.getInt('sis_pt_' + b.id))
-    return { id: b.id, name: b.nombre, have: n, max: SIS_POR_RAMA, can: n < SIS_POR_RAMA, bonus: b.bonus(n) }
+    let n = Math.min(tp, Number(d.getInt('sis_pt_' + b.id)))
+    return { id: b.id, name: b.nombre + (tp < SIS_POR_RAMA && n >= tp ? '  (tope rango ' + r[1] + ')' : ''), have: n, max: tp, can: n < tp, bonus: b.bonus(n) }
   })
   const act = misiones(pl), hechas = String(d.getString('sis_hechas')).split(',')
   const quests = act.map(id => {
@@ -192,7 +203,9 @@ function estado(pl) {
 function subir(pl, rama) {
   const b = RAMAS.find(x => x.id == rama); if (!b) return
   const d = pl.persistentData, n = d.getInt('sis_pt_' + b.id)
-  if (puntos(pl) > 0 && n < SIS_POR_RAMA) {
+  if (n >= tope(pl) && n < SIS_POR_RAMA) {
+    aviso(pl, '§c§lTOPE DE RANGO', [`§fCon rango ${RANGOS[idxRango(pl)][1]} llegás hasta ${tope(pl)} en cada stat.`, '§7Subí de rango (nivel + jefes) para seguir.'], 5)
+  } else if (puntos(pl) > 0 && n < SIS_POR_RAMA) {
     d.putInt('sis_pt_' + b.id, n + 1)
     aplicarStats(pl)
     pl.server.runCommandSilent(`execute at ${pl.username} run playsound minecraft:block.amethyst_block.chime master ${pl.username} ~ ~ ~ 1 1.5`)
@@ -216,7 +229,7 @@ ServerEvents.commandRegistry(e => {
     .then(C.literal('reiniciarpuntos').requires(s => s.hasPermission(2))
       .then(C.argument('jugador', A.PLAYER.create(e)).executes(ctx => {
         const p = A.PLAYER.getResult(ctx, 'jugador')
-        for (const b of RAMAS) p.persistentData.putInt('sis_pt_' + b.id, 0)
+        RAMAS.forEach(b => p.persistentData.putInt('sis_pt_' + b.id, 0))
         aplicarStats(p); ctx.source.sendSuccess(Text.of(`${p.username}: puntos devueltos (${puntos(p)})`), true); return 1
       }))))
 })
