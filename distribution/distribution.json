@@ -6,7 +6,7 @@
       "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.19",
+      "version": "1.0.20",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -3839,7 +3839,8 @@
           "name": "Zakro78",
           "tag": "",
           "pose": "Pointer",
-          "color": "#e53935"
+          "color": "#e53935",
+          "render": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/crew/render/Zakro78.png"
         },
         {
           "name": "TheCarlitoxx",
