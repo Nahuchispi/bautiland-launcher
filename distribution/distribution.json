@@ -6,7 +6,7 @@
       "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.7",
+      "version": "1.0.8",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -1247,6 +1247,16 @@
             "size": 237960,
             "url": "https://cdn.modrinth.com/data/FCFcFw09/versions/dnlo4pH7/puffish_attributes-0.8.4-1.20-forge.jar",
             "MD5": "812cdbe7117e6a522ecbd1454c80a682"
+          }
+        },
+        {
+          "id": "punchy:punchy:3.2b@jar",
+          "name": "Punchy",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 4500972,
+            "url": "https://cdn.modrinth.com/data/8aoMKplv/versions/GW8FqJOs/punchy-3.2b-forge-1.20.1.jar",
+            "MD5": "2dd628d5e98e5ce118ffddace7be115b"
           }
         },
         {
