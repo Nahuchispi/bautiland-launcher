@@ -6,7 +6,7 @@
       "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.12",
+      "version": "1.0.13",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -530,6 +530,16 @@
           }
         },
         {
+          "id": "com.legacy:blue_skies:1.3.31@jar",
+          "name": "Blue Skies",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 83564111,
+            "url": "https://cdn.modrinth.com/data/DOSy3C4M/versions/YGq4rvX4/blue_skies-1.20.1-1.3.31.jar",
+            "MD5": "b808868fc3075d2f2ed62f3df27693ae"
+          }
+        },
+        {
           "id": "com.teamabnormals.blueprint.core:blueprint:7.1.5@jar",
           "name": "Blueprint",
           "type": "ForgeMod",
@@ -837,6 +847,16 @@
             "size": 1529393,
             "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/emm9vBGn/entityculling-forge-1.12.2-mc1.20.1.jar",
             "MD5": "6045775eec1883af1cbf02fe98235ec4"
+          }
+        },
+        {
+          "id": "gg.moonflower.etched.core:etched:3.0.4@jar",
+          "name": "Etched",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 611145,
+            "url": "https://cdn.modrinth.com/data/zi3Fnfmc/versions/k1G15lhE/etched-3.0.4.jar",
+            "MD5": "1c76fdf12c38e3ee3342a478bc72b0d2"
           }
         },
         {
@@ -1390,6 +1410,16 @@
           }
         },
         {
+          "id": "com.legacy.structure_gel.core:structure_gel:2.16.2@jar",
+          "name": "Structure Gel API",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 966028,
+            "url": "https://cdn.modrinth.com/data/T8TGycIQ/versions/xavY0MZc/structure_gel-1.20.1-2.16.2.jar",
+            "MD5": "a4e07a1d6ff69901f70b014683f04498"
+          }
+        },
+        {
           "id": "net.mehvahdjukaar:supplementaries:1.20-3.1.45-forge@jar",
           "name": "Supplementaries",
           "type": "ForgeMod",
@@ -1447,6 +1477,36 @@
             "size": 4923439,
             "url": "https://cdn.modrinth.com/data/9eGKb6K1/versions/S11m0QIb/voicechat-forge-1.20.1-2.6.22.jar",
             "MD5": "eb56e8bbd1af97c0773bfb7edf9207fa"
+          }
+        },
+        {
+          "id": "me.srrapero720:waterframes:2.1.22@jar",
+          "name": "WaterFrames",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 255481,
+            "url": "https://cdn.modrinth.com/data/eBzFuVTM/versions/v8wcp1KM/waterframes-FORGE-mc1.20.1-v2.1.22.jar",
+            "MD5": "595a2467900abcdf00b3059c56fc0d0f"
+          }
+        },
+        {
+          "id": "org.watermedia.loaders:watermedia:2.1.36@jar",
+          "name": "WaterMedia",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 37858040,
+            "url": "https://cdn.modrinth.com/data/G922NeHS/versions/yezkkXsZ/watermedia-2.1.36.jar",
+            "MD5": "4b517fafc374653b97bc1a2751944b67"
+          }
+        },
+        {
+          "id": "me.srrapero720:watervision:0.1.0-alpha@jar",
+          "name": "WaterVision",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 82079,
+            "url": "https://cdn.modrinth.com/data/dGGbEGoV/versions/yE93Q2Ed/watervision-FG-mc1.20.1-v0.1.0-alpha.jar",
+            "MD5": "c934bcbabeb242ce7da79e3f16d1406c"
           }
         },
         {
@@ -3351,6 +3411,17 @@
           }
         },
         {
+          "id": "blueskies.js",
+          "name": "blueskies.js",
+          "type": "File",
+          "artifact": {
+            "size": 1562,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/server_scripts/blueskies.js",
+            "MD5": "6c1d9c9780ab646a10f0cffe4f69b367",
+            "path": "kubejs/server_scripts/blueskies.js"
+          }
+        },
+        {
           "id": "hitos.js",
           "name": "hitos.js",
           "type": "File",
@@ -3414,6 +3485,17 @@
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/server_scripts/tacz.js",
             "MD5": "6dfe43bad2cb8224ee781690453392f6",
             "path": "kubejs/server_scripts/tacz.js"
+          }
+        },
+        {
+          "id": "blueskies.js",
+          "name": "blueskies.js",
+          "type": "File",
+          "artifact": {
+            "size": 2949,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/startup_scripts/blueskies.js",
+            "MD5": "912c8d740ebdd891e52c04ccaa77b006",
+            "path": "kubejs/startup_scripts/blueskies.js"
           }
         },
         {
