@@ -17,3 +17,8 @@ El modpack se describe en `distribution/distribution.json`.
 Después el launcher se actualiza solo.
 
 > Para publicar una versión: subí el número en `package.json`, creá el release `vX.Y.Z` como borrador en GitHub y hacé push; GitHub Actions compila y sube los archivos al borrador. Después publicalo.
+
+## Novedades 1.0.5
+
+- Renders nuevos de la pantalla de carga, con accesorios para cada integrante.
+- Se suman Zakro78 y TheCarlitoxx.
