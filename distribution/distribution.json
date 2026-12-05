@@ -6,7 +6,7 @@
       "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.14",
+      "version": "1.0.15",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -524,9 +524,9 @@
           "name": "BautiLand Sistema",
           "type": "ForgeMod",
           "artifact": {
-            "size": 12682,
+            "size": 12681,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautisistema-1.20.1-1.0.0.jar",
-            "MD5": "4fccea9ff665bf7c8514322b8a03dc45"
+            "MD5": "a767deba7c8fd21e9facb2f2c2fc283b"
           }
         },
         {
@@ -3312,6 +3312,127 @@
           }
         },
         {
+          "id": "piedra_sellada.png",
+          "name": "piedra_sellada.png",
+          "type": "File",
+          "artifact": {
+            "size": 463,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/piedra_sellada.png",
+            "MD5": "a20be7b0c8dc08f40977f480c41559ec",
+            "path": "kubejs/assets/kubejs/textures/block/piedra_sellada.png"
+          }
+        },
+        {
+          "id": "piedra_sellada_cincelada.png",
+          "name": "piedra_sellada_cincelada.png",
+          "type": "File",
+          "artifact": {
+            "size": 429,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/piedra_sellada_cincelada.png",
+            "MD5": "19b2cc32c51007c29d227ca2316b22e7",
+            "path": "kubejs/assets/kubejs/textures/block/piedra_sellada_cincelada.png"
+          }
+        },
+        {
+          "id": "puerta_sellada.png",
+          "name": "puerta_sellada.png",
+          "type": "File",
+          "artifact": {
+            "size": 477,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/puerta_sellada.png",
+            "MD5": "0523bc25bc0c788ffbd9208cf45dc561",
+            "path": "kubejs/assets/kubejs/textures/block/puerta_sellada.png"
+          }
+        },
+        {
+          "id": "sello_luz.png",
+          "name": "sello_luz.png",
+          "type": "File",
+          "artifact": {
+            "size": 378,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/sello_luz.png",
+            "MD5": "58c4194b425d85d9fa500a239d6e4c12",
+            "path": "kubejs/assets/kubejs/textures/block/sello_luz.png"
+          }
+        },
+        {
+          "id": "sello_luz_encendido.png",
+          "name": "sello_luz_encendido.png",
+          "type": "File",
+          "artifact": {
+            "size": 459,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/sello_luz_encendido.png",
+            "MD5": "940f92f850a16d3da15b3afedb844c3d",
+            "path": "kubejs/assets/kubejs/textures/block/sello_luz_encendido.png"
+          }
+        },
+        {
+          "id": "sello_nether.png",
+          "name": "sello_nether.png",
+          "type": "File",
+          "artifact": {
+            "size": 370,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/sello_nether.png",
+            "MD5": "dfe08e5f23e2c4829989b1dccb9cf155",
+            "path": "kubejs/assets/kubejs/textures/block/sello_nether.png"
+          }
+        },
+        {
+          "id": "sello_nether_encendido.png",
+          "name": "sello_nether_encendido.png",
+          "type": "File",
+          "artifact": {
+            "size": 461,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/sello_nether_encendido.png",
+            "MD5": "e9853feebd0f1f4518becb144e5acb51",
+            "path": "kubejs/assets/kubejs/textures/block/sello_nether_encendido.png"
+          }
+        },
+        {
+          "id": "sello_oscuridad.png",
+          "name": "sello_oscuridad.png",
+          "type": "File",
+          "artifact": {
+            "size": 377,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/sello_oscuridad.png",
+            "MD5": "7dcb9bf9b6ff76f9a2db1f316f693249",
+            "path": "kubejs/assets/kubejs/textures/block/sello_oscuridad.png"
+          }
+        },
+        {
+          "id": "sello_oscuridad_encendido.png",
+          "name": "sello_oscuridad_encendido.png",
+          "type": "File",
+          "artifact": {
+            "size": 440,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/sello_oscuridad_encendido.png",
+            "MD5": "f0980d557f0685c70281eca446a682c0",
+            "path": "kubejs/assets/kubejs/textures/block/sello_oscuridad_encendido.png"
+          }
+        },
+        {
+          "id": "sello_overworld.png",
+          "name": "sello_overworld.png",
+          "type": "File",
+          "artifact": {
+            "size": 368,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/sello_overworld.png",
+            "MD5": "ab7321bcf9855a40e28ec3705f02fe0f",
+            "path": "kubejs/assets/kubejs/textures/block/sello_overworld.png"
+          }
+        },
+        {
+          "id": "sello_overworld_encendido.png",
+          "name": "sello_overworld_encendido.png",
+          "type": "File",
+          "artifact": {
+            "size": 474,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/sello_overworld_encendido.png",
+            "MD5": "1f236e55cbabf2047094a55d05f029e3",
+            "path": "kubejs/assets/kubejs/textures/block/sello_overworld_encendido.png"
+          }
+        },
+        {
           "id": "jade_boots.png",
           "name": "jade_boots.png",
           "type": "File",
@@ -3415,9 +3536,9 @@
           "name": "blueskies.js",
           "type": "File",
           "artifact": {
-            "size": 1799,
+            "size": 3892,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/server_scripts/blueskies.js",
-            "MD5": "1755483c0d997665670c247ed2cacb2c",
+            "MD5": "1d33b07c7f0bc42265c9a9a60848e797",
             "path": "kubejs/server_scripts/blueskies.js"
           }
         },
@@ -3518,6 +3639,17 @@
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/startup_scripts/jade.js",
             "MD5": "019e682e66ada1f10d8d523a72113823",
             "path": "kubejs/startup_scripts/jade.js"
+          }
+        },
+        {
+          "id": "puerta-end.js",
+          "name": "puerta-end.js",
+          "type": "File",
+          "artifact": {
+            "size": 917,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/startup_scripts/puerta-end.js",
+            "MD5": "a5b521d76c7b3b5dbd3c11949c68de36",
+            "path": "kubejs/startup_scripts/puerta-end.js"
           }
         },
         {
