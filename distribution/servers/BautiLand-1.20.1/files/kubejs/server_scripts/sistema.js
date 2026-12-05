@@ -100,8 +100,14 @@ ServerEvents.loaded(e => {
   })
 })
 
+// El prefijo [E]/[D]/... del chat sale del team: si el team no coincide con el rango, lo corrige
+function syncEquipo(pl) {
+  let r = RANGOS[idxRango(pl)], quiero = 'rango_' + r[1].toLowerCase(), t = pl.getTeam()
+  if (!t || String(t.getName()) != quiero) pl.server.runCommandSilent(`team join ${quiero} ${pl.username}`)
+}
 function revisarRango(pl, anunciar) {
   const r = RANGOS[idxRango(pl)], d = pl.persistentData, prev = d.getString('sis_rango')
+  syncEquipo(pl)
   if (prev == r[1]) return
   d.putString('sis_rango', r[1])
   aplicarStats(pl)
