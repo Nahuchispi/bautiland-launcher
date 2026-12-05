@@ -6,7 +6,7 @@
       "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.15",
+      "version": "1.0.16",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -3323,6 +3323,17 @@
           }
         },
         {
+          "id": "piedra_sellada_agrietada.png",
+          "name": "piedra_sellada_agrietada.png",
+          "type": "File",
+          "artifact": {
+            "size": 478,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/piedra_sellada_agrietada.png",
+            "MD5": "31dc312c63e39d9f7dc4a5c41c12fc38",
+            "path": "kubejs/assets/kubejs/textures/block/piedra_sellada_agrietada.png"
+          }
+        },
+        {
           "id": "piedra_sellada_cincelada.png",
           "name": "piedra_sellada_cincelada.png",
           "type": "File",
@@ -3331,6 +3342,17 @@
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/piedra_sellada_cincelada.png",
             "MD5": "19b2cc32c51007c29d227ca2316b22e7",
             "path": "kubejs/assets/kubejs/textures/block/piedra_sellada_cincelada.png"
+          }
+        },
+        {
+          "id": "piedra_sellada_musgosa.png",
+          "name": "piedra_sellada_musgosa.png",
+          "type": "File",
+          "artifact": {
+            "size": 587,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/piedra_sellada_musgosa.png",
+            "MD5": "98ba47c7f03118c3ea6ad760d9ebe394",
+            "path": "kubejs/assets/kubejs/textures/block/piedra_sellada_musgosa.png"
           }
         },
         {
@@ -3646,9 +3668,9 @@
           "name": "puerta-end.js",
           "type": "File",
           "artifact": {
-            "size": 917,
+            "size": 1121,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/startup_scripts/puerta-end.js",
-            "MD5": "a5b521d76c7b3b5dbd3c11949c68de36",
+            "MD5": "8e77a7dced2ca106e05a4ca965ea3ae2",
             "path": "kubejs/startup_scripts/puerta-end.js"
           }
         },
