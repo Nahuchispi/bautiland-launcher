@@ -61,8 +61,44 @@ ServerEvents.commandRegistry(e => {
     .then(C.literal('registrar').requires(selloOp).then(C.argument('sello', A.STRING.create(e)).then(C.argument('pos', A.GREEDY_STRING.create(e)).executes(ctx => {
       ctx.source.server.persistentData.putString('bauti_pos_' + A.STRING.getResult(ctx, 'sello'), A.GREEDY_STRING.getResult(ctx, 'pos')); return 1
     }))))
+    .then(C.literal('zona').requires(selloOp).then(C.argument('centro', A.GREEDY_STRING.create(e)).executes(ctx => {
+      ctx.source.server.persistentData.putString('bauti_zona', A.GREEDY_STRING.getResult(ctx, 'centro')); global.bautiZona = null; return 1
+    })))
     .then(C.literal('panel').requires(selloOp).then(C.argument('caja', A.GREEDY_STRING.create(e)).executes(ctx => {
       ctx.source.server.persistentData.putString('bauti_panel', A.GREEDY_STRING.getResult(ctx, 'caja')); return 1
     })))
   )
+})
+
+
+// Zona irrompible alrededor de la Puerta del Fin: nadie (salvo creativo) rompe bloques, y las explosiones no rompen nada.
+// Centro = portal (/sellos zona x y z). Radio 24 en horizontal, de -12 a +24 en altura.
+global.bautiZona = null
+var bautiEnZona = (server, x, y, z) => {
+  if (global.bautiZona === null) {
+    var zs = server.persistentData.getString('bauti_zona')
+    global.bautiZona = zs ? zs.split(' ').map(n => +n) : []
+  }
+  var c = global.bautiZona
+  if (c.length < 3) return false
+  return Math.abs(x - c[0]) <= 24 && Math.abs(z - c[2]) <= 24 && y >= c[1] - 12 && y <= c[1] + 24
+}
+BlockEvents.broken(e => {
+  if (String(e.level.dimension) !== 'minecraft:overworld') return
+  if (e.player && (e.player.isCreative() || e.player.isSpectator())) return
+  var b = e.block
+  if (bautiEnZona(e.server, b.x, b.y, b.z)) {
+    if (e.player) e.player.setStatusMessage(Text.of('Una fuerza antigua protege la Puerta del Fin').darkPurple())
+    e.cancel()
+  }
+})
+LevelEvents.beforeExplosion(e => {
+  if (String(e.level.dimension) !== 'minecraft:overworld') return
+  if (bautiEnZona(e.server, e.x, e.y, e.z)) e.cancel()
+})
+LevelEvents.afterExplosion(e => {
+  if (String(e.level.dimension) !== 'minecraft:overworld') return
+  var c = global.bautiZona
+  if (!c || c.length < 3) return
+  if (Math.abs(e.x - c[0]) <= 40 && Math.abs(e.z - c[2]) <= 40) e.removeAllAffectedBlocks()
 })
