@@ -6,7 +6,7 @@
       "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.8",
+      "version": "1.0.9",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -514,9 +514,9 @@
           "name": "BautiAdmin",
           "type": "ForgeMod",
           "artifact": {
-            "size": 136100,
+            "size": 136756,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautiadmin-1.20.1-1.0.0.jar",
-            "MD5": "531b6b57032fbc46fe7b051a1fb0b61d"
+            "MD5": "009a55f4ead2562e863af6e47a876a54"
           }
         },
         {
@@ -524,9 +524,9 @@
           "name": "BautiLand Sistema",
           "type": "ForgeMod",
           "artifact": {
-            "size": 10500,
+            "size": 11167,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautisistema-1.20.1-1.0.0.jar",
-            "MD5": "1cba1185f86df9adb82e3a7257baf5da"
+            "MD5": "d14da17cba9339ba4096ca15e1fe1daa"
           }
         },
         {
@@ -3399,9 +3399,9 @@
           "name": "sistema.js",
           "type": "File",
           "artifact": {
-            "size": 16965,
+            "size": 16914,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/server_scripts/sistema.js",
-            "MD5": "6ebbdf4aca7b05766bc7c432e146407c",
+            "MD5": "57d4a9b3764b94b80eec299a99511db5",
             "path": "kubejs/server_scripts/sistema.js"
           }
         },

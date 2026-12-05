@@ -183,7 +183,7 @@ function estado(pl) {
   const tp = tope(pl)
   const stats = RAMAS.map(b => {
     let n = Math.min(tp, Number(d.getInt('sis_pt_' + b.id)))
-    return { id: b.id, name: b.nombre + (tp < SIS_POR_RAMA && n >= tp ? '  (tope rango ' + r[1] + ')' : ''), have: n, max: tp, can: n < tp, bonus: b.bonus(n) }
+    return { id: b.id, name: b.nombre, have: n, max: tp, cap: SIS_POR_RAMA, can: n < tp, bonus: b.bonus(n) }
   })
   const act = misiones(pl), hechas = String(d.getString('sis_hechas')).split(',')
   const quests = act.map(id => {
