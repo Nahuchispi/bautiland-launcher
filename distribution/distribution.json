@@ -6,7 +6,7 @@
       "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.21",
+      "version": "1.0.22",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -3768,6 +3768,17 @@
             "size": 15053,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautiauth-1.20.1-1.0.0.jar",
             "MD5": "290c335943a2348354c2bfa5164fec7d"
+          }
+        },
+        {
+          "id": "alexscaves-client.toml",
+          "name": "alexscaves-client.toml",
+          "type": "File",
+          "artifact": {
+            "size": 1904,
+            "MD5": "1443933ef4ce4f41b8c672fb71de433e",
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/config/alexscaves-client.toml",
+            "path": "config/alexscaves-client.toml"
           }
         }
       ],
