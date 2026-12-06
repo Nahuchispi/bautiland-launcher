@@ -6,7 +6,7 @@
       "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.22",
+      "version": "1.0.23",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -3779,6 +3779,26 @@
             "MD5": "1443933ef4ce4f41b8c672fb71de433e",
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/config/alexscaves-client.toml",
             "path": "config/alexscaves-client.toml"
+          }
+        },
+        {
+          "id": "net.blay09.mods:balm:7.3.44@jar",
+          "name": "Balm",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 561741,
+            "url": "https://cdn.modrinth.com/data/MBAkmtvl/versions/dDN38ae7/balm-forge-1.20.1-7.3.44.jar",
+            "MD5": "05e9965a5b81cfad51778e86113665ea"
+          }
+        },
+        {
+          "id": "net.blay09.mods:waystones:14.1.21@jar",
+          "name": "Waystones",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 536782,
+            "url": "https://cdn.modrinth.com/data/LOpKHB2A/versions/Y0IgdaoP/waystones-forge-1.20.1-14.1.21.jar",
+            "MD5": "d61d808c97ffd5a48c8b58969219b557"
           }
         }
       ],
