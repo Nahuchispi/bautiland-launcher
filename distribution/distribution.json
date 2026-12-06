@@ -6,7 +6,7 @@
       "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.23",
+      "version": "1.0.24",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -3799,6 +3799,61 @@
             "size": 536782,
             "url": "https://cdn.modrinth.com/data/LOpKHB2A/versions/Y0IgdaoP/waystones-forge-1.20.1-14.1.21.jar",
             "MD5": "d61d808c97ffd5a48c8b58969219b557"
+          }
+        },
+        {
+          "id": "valdren.js",
+          "name": "valdren.js",
+          "type": "File",
+          "artifact": {
+            "size": 659,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/startup_scripts/valdren.js",
+            "MD5": "5080abe8c141229d749da54aead95bd0",
+            "path": "kubejs/startup_scripts/valdren.js"
+          }
+        },
+        {
+          "id": "glifo_tierra.png",
+          "name": "glifo_tierra.png",
+          "type": "File",
+          "artifact": {
+            "size": 368,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/glifo_tierra.png",
+            "MD5": "ab7321bcf9855a40e28ec3705f02fe0f",
+            "path": "kubejs/assets/kubejs/textures/block/glifo_tierra.png"
+          }
+        },
+        {
+          "id": "glifo_tierra_encendido.png",
+          "name": "glifo_tierra_encendido.png",
+          "type": "File",
+          "artifact": {
+            "size": 474,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/glifo_tierra_encendido.png",
+            "MD5": "1f236e55cbabf2047094a55d05f029e3",
+            "path": "kubejs/assets/kubejs/textures/block/glifo_tierra_encendido.png"
+          }
+        },
+        {
+          "id": "porton_real.png",
+          "name": "porton_real.png",
+          "type": "File",
+          "artifact": {
+            "size": 674,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/porton_real.png",
+            "MD5": "56659414aa57e85a01054f6ff769b7c8",
+            "path": "kubejs/assets/kubejs/textures/block/porton_real.png"
+          }
+        },
+        {
+          "id": "corona_rota.png",
+          "name": "corona_rota.png",
+          "type": "File",
+          "artifact": {
+            "size": 754,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/corona_rota.png",
+            "MD5": "6d0de00a0f0e7383c7464af1742ff945",
+            "path": "kubejs/assets/kubejs/textures/block/corona_rota.png"
           }
         }
       ],
