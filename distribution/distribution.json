@@ -6,7 +6,7 @@
       "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.25",
+      "version": "1.0.26",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -1347,6 +1347,16 @@
             "size": 588268,
             "url": "https://cdn.modrinth.com/data/GmjmRQ0A/versions/KWLI8Ng7/sliceanddice-forge-3.6.0.jar",
             "MD5": "d32f1794294f473f0a63296cac72802d"
+          }
+        },
+        {
+          "id": "org.antarcticgardens:create_new_age:1.2.0@jar",
+          "name": "Create: New Age",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 1206077,
+            "url": "https://cdn.modrinth.com/data/FTeXqI9v/versions/7vnwbouk/create-new-age-1.2.0%2Bforge-mc1.20.1.jar",
+            "MD5": "c1a4979e40f82e168e8f20c92381b0e9"
           }
         },
         {
