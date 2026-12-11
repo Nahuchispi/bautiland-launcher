@@ -6,7 +6,7 @@
       "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.26",
+      "version": "1.0.27",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -517,6 +517,16 @@
             "size": 139894,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautiadmin-1.20.1-1.0.0.jar",
             "MD5": "7718e4bb7d8d837005ff384602d70cd0"
+          }
+        },
+        {
+          "id": "uy.bautiland:valdrengolem:1.0.0@jar",
+          "name": "Valdren",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 232809,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/valdrengolem-1.20.1-1.0.0.jar",
+            "MD5": "8820916a60ea794d419f944cb0680f0f"
           }
         },
         {
