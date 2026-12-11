@@ -6,7 +6,7 @@
       "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.32",
+      "version": "1.0.33",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -3891,9 +3891,9 @@
           "name": "BautiPvP",
           "type": "ForgeMod",
           "artifact": {
-            "size": 1470508,
+            "size": 1471867,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautipvp-1.20.1-0.2.0.jar",
-            "MD5": "06c18f6088e2459ce1d926630844bd2c"
+            "MD5": "7fe3d745bc2873818e14dfc4d022e723"
           }
         }
       ],
