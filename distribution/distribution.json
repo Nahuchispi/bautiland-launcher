@@ -6,7 +6,7 @@
       "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.39",
+      "version": "1.0.41",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -1367,6 +1367,156 @@
             "size": 1206077,
             "url": "https://cdn.modrinth.com/data/FTeXqI9v/versions/7vnwbouk/create-new-age-1.2.0%2Bforge-mc1.20.1.jar",
             "MD5": "c1a4979e40f82e168e8f20c92381b0e9"
+          }
+        },
+        {
+          "id": "org.valkyrienskies:valkyrienskies:2.4.11@jar",
+          "name": "Valkyrien Skies 2",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 27752937,
+            "url": "https://cdn.modrinth.com/data/V5ujR2yw/versions/pOkdwuUh/valkyrienskies-120-2.4.11.jar",
+            "MD5": "253558e4bc0d0e776b20f475b7a39765"
+          }
+        },
+        {
+          "id": "com.deltasf:createpropulsion:0.4.1@jar",
+          "name": "Create: Propulsion",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 4152940,
+            "url": "https://cdn.modrinth.com/data/fmudhH0S/versions/2oBX64AJ/createpropulsion-0.4.1.jar",
+            "MD5": "8c85fa713474688837184303aa1f6b7b"
+          }
+        },
+        {
+          "id": "mr.copycats:copycats:3.0.10+mc.1.20.1-forge@jar",
+          "name": "copycats",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 2003713,
+            "url": "https://cdn.modrinth.com/data/UT2M39wf/versions/LlMxIysb/copycats-3.0.10%2Bmc.1.20.1-forge.jar",
+            "MD5": "a01e55fd62e02a141083f45865e72cfc"
+          }
+        },
+        {
+          "id": "mr.create-deco:create-deco:2.0.3-1.20.1-forge@jar",
+          "name": "create-deco",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 3509013,
+            "url": "https://cdn.modrinth.com/data/sMvUb4Rb/versions/e9gaSRMd/createdeco-2.0.3-1.20.1-forge.jar",
+            "MD5": "3e0976b862fd087493c7356f623f5cd7"
+          }
+        },
+        {
+          "id": "mr.create-connected:create-connected:1.2.4-mc1.20.1@jar",
+          "name": "create-connected",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 6791080,
+            "url": "https://cdn.modrinth.com/data/Vg5TIO6d/versions/WVKJEmNH/create_connected-1.2.4-mc1.20.1-all.jar",
+            "MD5": "d86aa180aae494add7eeb9fc8318f33f"
+          }
+        },
+        {
+          "id": "mr.create-enchantment-industry:create-enchantment-industry:2.5.4b@jar",
+          "name": "create-enchantment-industry",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 1653501,
+            "url": "https://cdn.modrinth.com/data/JWGBpFUP/versions/fs3kihCQ/create-enchantment-industry-2.5.4b.jar",
+            "MD5": "6774ee87228a02c935b41b11e6796229"
+          }
+        },
+        {
+          "id": "mr.bellsandwhistles:bellsandwhistles:0.4.5-1.20.x@jar",
+          "name": "bellsandwhistles",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 199902,
+            "url": "https://cdn.modrinth.com/data/gJ5afkVv/versions/kW8DoegV/bellsandwhistles-0.4.5-1.20.x-Create6.0%2B.jar",
+            "MD5": "05c50f0abc8e5d389329e14b912c0603"
+          }
+        },
+        {
+          "id": "mr.interiors:interiors:1.20.1-forge-0.6.0@jar",
+          "name": "interiors",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 489265,
+            "url": "https://cdn.modrinth.com/data/r4Knci2k/versions/3Gpm5qDT/interiors-1.20.1-forge-0.6.0.jar",
+            "MD5": "ce68bdf83822db82b2e258b49ee3d074"
+          }
+        },
+        {
+          "id": "mr.create-jetpack:create-jetpack:4.4.6@jar",
+          "name": "create-jetpack",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 638327,
+            "url": "https://cdn.modrinth.com/data/UbFnAd4l/versions/Ft2vxKG4/create_jetpack-forge-4.4.6.jar",
+            "MD5": "01a3f185f61d0ddd4a592c55c6640ba5"
+          }
+        },
+        {
+          "id": "mr.create-central-kitchen:create-central-kitchen:1.5.0@jar",
+          "name": "create-central-kitchen",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 835363,
+            "url": "https://cdn.modrinth.com/data/btq68HMO/versions/Z4kwyYKV/create_central_kitchen-1.20.1-for-create-6.0.8-1.5.0.jar",
+            "MD5": "ecc1671b1e2db7b0de6a5e93b6e7acd6"
+          }
+        },
+        {
+          "id": "mr.create-clockwork:create-clockwork:1.20.1-forge-0.5.7.2@jar",
+          "name": "create-clockwork",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 11263154,
+            "url": "https://cdn.modrinth.com/data/84USeAvk/versions/59xsEihl/clockwork-0.5.7.2.jar",
+            "MD5": "2920baa716f58ab72acd206f3f0fe9ad"
+          }
+        },
+        {
+          "id": "mr.create-trading-floor:create-trading-floor:2.0.5@jar",
+          "name": "create-trading-floor",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 288762,
+            "url": "https://cdn.modrinth.com/data/WROfLLvn/versions/colmW8rh/trading_floor-forge-1.20.1-2.0.5.jar",
+            "MD5": "368d0239014f277901435e11b8b14fc7"
+          }
+        },
+        {
+          "id": "mr.create-diesel-generators:create-diesel-generators:1.20.1-1.3.12@jar",
+          "name": "create-diesel-generators",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 3128610,
+            "url": "https://cdn.modrinth.com/data/ZM3tt6p1/versions/DTQVvA5H/createdieselgenerators-1.20.1-1.3.12.jar",
+            "MD5": "571062d1d465253d2cef260759576dad"
+          }
+        },
+        {
+          "id": "mr.create-dragons-plus:create-dragons-plus:1.11.9@jar",
+          "name": "create-dragons-plus",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 988334,
+            "url": "https://cdn.modrinth.com/data/dzb1a5WV/versions/eMalpJtP/CreateDragonsPlus-1.11.9.jar",
+            "MD5": "c2957e75ca7c20147b68b676013d6be3"
+          }
+        },
+        {
+          "id": "mr.kelvin-vs:kelvin-vs:1.20.1-0.5.2-forge@jar",
+          "name": "kelvin-vs",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 836931,
+            "url": "https://cdn.modrinth.com/data/dJYaD0al/versions/ksuir4gC/kelvin-1.20.1-0.5.2.jar",
+            "MD5": "9eb9977cffe916e532445ae5862cac20"
           }
         },
         {
