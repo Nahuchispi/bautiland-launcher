@@ -6,7 +6,7 @@
       "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.38",
+      "version": "1.0.39",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -2866,8 +2866,7 @@
           "artifact": {
             "size": 39181,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/config/DistantHorizons.toml",
-            "path": "config/DistantHorizons.toml",
-            "MD5": "a1fbd488445debd1dbba6d3b86a6f297"
+            "path": "config/DistantHorizons.toml"
           }
         },
         {
@@ -3796,7 +3795,6 @@
           "type": "File",
           "artifact": {
             "size": 1904,
-            "MD5": "1443933ef4ce4f41b8c672fb71de433e",
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/config/alexscaves-client.toml",
             "path": "config/alexscaves-client.toml"
           }
