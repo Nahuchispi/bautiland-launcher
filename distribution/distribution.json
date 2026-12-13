@@ -6,7 +6,7 @@
       "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.41",
+      "version": "1.0.42",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -21,83 +21,83 @@
       },
       "modules": [
         {
-          "id": "net.minecraftforge:lowcodelanguage:1.20.1-47.4.0",
+          "id": "net.minecraftforge:lowcodelanguage:1.20.1-47.4.29",
           "name": "Minecraft Forge (lowcodelanguage)",
           "type": "ForgeHosted",
           "classpath": true,
           "artifact": {
-            "size": 7399,
-            "MD5": "a839d5603a05491f84f6c36284ab0ea8",
-            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/repo/lib/net/minecraftforge/lowcodelanguage/1.20.1-47.4.0/lowcodelanguage-1.20.1-47.4.0.jar"
+            "size": 7395,
+            "MD5": "ac96763a1678006d6f56cb2ffddf9f2c",
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/repo/lib/net/minecraftforge/lowcodelanguage/1.20.1-47.4.29/lowcodelanguage-1.20.1-47.4.29.jar"
           },
           "subModules": [
             {
-              "id": "1.20.1-47.4.0",
+              "id": "1.20.1-47.4.29",
               "name": "Minecraft Forge (version.json)",
               "type": "VersionManifest",
               "artifact": {
-                "size": 16612,
-                "MD5": "029daa8b97e10cedd4d6726a563379ab",
-                "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/repo/versions/1.20.1-forge-47.4.0/1.20.1-forge-47.4.0.json"
+                "size": 16629,
+                "MD5": "e59f8007c61391cee67f42983e0138ef",
+                "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/repo/versions/1.20.1-forge-47.4.29/1.20.1-forge-47.4.29.json"
               }
             },
             {
-              "id": "net.minecraftforge:fmlcore:1.20.1-47.4.0",
+              "id": "net.minecraftforge:fmlcore:1.20.1-47.4.29",
               "name": "Minecraft Forge (fmlcore)",
               "type": "Library",
               "classpath": true,
               "artifact": {
-                "size": 118914,
-                "MD5": "bc798cdec9ec7eeb3354b550d5e67652",
-                "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/repo/lib/net/minecraftforge/fmlcore/1.20.1-47.4.0/fmlcore-1.20.1-47.4.0.jar"
+                "size": 118910,
+                "MD5": "edc836e69f8f8cd369ee2af141d089a1",
+                "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/repo/lib/net/minecraftforge/fmlcore/1.20.1-47.4.29/fmlcore-1.20.1-47.4.29.jar"
               },
               "subModules": []
             },
             {
-              "id": "net.minecraftforge:javafmllanguage:1.20.1-47.4.0",
+              "id": "net.minecraftforge:javafmllanguage:1.20.1-47.4.29",
               "name": "Minecraft Forge (javafmllanguage)",
               "type": "Library",
               "classpath": true,
               "artifact": {
-                "size": 16855,
-                "MD5": "10ca1edc0a62ea799c4327bfc44e5ad6",
-                "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/repo/lib/net/minecraftforge/javafmllanguage/1.20.1-47.4.0/javafmllanguage-1.20.1-47.4.0.jar"
+                "size": 16852,
+                "MD5": "f6ab081b5c75475685af8a321fbd8c02",
+                "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/repo/lib/net/minecraftforge/javafmllanguage/1.20.1-47.4.29/javafmllanguage-1.20.1-47.4.29.jar"
               },
               "subModules": []
             },
             {
-              "id": "net.minecraftforge:mclanguage:1.20.1-47.4.0",
+              "id": "net.minecraftforge:mclanguage:1.20.1-47.4.29",
               "name": "Minecraft Forge (mclanguage)",
               "type": "Library",
               "classpath": true,
               "artifact": {
-                "size": 4998,
-                "MD5": "cd3d6af64b394583aa83090915469f9e",
-                "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/repo/lib/net/minecraftforge/mclanguage/1.20.1-47.4.0/mclanguage-1.20.1-47.4.0.jar"
+                "size": 4995,
+                "MD5": "7bfaf8fcbb367c5abe9fdbcdf1751884",
+                "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/repo/lib/net/minecraftforge/mclanguage/1.20.1-47.4.29/mclanguage-1.20.1-47.4.29.jar"
               },
               "subModules": []
             },
             {
-              "id": "net.minecraftforge:forge:1.20.1-47.4.0:universal",
+              "id": "net.minecraftforge:forge:1.20.1-47.4.29:universal",
               "name": "Minecraft Forge (universal jar)",
               "type": "Library",
               "classpath": false,
               "artifact": {
-                "size": 2776081,
-                "MD5": "f373b63ab9bfe53f7b35aaa425afa136",
-                "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/repo/lib/net/minecraftforge/forge/1.20.1-47.4.0/forge-1.20.1-47.4.0-universal.jar"
+                "size": 2531046,
+                "MD5": "1846f000f76fe278744651d091c6af75",
+                "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/repo/lib/net/minecraftforge/forge/1.20.1-47.4.29/forge-1.20.1-47.4.29-universal.jar"
               },
               "subModules": []
             },
             {
-              "id": "net.minecraftforge:forge:1.20.1-47.4.0:client",
+              "id": "net.minecraftforge:forge:1.20.1-47.4.29:client",
               "name": "Minecraft Forge (client jar)",
               "type": "Library",
               "classpath": false,
               "artifact": {
-                "size": 4826828,
-                "MD5": "1940b09c4b066287963bde17aa375cec",
-                "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/repo/lib/net/minecraftforge/forge/1.20.1-47.4.0/forge-1.20.1-47.4.0-client.jar"
+                "size": 4848997,
+                "MD5": "75f4c350e4a59847e1a410b21dc35508",
+                "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/repo/lib/net/minecraftforge/forge/1.20.1-47.4.29/forge-1.20.1-47.4.29-client.jar"
               },
               "subModules": []
             },
@@ -148,53 +148,53 @@
               }
             },
             {
-              "id": "org.ow2.asm:asm:9.7.1",
+              "id": "org.ow2.asm:asm:9.9.1",
               "name": "Minecraft Forge (asm)",
               "type": "Library",
               "artifact": {
-                "size": 126093,
-                "MD5": "e2cdd32d198ad31427d298eee9d39d8d",
-                "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/repo/lib/org/ow2/asm/asm/9.7.1/asm-9.7.1.jar"
+                "size": 126252,
+                "MD5": "1888ad1f49038441bb2d12aa6dffe396",
+                "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/repo/lib/org/ow2/asm/asm/9.9.1/asm-9.9.1.jar"
               }
             },
             {
-              "id": "org.ow2.asm:asm-commons:9.7.1",
+              "id": "org.ow2.asm:asm-commons:9.9.1",
               "name": "Minecraft Forge (asm-commons)",
               "type": "Library",
               "artifact": {
-                "size": 73459,
-                "MD5": "8344aea3c8b7d707e9d35a62710e77c9",
-                "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/repo/lib/org/ow2/asm/asm-commons/9.7.1/asm-commons-9.7.1.jar"
+                "size": 75010,
+                "MD5": "7e0ef716c43d92d29e666f820df24e2c",
+                "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/repo/lib/org/ow2/asm/asm-commons/9.9.1/asm-commons-9.9.1.jar"
               }
             },
             {
-              "id": "org.ow2.asm:asm-tree:9.7.1",
+              "id": "org.ow2.asm:asm-tree:9.9.1",
               "name": "Minecraft Forge (asm-tree)",
               "type": "Library",
               "artifact": {
-                "size": 51939,
-                "MD5": "e85029f613b6469989cc7cf53fe06b74",
-                "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/repo/lib/org/ow2/asm/asm-tree/9.7.1/asm-tree-9.7.1.jar"
+                "size": 51963,
+                "MD5": "7eb17cd0d09b03fbe473e51edfc6e4d2",
+                "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/repo/lib/org/ow2/asm/asm-tree/9.9.1/asm-tree-9.9.1.jar"
               }
             },
             {
-              "id": "org.ow2.asm:asm-util:9.7.1",
+              "id": "org.ow2.asm:asm-util:9.9.1",
               "name": "Minecraft Forge (asm-util)",
               "type": "Library",
               "artifact": {
-                "size": 94519,
-                "MD5": "36d373a9cd6cad9b35db9f984c6b4bbb",
-                "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/repo/lib/org/ow2/asm/asm-util/9.7.1/asm-util-9.7.1.jar"
+                "size": 94643,
+                "MD5": "fd4d359daf227302ab9cefd36476ca72",
+                "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/repo/lib/org/ow2/asm/asm-util/9.9.1/asm-util-9.9.1.jar"
               }
             },
             {
-              "id": "org.ow2.asm:asm-analysis:9.7.1",
+              "id": "org.ow2.asm:asm-analysis:9.9.1",
               "name": "Minecraft Forge (asm-analysis)",
               "type": "Library",
               "artifact": {
-                "size": 35126,
-                "MD5": "4cd9e7178dfb85371bba3077e40cd514",
-                "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/repo/lib/org/ow2/asm/asm-analysis/9.7.1/asm-analysis-9.7.1.jar"
+                "size": 35170,
+                "MD5": "68bd4a0266ad181cfca3f1603401ca68",
+                "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/repo/lib/org/ow2/asm/asm-analysis/9.9.1/asm-analysis-9.9.1.jar"
               }
             },
             {
@@ -218,13 +218,13 @@
               }
             },
             {
-              "id": "net.minecraftforge:eventbus:6.0.5",
+              "id": "net.minecraftforge:eventbus:6.2.33",
               "name": "Minecraft Forge (eventbus)",
               "type": "Library",
               "artifact": {
-                "size": 53985,
-                "MD5": "2a6245210b446b2144071e71ca13432b",
-                "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/repo/lib/net/minecraftforge/eventbus/6.0.5/eventbus-6.0.5.jar"
+                "size": 64014,
+                "MD5": "0b419ea48f46de30ee4e6241e4fdf9d4",
+                "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/repo/lib/net/minecraftforge/eventbus/6.2.33/eventbus-6.2.33.jar"
               }
             },
             {
@@ -408,23 +408,23 @@
               }
             },
             {
-              "id": "net.minecraftforge:fmlloader:1.20.1-47.4.0",
+              "id": "net.minecraftforge:fmlloader:1.20.1-47.4.29",
               "name": "Minecraft Forge (fmlloader)",
               "type": "Library",
               "artifact": {
-                "size": 267079,
-                "MD5": "5b26aba9f44796d54094022c1e73a49e",
-                "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/repo/lib/net/minecraftforge/fmlloader/1.20.1-47.4.0/fmlloader-1.20.1-47.4.0.jar"
+                "size": 270957,
+                "MD5": "4b92af9d5a095cbb2df050c845a3204a",
+                "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/repo/lib/net/minecraftforge/fmlloader/1.20.1-47.4.29/fmlloader-1.20.1-47.4.29.jar"
               }
             },
             {
-              "id": "net.minecraftforge:fmlearlydisplay:1.20.1-47.4.0",
+              "id": "net.minecraftforge:fmlearlydisplay:1.20.1-47.4.29",
               "name": "Minecraft Forge (fmlearlydisplay)",
               "type": "Library",
               "artifact": {
-                "size": 170517,
-                "MD5": "68747d96f635b0a0dc9e070d3596a562",
-                "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/repo/lib/net/minecraftforge/fmlearlydisplay/1.20.1-47.4.0/fmlearlydisplay-1.20.1-47.4.0.jar"
+                "size": 170513,
+                "MD5": "cadaa441e6fd463ac1397411a760020d",
+                "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/repo/lib/net/minecraftforge/fmlearlydisplay/1.20.1-47.4.29/fmlearlydisplay-1.20.1-47.4.29.jar"
               }
             }
           ]
@@ -1647,46 +1647,6 @@
             "size": 4923439,
             "url": "https://cdn.modrinth.com/data/9eGKb6K1/versions/S11m0QIb/voicechat-forge-1.20.1-2.6.22.jar",
             "MD5": "eb56e8bbd1af97c0773bfb7edf9207fa"
-          }
-        },
-        {
-          "id": "me.srrapero720:waterframes:2.1.22@jar",
-          "name": "WaterFrames",
-          "type": "ForgeMod",
-          "artifact": {
-            "size": 255481,
-            "url": "https://cdn.modrinth.com/data/eBzFuVTM/versions/v8wcp1KM/waterframes-FORGE-mc1.20.1-v2.1.22.jar",
-            "MD5": "595a2467900abcdf00b3059c56fc0d0f"
-          }
-        },
-        {
-          "id": "org.watermedia.youtube.loaders:watermedia_youtube_plugin:2.1.2@jar",
-          "name": "WaterMedia YT Plugin",
-          "type": "ForgeMod",
-          "artifact": {
-            "size": 3830072,
-            "url": "https://cdn.modrinth.com/data/P0w3IrnX/versions/rDtJujm2/watermedia_youtube_plugin-2.1.2.jar",
-            "MD5": "5b0ed7502f1d3c0553e6d536d5a74d4a"
-          }
-        },
-        {
-          "id": "org.watermedia.loaders:watermedia:2.1.37@jar",
-          "name": "WaterMedia",
-          "type": "ForgeMod",
-          "artifact": {
-            "size": 37046674,
-            "url": "https://cdn.modrinth.com/data/G922NeHS/versions/fB0LmHnR/watermedia-2.1.37.jar",
-            "MD5": "4a09ad3ea22ad258802605b8aa929bbd"
-          }
-        },
-        {
-          "id": "me.srrapero720:watervision:0.1.0-alpha@jar",
-          "name": "WaterVision",
-          "type": "ForgeMod",
-          "artifact": {
-            "size": 82079,
-            "url": "https://cdn.modrinth.com/data/dGGbEGoV/versions/yE93Q2Ed/watervision-FG-mc1.20.1-v0.1.0-alpha.jar",
-            "MD5": "c934bcbabeb242ce7da79e3f16d1406c"
           }
         },
         {
@@ -4032,6 +3992,36 @@
             "size": 671605,
             "url": "https://cdn.modrinth.com/data/t5W7Jfwy/versions/SQpqSgAE/Pehkui-3.8.2%2B1.20.1-forge.jar",
             "MD5": "95bdd5558d34044f54aab0ce292e679b"
+          }
+        },
+        {
+          "id": "org.watermedia:watermedia:3.0.4@jar",
+          "name": "WATERMeDIA",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 3481766,
+            "MD5": "250b818a3d7381812b30346eaca220ca",
+            "url": "https://cdn.modrinth.com/data/G922NeHS/versions/Gx14WSSj/watermedia-3.0.4.jar"
+          }
+        },
+        {
+          "id": "org.watermedia:watermedia_binaries:3.0.4@jar",
+          "name": "WATERMeDIA: Binaries",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 152516392,
+            "MD5": "ef71e5cfe59d80966ab3b5b8825836e8",
+            "url": "https://cdn.modrinth.com/data/4997XcoK/versions/1SMre5UN/watermedia_binaries-3.0.4.jar"
+          }
+        },
+        {
+          "id": "me.srrapero720:waterframes:3.0.0-alpha.2@jar",
+          "name": "WATERFrAMES",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 573868,
+            "MD5": "c6dfcf617c2f296175d039b4e2b802ed",
+            "url": "https://cdn.modrinth.com/data/eBzFuVTM/versions/HVsIUeRZ/waterframes-FORGE-mc1.20.1-v3.0.0-alpha.2.jar"
           }
         }
       ],
