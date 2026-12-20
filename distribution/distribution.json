@@ -6,7 +6,7 @@
       "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.47",
+      "version": "1.0.48",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -3914,9 +3914,9 @@
           "name": "BautiCasino",
           "type": "ForgeMod",
           "artifact": {
-            "size": 11272564,
+            "size": 12675926,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bauticasino-1.20.1-1.0.0.jar",
-            "MD5": "9b0c0aba20f7f214adf11004ea0f4258"
+            "MD5": "6fb09e14bb123e5c05c4b387d1b5ea62"
           }
         },
         {
@@ -4463,6 +4463,1762 @@
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/startup_scripts/npc-protegidos.js",
             "MD5": "9f608146294f94dedaade2a4b52b19aa",
             "path": "kubejs/startup_scripts/npc-protegidos.js"
+          }
+        },
+        {
+          "id": "uy.bautiland:bautiberk:0.3.0@jar",
+          "name": "BautiBerk",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 871490,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautiberk-1.20.1-0.3.0.jar",
+            "MD5": "d2e86735207f14e251e559832f80f558"
+          }
+        },
+        {
+          "id": "uy.bautiland:bautigrinch:1.0.0@jar",
+          "name": "BautiGrinch",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 506436,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautigrinch-1.20.1-1.0.0.jar",
+            "MD5": "b37091ca6989f15155beaf6a01c6e0ab"
+          }
+        },
+        {
+          "id": "uy.bautiland:bautisanta:1.0.0@jar",
+          "name": "BautiSanta",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 1398724,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautisanta-1.20.1-1.0.0.jar",
+            "MD5": "852d8911c191e5b4ed1b643f7b34d18b"
+          }
+        },
+        {
+          "id": "uy.bautiland:bautinavidad:1.0.0@jar",
+          "name": "BautiNavidad",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 109307,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautinavidad-1.20.1-1.0.0.jar",
+            "MD5": "34044255afd527837a8f2ed2c73dbb72"
+          }
+        },
+        {
+          "id": "polo_norte_bloques.js",
+          "name": "polo_norte_bloques.js",
+          "type": "File",
+          "artifact": {
+            "size": 25550,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/startup_scripts/polo_norte_bloques.js",
+            "MD5": "03b9da2a77ee9174ea9f050da0c90607",
+            "path": "kubejs/startup_scripts/polo_norte_bloques.js"
+          }
+        },
+        {
+          "id": "cinta_rota.json",
+          "name": "cinta_rota.json",
+          "type": "File",
+          "artifact": {
+            "size": 511,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/models/block/cinta_rota.json",
+            "MD5": "bcb9ef3340d2bccedc756501099244e0",
+            "path": "kubejs/assets/kubejs/models/block/cinta_rota.json"
+          }
+        },
+        {
+          "id": "cookie_plato.json",
+          "name": "cookie_plato.json",
+          "type": "File",
+          "artifact": {
+            "size": 514,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/models/block/cookie_plato.json",
+            "MD5": "9517aeb3f70fd30ee80920852e747d2c",
+            "path": "kubejs/assets/kubejs/models/block/cookie_plato.json"
+          }
+        },
+        {
+          "id": "escarcha_vidrio.json",
+          "name": "escarcha_vidrio.json",
+          "type": "File",
+          "artifact": {
+            "size": 520,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/models/block/escarcha_vidrio.json",
+            "MD5": "6c71f02acdc67ad57b98f3dbed02e873",
+            "path": "kubejs/assets/kubejs/models/block/escarcha_vidrio.json"
+          }
+        },
+        {
+          "id": "farol_polo.json",
+          "name": "farol_polo.json",
+          "type": "File",
+          "artifact": {
+            "size": 880,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/models/block/farol_polo.json",
+            "MD5": "b13803a6b5553232b24282d26ab38922",
+            "path": "kubejs/assets/kubejs/models/block/farol_polo.json"
+          }
+        },
+        {
+          "id": "farol_polo_colgado.json",
+          "name": "farol_polo_colgado.json",
+          "type": "File",
+          "artifact": {
+            "size": 1259,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/models/block/farol_polo_colgado.json",
+            "MD5": "db9e14715e1c71d35361755a1a7bc9b3",
+            "path": "kubejs/assets/kubejs/models/block/farol_polo_colgado.json"
+          }
+        },
+        {
+          "id": "lampara_taller.json",
+          "name": "lampara_taller.json",
+          "type": "File",
+          "artifact": {
+            "size": 888,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/models/block/lampara_taller.json",
+            "MD5": "63c7d36a2067615c46893e9533e68b40",
+            "path": "kubejs/assets/kubejs/models/block/lampara_taller.json"
+          }
+        },
+        {
+          "id": "lampara_taller_colgada.json",
+          "name": "lampara_taller_colgada.json",
+          "type": "File",
+          "artifact": {
+            "size": 1267,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/models/block/lampara_taller_colgada.json",
+            "MD5": "42104a9ffba873f3f72e573c6b0f6d4c",
+            "path": "kubejs/assets/kubejs/models/block/lampara_taller_colgada.json"
+          }
+        },
+        {
+          "id": "media_roja.json",
+          "name": "media_roja.json",
+          "type": "File",
+          "artifact": {
+            "size": 512,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/models/block/media_roja.json",
+            "MD5": "da5db136cf0d047740c6c1dd6e146fa3",
+            "path": "kubejs/assets/kubejs/models/block/media_roja.json"
+          }
+        },
+        {
+          "id": "media_verde.json",
+          "name": "media_verde.json",
+          "type": "File",
+          "artifact": {
+            "size": 514,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/models/block/media_verde.json",
+            "MD5": "eb23937e9d5e2592a85b3590f4873deb",
+            "path": "kubejs/assets/kubejs/models/block/media_verde.json"
+          }
+        },
+        {
+          "id": "taza.json",
+          "name": "taza.json",
+          "type": "File",
+          "artifact": {
+            "size": 498,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/models/block/taza.json",
+            "MD5": "325636aa508c2134c2838807df2944e7",
+            "path": "kubejs/assets/kubejs/models/block/taza.json"
+          }
+        },
+        {
+          "id": "ventana_calida.json",
+          "name": "ventana_calida.json",
+          "type": "File",
+          "artifact": {
+            "size": 518,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/models/block/ventana_calida.json",
+            "MD5": "bf2039980fd557870393596bae072c37",
+            "path": "kubejs/assets/kubejs/models/block/ventana_calida.json"
+          }
+        },
+        {
+          "id": "adoquin_nevado.png",
+          "name": "adoquin_nevado.png",
+          "type": "File",
+          "artifact": {
+            "size": 6144,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/adoquin_nevado.png",
+            "MD5": "4b59876d8eed9f38eacd4b73a36d2109",
+            "path": "kubejs/assets/kubejs/textures/block/adoquin_nevado.png"
+          }
+        },
+        {
+          "id": "alfombra_roja.png",
+          "name": "alfombra_roja.png",
+          "type": "File",
+          "artifact": {
+            "size": 6109,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/alfombra_roja.png",
+            "MD5": "3a39da300b379cc9bd0cae5f73fbbf11",
+            "path": "kubejs/assets/kubejs/textures/block/alfombra_roja.png"
+          }
+        },
+        {
+          "id": "alfombra_verde.png",
+          "name": "alfombra_verde.png",
+          "type": "File",
+          "artifact": {
+            "size": 6118,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/alfombra_verde.png",
+            "MD5": "58c09f3fe0fe9faa2cf60dd7b834c8a2",
+            "path": "kubejs/assets/kubejs/textures/block/alfombra_verde.png"
+          }
+        },
+        {
+          "id": "cabeza_muneco.png",
+          "name": "cabeza_muneco.png",
+          "type": "File",
+          "artifact": {
+            "size": 6127,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/cabeza_muneco.png",
+            "MD5": "dce55917ae84b4222f0b56dc68b85938",
+            "path": "kubejs/assets/kubejs/textures/block/cabeza_muneco.png"
+          }
+        },
+        {
+          "id": "cabeza_muneco_lado.png",
+          "name": "cabeza_muneco_lado.png",
+          "type": "File",
+          "artifact": {
+            "size": 6066,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/cabeza_muneco_lado.png",
+            "MD5": "59e9d51cf04670d224f1afae0b4e50f0",
+            "path": "kubejs/assets/kubejs/textures/block/cabeza_muneco_lado.png"
+          }
+        },
+        {
+          "id": "caramelo_rayado.png",
+          "name": "caramelo_rayado.png",
+          "type": "File",
+          "artifact": {
+            "size": 5932,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/caramelo_rayado.png",
+            "MD5": "1408c399cf6f00fa41ae8ca3d285437a",
+            "path": "kubejs/assets/kubejs/textures/block/caramelo_rayado.png"
+          }
+        },
+        {
+          "id": "cinta_rota.png",
+          "name": "cinta_rota.png",
+          "type": "File",
+          "artifact": {
+            "size": 5948,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/cinta_rota.png",
+            "MD5": "547dbd030eea10ef3021adb6b4d15763",
+            "path": "kubejs/assets/kubejs/textures/block/cinta_rota.png"
+          }
+        },
+        {
+          "id": "cookie_plato.png",
+          "name": "cookie_plato.png",
+          "type": "File",
+          "artifact": {
+            "size": 5971,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/cookie_plato.png",
+            "MD5": "f0f73856369978830f1715eba143bb5e",
+            "path": "kubejs/assets/kubejs/textures/block/cookie_plato.png"
+          }
+        },
+        {
+          "id": "escarcha_vidrio.png",
+          "name": "escarcha_vidrio.png",
+          "type": "File",
+          "artifact": {
+            "size": 5946,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/escarcha_vidrio.png",
+            "MD5": "708dd90da32c633b448b7da0367276f0",
+            "path": "kubejs/assets/kubejs/textures/block/escarcha_vidrio.png"
+          }
+        },
+        {
+          "id": "estante_juguetes.png",
+          "name": "estante_juguetes.png",
+          "type": "File",
+          "artifact": {
+            "size": 6057,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/estante_juguetes.png",
+            "MD5": "2abb8f7a68e0a46d2cb1adad4e940d5a",
+            "path": "kubejs/assets/kubejs/textures/block/estante_juguetes.png"
+          }
+        },
+        {
+          "id": "farol_polo.png",
+          "name": "farol_polo.png",
+          "type": "File",
+          "artifact": {
+            "size": 5891,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/farol_polo.png",
+            "MD5": "f996382ac336976a4bcedc9f3e4e7b34",
+            "path": "kubejs/assets/kubejs/textures/block/farol_polo.png"
+          }
+        },
+        {
+          "id": "glaseado.png",
+          "name": "glaseado.png",
+          "type": "File",
+          "artifact": {
+            "size": 6058,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/glaseado.png",
+            "MD5": "ec109bda3c1cac2c35d6fb168fb236a4",
+            "path": "kubejs/assets/kubejs/textures/block/glaseado.png"
+          }
+        },
+        {
+          "id": "hielo_azul_polo.png",
+          "name": "hielo_azul_polo.png",
+          "type": "File",
+          "artifact": {
+            "size": 6123,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/hielo_azul_polo.png",
+            "MD5": "6f105de0d35f89c725ae90dc91410412",
+            "path": "kubejs/assets/kubejs/textures/block/hielo_azul_polo.png"
+          }
+        },
+        {
+          "id": "hielo_polo.png",
+          "name": "hielo_polo.png",
+          "type": "File",
+          "artifact": {
+            "size": 6164,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/hielo_polo.png",
+            "MD5": "0f4174b3b3d882c1e16157099737ab2a",
+            "path": "kubejs/assets/kubejs/textures/block/hielo_polo.png"
+          }
+        },
+        {
+          "id": "hojas_pino_nevado.png",
+          "name": "hojas_pino_nevado.png",
+          "type": "File",
+          "artifact": {
+            "size": 6396,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/hojas_pino_nevado.png",
+            "MD5": "45a3cbc354ad456ebe68f4642d3c26e3",
+            "path": "kubejs/assets/kubejs/textures/block/hojas_pino_nevado.png"
+          }
+        },
+        {
+          "id": "horno_lena.png",
+          "name": "horno_lena.png",
+          "type": "File",
+          "artifact": {
+            "size": 6026,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/horno_lena.png",
+            "MD5": "77ec3c9b8631552e0726fc3944fdce12",
+            "path": "kubejs/assets/kubejs/textures/block/horno_lena.png"
+          }
+        },
+        {
+          "id": "jengibre.png",
+          "name": "jengibre.png",
+          "type": "File",
+          "artifact": {
+            "size": 6099,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/jengibre.png",
+            "MD5": "5a1ead04b98a245ef875269aa0198ef2",
+            "path": "kubejs/assets/kubejs/textures/block/jengibre.png"
+          }
+        },
+        {
+          "id": "ladrillo_hollin.png",
+          "name": "ladrillo_hollin.png",
+          "type": "File",
+          "artifact": {
+            "size": 6367,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/ladrillo_hollin.png",
+            "MD5": "ceb33abe4bde8b5fc4cebb4637bd1ca5",
+            "path": "kubejs/assets/kubejs/textures/block/ladrillo_hollin.png"
+          }
+        },
+        {
+          "id": "ladrillo_rojo.png",
+          "name": "ladrillo_rojo.png",
+          "type": "File",
+          "artifact": {
+            "size": 6181,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/ladrillo_rojo.png",
+            "MD5": "eae378588e6a52d121524d3e674da927",
+            "path": "kubejs/assets/kubejs/textures/block/ladrillo_rojo.png"
+          }
+        },
+        {
+          "id": "lampara_taller.png",
+          "name": "lampara_taller.png",
+          "type": "File",
+          "artifact": {
+            "size": 6082,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/lampara_taller.png",
+            "MD5": "1138a5b78b2cb882301760ce83cd6847",
+            "path": "kubejs/assets/kubejs/textures/block/lampara_taller.png"
+          }
+        },
+        {
+          "id": "libros_polo.png",
+          "name": "libros_polo.png",
+          "type": "File",
+          "artifact": {
+            "size": 6069,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/libros_polo.png",
+            "MD5": "d65f807562943d2a6d35c3bdaffa1bf6",
+            "path": "kubejs/assets/kubejs/textures/block/libros_polo.png"
+          }
+        },
+        {
+          "id": "luces_navidad.png",
+          "name": "luces_navidad.png",
+          "type": "File",
+          "artifact": {
+            "size": 5932,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/luces_navidad.png",
+            "MD5": "8d42a65de1e4aaf6d329d56721b7454d",
+            "path": "kubejs/assets/kubejs/textures/block/luces_navidad.png"
+          }
+        },
+        {
+          "id": "luz_calida.png",
+          "name": "luz_calida.png",
+          "type": "File",
+          "artifact": {
+            "size": 6171,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/luz_calida.png",
+            "MD5": "e32761d4c0798a3821166fadd0878b16",
+            "path": "kubejs/assets/kubejs/textures/block/luz_calida.png"
+          }
+        },
+        {
+          "id": "madera_roja.png",
+          "name": "madera_roja.png",
+          "type": "File",
+          "artifact": {
+            "size": 6057,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/madera_roja.png",
+            "MD5": "eae73edfe0951f947a8c5b2ddd2b5c5e",
+            "path": "kubejs/assets/kubejs/textures/block/madera_roja.png"
+          }
+        },
+        {
+          "id": "media_roja.png",
+          "name": "media_roja.png",
+          "type": "File",
+          "artifact": {
+            "size": 5987,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/media_roja.png",
+            "MD5": "3568f827e72f842c697f26a435333dd6",
+            "path": "kubejs/assets/kubejs/textures/block/media_roja.png"
+          }
+        },
+        {
+          "id": "media_verde.png",
+          "name": "media_verde.png",
+          "type": "File",
+          "artifact": {
+            "size": 5986,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/media_verde.png",
+            "MD5": "da0602333c0f0b9f08a653aaa9e115e1",
+            "path": "kubejs/assets/kubejs/textures/block/media_verde.png"
+          }
+        },
+        {
+          "id": "mesada.png",
+          "name": "mesada.png",
+          "type": "File",
+          "artifact": {
+            "size": 5971,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/mesada.png",
+            "MD5": "d2dc6888fbffd6b186d5639885a1789f",
+            "path": "kubejs/assets/kubejs/textures/block/mesada.png"
+          }
+        },
+        {
+          "id": "nieve_pisada.png",
+          "name": "nieve_pisada.png",
+          "type": "File",
+          "artifact": {
+            "size": 6100,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/nieve_pisada.png",
+            "MD5": "c8f32f01afdfae1d2a5a8fbe16dba609",
+            "path": "kubejs/assets/kubejs/textures/block/nieve_pisada.png"
+          }
+        },
+        {
+          "id": "nieve_polo.png",
+          "name": "nieve_polo.png",
+          "type": "File",
+          "artifact": {
+            "size": 6099,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/nieve_polo.png",
+            "MD5": "1627bc4e3f3944b4cbc2b1c69bd9899b",
+            "path": "kubejs/assets/kubejs/textures/block/nieve_polo.png"
+          }
+        },
+        {
+          "id": "oro_estrella.png",
+          "name": "oro_estrella.png",
+          "type": "File",
+          "artifact": {
+            "size": 6229,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/oro_estrella.png",
+            "MD5": "6aea25bc579be1c7fa9ac8c3043e8cee",
+            "path": "kubejs/assets/kubejs/textures/block/oro_estrella.png"
+          }
+        },
+        {
+          "id": "panel_taller.png",
+          "name": "panel_taller.png",
+          "type": "File",
+          "artifact": {
+            "size": 6021,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/panel_taller.png",
+            "MD5": "93dafe91c3ef2aa7f536b62bb291d646",
+            "path": "kubejs/assets/kubejs/textures/block/panel_taller.png"
+          }
+        },
+        {
+          "id": "panel_taller_sangre.png",
+          "name": "panel_taller_sangre.png",
+          "type": "File",
+          "artifact": {
+            "size": 6153,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/panel_taller_sangre.png",
+            "MD5": "dab79f70ecce23bb804628a0ed91ab73",
+            "path": "kubejs/assets/kubejs/textures/block/panel_taller_sangre.png"
+          }
+        },
+        {
+          "id": "papel_lista.png",
+          "name": "papel_lista.png",
+          "type": "File",
+          "artifact": {
+            "size": 5909,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/papel_lista.png",
+            "MD5": "38ceae809aba52662641875e400f4f78",
+            "path": "kubejs/assets/kubejs/textures/block/papel_lista.png"
+          }
+        },
+        {
+          "id": "pared_aplastada1.png",
+          "name": "pared_aplastada1.png",
+          "type": "File",
+          "artifact": {
+            "size": 6433,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_aplastada1.png",
+            "MD5": "d3a0acefdf4263b2fc93e42c4d0c55d6",
+            "path": "kubejs/assets/kubejs/textures/block/pared_aplastada1.png"
+          }
+        },
+        {
+          "id": "pared_aplastada2.png",
+          "name": "pared_aplastada2.png",
+          "type": "File",
+          "artifact": {
+            "size": 6340,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_aplastada2.png",
+            "MD5": "5abec69777a9901da4d29ffa4b0f9ddc",
+            "path": "kubejs/assets/kubejs/textures/block/pared_aplastada2.png"
+          }
+        },
+        {
+          "id": "pared_aplastada3.png",
+          "name": "pared_aplastada3.png",
+          "type": "File",
+          "artifact": {
+            "size": 6453,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_aplastada3.png",
+            "MD5": "0b719eba794aa4644e3754d593d42b3f",
+            "path": "kubejs/assets/kubejs/textures/block/pared_aplastada3.png"
+          }
+        },
+        {
+          "id": "pared_aplastada4.png",
+          "name": "pared_aplastada4.png",
+          "type": "File",
+          "artifact": {
+            "size": 6445,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_aplastada4.png",
+            "MD5": "6c2ca1d0e68036d8a26b34c7c3596ebe",
+            "path": "kubejs/assets/kubejs/textures/block/pared_aplastada4.png"
+          }
+        },
+        {
+          "id": "pared_aplastada5.png",
+          "name": "pared_aplastada5.png",
+          "type": "File",
+          "artifact": {
+            "size": 6435,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_aplastada5.png",
+            "MD5": "a3bbd6a4725490e059edf20dafe9324b",
+            "path": "kubejs/assets/kubejs/textures/block/pared_aplastada5.png"
+          }
+        },
+        {
+          "id": "pared_grieta_ba0.png",
+          "name": "pared_grieta_ba0.png",
+          "type": "File",
+          "artifact": {
+            "size": 6368,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_grieta_ba0.png",
+            "MD5": "73a549eb19ecdf08cf542f4f11295edf",
+            "path": "kubejs/assets/kubejs/textures/block/pared_grieta_ba0.png"
+          }
+        },
+        {
+          "id": "pared_grieta_ba1.png",
+          "name": "pared_grieta_ba1.png",
+          "type": "File",
+          "artifact": {
+            "size": 6371,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_grieta_ba1.png",
+            "MD5": "454a13584ad0a2c774595a3bd5473deb",
+            "path": "kubejs/assets/kubejs/textures/block/pared_grieta_ba1.png"
+          }
+        },
+        {
+          "id": "pared_grieta_h0.png",
+          "name": "pared_grieta_h0.png",
+          "type": "File",
+          "artifact": {
+            "size": 6311,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_grieta_h0.png",
+            "MD5": "9ca5ddca416c249772a9d4e51592286c",
+            "path": "kubejs/assets/kubejs/textures/block/pared_grieta_h0.png"
+          }
+        },
+        {
+          "id": "pared_grieta_h1.png",
+          "name": "pared_grieta_h1.png",
+          "type": "File",
+          "artifact": {
+            "size": 6331,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_grieta_h1.png",
+            "MD5": "f098cc572a800479948b5ff8241fd346",
+            "path": "kubejs/assets/kubejs/textures/block/pared_grieta_h1.png"
+          }
+        },
+        {
+          "id": "pared_grieta_su0.png",
+          "name": "pared_grieta_su0.png",
+          "type": "File",
+          "artifact": {
+            "size": 6351,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_grieta_su0.png",
+            "MD5": "d3d2a6b92592af55f7a039d0abe15263",
+            "path": "kubejs/assets/kubejs/textures/block/pared_grieta_su0.png"
+          }
+        },
+        {
+          "id": "pared_grieta_su1.png",
+          "name": "pared_grieta_su1.png",
+          "type": "File",
+          "artifact": {
+            "size": 6360,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_grieta_su1.png",
+            "MD5": "e3b8ed375b182da53db4cb614e4e0260",
+            "path": "kubejs/assets/kubejs/textures/block/pared_grieta_su1.png"
+          }
+        },
+        {
+          "id": "pared_grieta_v0.png",
+          "name": "pared_grieta_v0.png",
+          "type": "File",
+          "artifact": {
+            "size": 6371,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_grieta_v0.png",
+            "MD5": "fa1e38ff31855f68f8272bff73f480b8",
+            "path": "kubejs/assets/kubejs/textures/block/pared_grieta_v0.png"
+          }
+        },
+        {
+          "id": "pared_grieta_v1.png",
+          "name": "pared_grieta_v1.png",
+          "type": "File",
+          "artifact": {
+            "size": 6357,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_grieta_v1.png",
+            "MD5": "af99a910d4f18c44ade6f1592b8f328b",
+            "path": "kubejs/assets/kubejs/textures/block/pared_grieta_v1.png"
+          }
+        },
+        {
+          "id": "pared_sangre_borde0.png",
+          "name": "pared_sangre_borde0.png",
+          "type": "File",
+          "artifact": {
+            "size": 6458,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_borde0.png",
+            "MD5": "cdb195d5ff763ae3509d1ceab604c2e5",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_borde0.png"
+          }
+        },
+        {
+          "id": "pared_sangre_borde1.png",
+          "name": "pared_sangre_borde1.png",
+          "type": "File",
+          "artifact": {
+            "size": 6472,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_borde1.png",
+            "MD5": "03e9044d55bd7f844b364e43fb7e20a7",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_borde1.png"
+          }
+        },
+        {
+          "id": "pared_sangre_borde2.png",
+          "name": "pared_sangre_borde2.png",
+          "type": "File",
+          "artifact": {
+            "size": 6424,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_borde2.png",
+            "MD5": "f05b4e18bdf41f0bf12188c6ce23302f",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_borde2.png"
+          }
+        },
+        {
+          "id": "pared_sangre_borde3.png",
+          "name": "pared_sangre_borde3.png",
+          "type": "File",
+          "artifact": {
+            "size": 6437,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_borde3.png",
+            "MD5": "106de76d04526078607deeb2c4f693ec",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_borde3.png"
+          }
+        },
+        {
+          "id": "pared_sangre_borde4.png",
+          "name": "pared_sangre_borde4.png",
+          "type": "File",
+          "artifact": {
+            "size": 6448,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_borde4.png",
+            "MD5": "d569e8055f83b5250f12f15997213a93",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_borde4.png"
+          }
+        },
+        {
+          "id": "pared_sangre_borde5.png",
+          "name": "pared_sangre_borde5.png",
+          "type": "File",
+          "artifact": {
+            "size": 6463,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_borde5.png",
+            "MD5": "7966c9e2d139d81a468dc1976ad57b8d",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_borde5.png"
+          }
+        },
+        {
+          "id": "pared_sangre_borde6.png",
+          "name": "pared_sangre_borde6.png",
+          "type": "File",
+          "artifact": {
+            "size": 6417,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_borde6.png",
+            "MD5": "474ec81a925dee7a54207eab5ac34df2",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_borde6.png"
+          }
+        },
+        {
+          "id": "pared_sangre_borde7.png",
+          "name": "pared_sangre_borde7.png",
+          "type": "File",
+          "artifact": {
+            "size": 6439,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_borde7.png",
+            "MD5": "1e84a927d4f95cae15aeb24af15a3211",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_borde7.png"
+          }
+        },
+        {
+          "id": "pared_sangre_chorro1.png",
+          "name": "pared_sangre_chorro1.png",
+          "type": "File",
+          "artifact": {
+            "size": 6376,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_chorro1.png",
+            "MD5": "bb7d7e8462f6e3786462c476770a2e96",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_chorro1.png"
+          }
+        },
+        {
+          "id": "pared_sangre_chorro2.png",
+          "name": "pared_sangre_chorro2.png",
+          "type": "File",
+          "artifact": {
+            "size": 6383,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_chorro2.png",
+            "MD5": "de36c7257381e6e0ef53417bff294620",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_chorro2.png"
+          }
+        },
+        {
+          "id": "pared_sangre_chorro3.png",
+          "name": "pared_sangre_chorro3.png",
+          "type": "File",
+          "artifact": {
+            "size": 6378,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_chorro3.png",
+            "MD5": "3921663db73e5b09b11ebaab69ad5e85",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_chorro3.png"
+          }
+        },
+        {
+          "id": "pared_sangre_chorrofin1.png",
+          "name": "pared_sangre_chorrofin1.png",
+          "type": "File",
+          "artifact": {
+            "size": 6385,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_chorrofin1.png",
+            "MD5": "4ed8e62ec72a26ba866857bb5486d5ed",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_chorrofin1.png"
+          }
+        },
+        {
+          "id": "pared_sangre_chorrofin2.png",
+          "name": "pared_sangre_chorrofin2.png",
+          "type": "File",
+          "artifact": {
+            "size": 6362,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_chorrofin2.png",
+            "MD5": "526f6dcbd99b96d0a4aa3df4280b17ca",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_chorrofin2.png"
+          }
+        },
+        {
+          "id": "pared_sangre_gotas0.png",
+          "name": "pared_sangre_gotas0.png",
+          "type": "File",
+          "artifact": {
+            "size": 6402,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_gotas0.png",
+            "MD5": "fe82eaf82930639e8e3f504db0810178",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_gotas0.png"
+          }
+        },
+        {
+          "id": "pared_sangre_gotas1.png",
+          "name": "pared_sangre_gotas1.png",
+          "type": "File",
+          "artifact": {
+            "size": 6363,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_gotas1.png",
+            "MD5": "b78e17a8530087d7c1f88840a015d299",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_gotas1.png"
+          }
+        },
+        {
+          "id": "pared_sangre_gotas2.png",
+          "name": "pared_sangre_gotas2.png",
+          "type": "File",
+          "artifact": {
+            "size": 6394,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_gotas2.png",
+            "MD5": "1655a1d0370401528d44348762f25031",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_gotas2.png"
+          }
+        },
+        {
+          "id": "pared_sangre_gotas3.png",
+          "name": "pared_sangre_gotas3.png",
+          "type": "File",
+          "artifact": {
+            "size": 6394,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_gotas3.png",
+            "MD5": "6fe59dca87192b19023e39d7163ae7be",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_gotas3.png"
+          }
+        },
+        {
+          "id": "pared_sangre_gotas4.png",
+          "name": "pared_sangre_gotas4.png",
+          "type": "File",
+          "artifact": {
+            "size": 6394,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_gotas4.png",
+            "MD5": "115f38cff176f6e2ec756e530aa45722",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_gotas4.png"
+          }
+        },
+        {
+          "id": "pared_sangre_gotas5.png",
+          "name": "pared_sangre_gotas5.png",
+          "type": "File",
+          "artifact": {
+            "size": 6386,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_gotas5.png",
+            "MD5": "25d78e6eba9b6a31b12e1fb46076bff3",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_gotas5.png"
+          }
+        },
+        {
+          "id": "pared_sangre_gotas6.png",
+          "name": "pared_sangre_gotas6.png",
+          "type": "File",
+          "artifact": {
+            "size": 6392,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_gotas6.png",
+            "MD5": "129914edbf0a695675950c3eb4178c1d",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_gotas6.png"
+          }
+        },
+        {
+          "id": "pared_sangre_gotas7.png",
+          "name": "pared_sangre_gotas7.png",
+          "type": "File",
+          "artifact": {
+            "size": 6370,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_gotas7.png",
+            "MD5": "f31c5d71073c03f2354736368b3dd11a",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_gotas7.png"
+          }
+        },
+        {
+          "id": "pared_sangre_mano.png",
+          "name": "pared_sangre_mano.png",
+          "type": "File",
+          "artifact": {
+            "size": 6428,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_mano.png",
+            "MD5": "3527b02db65fc5e154d45a163f12604e",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_mano.png"
+          }
+        },
+        {
+          "id": "pared_sangre_nucleo1.png",
+          "name": "pared_sangre_nucleo1.png",
+          "type": "File",
+          "artifact": {
+            "size": 6205,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_nucleo1.png",
+            "MD5": "aaec139db124cb393dce6d7e1fdc8d01",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_nucleo1.png"
+          }
+        },
+        {
+          "id": "pared_sangre_nucleo2.png",
+          "name": "pared_sangre_nucleo2.png",
+          "type": "File",
+          "artifact": {
+            "size": 6292,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_nucleo2.png",
+            "MD5": "a96b559060ed456dd066dc6cf3bb2c2e",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_nucleo2.png"
+          }
+        },
+        {
+          "id": "pared_sangre_nucleo3.png",
+          "name": "pared_sangre_nucleo3.png",
+          "type": "File",
+          "artifact": {
+            "size": 6325,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_nucleo3.png",
+            "MD5": "3aa14a35f750d1d6c15e026e2da655a3",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_nucleo3.png"
+          }
+        },
+        {
+          "id": "pared_sangre_rocio0a.png",
+          "name": "pared_sangre_rocio0a.png",
+          "type": "File",
+          "artifact": {
+            "size": 6436,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_rocio0a.png",
+            "MD5": "c2e2ba97bfd1073bfcf38d4bcc86643b",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_rocio0a.png"
+          }
+        },
+        {
+          "id": "pared_sangre_rocio0b.png",
+          "name": "pared_sangre_rocio0b.png",
+          "type": "File",
+          "artifact": {
+            "size": 6428,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_rocio0b.png",
+            "MD5": "290755d2e52cf93fbd02c0d5d8da0ac5",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_rocio0b.png"
+          }
+        },
+        {
+          "id": "pared_sangre_rocio1a.png",
+          "name": "pared_sangre_rocio1a.png",
+          "type": "File",
+          "artifact": {
+            "size": 6433,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_rocio1a.png",
+            "MD5": "a3e0d9a10dc7a63f989e8ce95979c6eb",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_rocio1a.png"
+          }
+        },
+        {
+          "id": "pared_sangre_rocio1b.png",
+          "name": "pared_sangre_rocio1b.png",
+          "type": "File",
+          "artifact": {
+            "size": 6430,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_rocio1b.png",
+            "MD5": "f1b94efa4e4449548813263d7a9fedc5",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_rocio1b.png"
+          }
+        },
+        {
+          "id": "pared_sangre_rocio2a.png",
+          "name": "pared_sangre_rocio2a.png",
+          "type": "File",
+          "artifact": {
+            "size": 6422,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_rocio2a.png",
+            "MD5": "1a47c283f17b5486f0af26bcc9e8ae54",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_rocio2a.png"
+          }
+        },
+        {
+          "id": "pared_sangre_rocio2b.png",
+          "name": "pared_sangre_rocio2b.png",
+          "type": "File",
+          "artifact": {
+            "size": 6415,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_rocio2b.png",
+            "MD5": "93ed146109ebdded9c59bc010ba36b60",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_rocio2b.png"
+          }
+        },
+        {
+          "id": "pared_sangre_rocio3a.png",
+          "name": "pared_sangre_rocio3a.png",
+          "type": "File",
+          "artifact": {
+            "size": 6453,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_rocio3a.png",
+            "MD5": "89549d7d683b16abe9c7263774aba776",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_rocio3a.png"
+          }
+        },
+        {
+          "id": "pared_sangre_rocio3b.png",
+          "name": "pared_sangre_rocio3b.png",
+          "type": "File",
+          "artifact": {
+            "size": 6400,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_rocio3b.png",
+            "MD5": "631eacc7bf5195a4c9ae611cea2edc15",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_rocio3b.png"
+          }
+        },
+        {
+          "id": "pared_sangre_rocio4a.png",
+          "name": "pared_sangre_rocio4a.png",
+          "type": "File",
+          "artifact": {
+            "size": 6423,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_rocio4a.png",
+            "MD5": "bb059dbf22fa644c23641f57d932f113",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_rocio4a.png"
+          }
+        },
+        {
+          "id": "pared_sangre_rocio4b.png",
+          "name": "pared_sangre_rocio4b.png",
+          "type": "File",
+          "artifact": {
+            "size": 6418,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_rocio4b.png",
+            "MD5": "43afcf72e218202d9d072206b139b704",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_rocio4b.png"
+          }
+        },
+        {
+          "id": "pared_sangre_rocio5a.png",
+          "name": "pared_sangre_rocio5a.png",
+          "type": "File",
+          "artifact": {
+            "size": 6448,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_rocio5a.png",
+            "MD5": "52ed9de03a176c153b995187127e3c44",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_rocio5a.png"
+          }
+        },
+        {
+          "id": "pared_sangre_rocio5b.png",
+          "name": "pared_sangre_rocio5b.png",
+          "type": "File",
+          "artifact": {
+            "size": 6437,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_rocio5b.png",
+            "MD5": "6315f2794729e0bc61b266369bbf9e42",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_rocio5b.png"
+          }
+        },
+        {
+          "id": "pared_sangre_rocio6a.png",
+          "name": "pared_sangre_rocio6a.png",
+          "type": "File",
+          "artifact": {
+            "size": 6422,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_rocio6a.png",
+            "MD5": "7979e853dee652bc5eec3e824d235561",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_rocio6a.png"
+          }
+        },
+        {
+          "id": "pared_sangre_rocio6b.png",
+          "name": "pared_sangre_rocio6b.png",
+          "type": "File",
+          "artifact": {
+            "size": 6415,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_rocio6b.png",
+            "MD5": "8ac6b76d79cf3f2549ddc32e4c3641e4",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_rocio6b.png"
+          }
+        },
+        {
+          "id": "pared_sangre_rocio7a.png",
+          "name": "pared_sangre_rocio7a.png",
+          "type": "File",
+          "artifact": {
+            "size": 6466,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_rocio7a.png",
+            "MD5": "bfc2f97ec9177dd92ce9bceae7dddf3e",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_rocio7a.png"
+          }
+        },
+        {
+          "id": "pared_sangre_rocio7b.png",
+          "name": "pared_sangre_rocio7b.png",
+          "type": "File",
+          "artifact": {
+            "size": 6408,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pared_sangre_rocio7b.png",
+            "MD5": "1316265f4fcbb7522f00bcf7a3c5d7e2",
+            "path": "kubejs/assets/kubejs/textures/block/pared_sangre_rocio7b.png"
+          }
+        },
+        {
+          "id": "pilastra_sangre_chorro.png",
+          "name": "pilastra_sangre_chorro.png",
+          "type": "File",
+          "artifact": {
+            "size": 6154,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pilastra_sangre_chorro.png",
+            "MD5": "ac199f4b4f74b9643502429ca82419a0",
+            "path": "kubejs/assets/kubejs/textures/block/pilastra_sangre_chorro.png"
+          }
+        },
+        {
+          "id": "pilastra_sangre_gotas.png",
+          "name": "pilastra_sangre_gotas.png",
+          "type": "File",
+          "artifact": {
+            "size": 6164,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pilastra_sangre_gotas.png",
+            "MD5": "b2e3c1657a12351306f57fa8b07683f1",
+            "path": "kubejs/assets/kubejs/textures/block/pilastra_sangre_gotas.png"
+          }
+        },
+        {
+          "id": "pilastra_sangre_nucleo.png",
+          "name": "pilastra_sangre_nucleo.png",
+          "type": "File",
+          "artifact": {
+            "size": 6433,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pilastra_sangre_nucleo.png",
+            "MD5": "3996002877a8d9f51285bc94f10da3ff",
+            "path": "kubejs/assets/kubejs/textures/block/pilastra_sangre_nucleo.png"
+          }
+        },
+        {
+          "id": "pilastra_sangre_rocio.png",
+          "name": "pilastra_sangre_rocio.png",
+          "type": "File",
+          "artifact": {
+            "size": 6241,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/pilastra_sangre_rocio.png",
+            "MD5": "2b3bafac1ceb7697cade5fe6bd814225",
+            "path": "kubejs/assets/kubejs/textures/block/pilastra_sangre_rocio.png"
+          }
+        },
+        {
+          "id": "piso_sangre_arrastre1.png",
+          "name": "piso_sangre_arrastre1.png",
+          "type": "File",
+          "artifact": {
+            "size": 6297,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/piso_sangre_arrastre1.png",
+            "MD5": "83e9f81851aacbe6b3430d3fc938f856",
+            "path": "kubejs/assets/kubejs/textures/block/piso_sangre_arrastre1.png"
+          }
+        },
+        {
+          "id": "piso_sangre_arrastre2.png",
+          "name": "piso_sangre_arrastre2.png",
+          "type": "File",
+          "artifact": {
+            "size": 6311,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/piso_sangre_arrastre2.png",
+            "MD5": "87272b0b4256e8445c77cdb262d307e6",
+            "path": "kubejs/assets/kubejs/textures/block/piso_sangre_arrastre2.png"
+          }
+        },
+        {
+          "id": "piso_sangre_borde0.png",
+          "name": "piso_sangre_borde0.png",
+          "type": "File",
+          "artifact": {
+            "size": 6288,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/piso_sangre_borde0.png",
+            "MD5": "6c5f828f7c7621b29c0c961020a0a9d6",
+            "path": "kubejs/assets/kubejs/textures/block/piso_sangre_borde0.png"
+          }
+        },
+        {
+          "id": "piso_sangre_borde1.png",
+          "name": "piso_sangre_borde1.png",
+          "type": "File",
+          "artifact": {
+            "size": 6313,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/piso_sangre_borde1.png",
+            "MD5": "6280644c730bb843ed11bb73e74020e8",
+            "path": "kubejs/assets/kubejs/textures/block/piso_sangre_borde1.png"
+          }
+        },
+        {
+          "id": "piso_sangre_borde2.png",
+          "name": "piso_sangre_borde2.png",
+          "type": "File",
+          "artifact": {
+            "size": 6337,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/piso_sangre_borde2.png",
+            "MD5": "2aa381e6e84d69b99d5689f068fd2d96",
+            "path": "kubejs/assets/kubejs/textures/block/piso_sangre_borde2.png"
+          }
+        },
+        {
+          "id": "piso_sangre_borde3.png",
+          "name": "piso_sangre_borde3.png",
+          "type": "File",
+          "artifact": {
+            "size": 6355,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/piso_sangre_borde3.png",
+            "MD5": "40adb369023f51da5888587bd20abf6e",
+            "path": "kubejs/assets/kubejs/textures/block/piso_sangre_borde3.png"
+          }
+        },
+        {
+          "id": "piso_sangre_borde4.png",
+          "name": "piso_sangre_borde4.png",
+          "type": "File",
+          "artifact": {
+            "size": 6367,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/piso_sangre_borde4.png",
+            "MD5": "435ec0906b4207bb6a5a8b564b4bd6b9",
+            "path": "kubejs/assets/kubejs/textures/block/piso_sangre_borde4.png"
+          }
+        },
+        {
+          "id": "piso_sangre_borde5.png",
+          "name": "piso_sangre_borde5.png",
+          "type": "File",
+          "artifact": {
+            "size": 6338,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/piso_sangre_borde5.png",
+            "MD5": "868105155642a984360b603a335c10e8",
+            "path": "kubejs/assets/kubejs/textures/block/piso_sangre_borde5.png"
+          }
+        },
+        {
+          "id": "piso_sangre_borde6.png",
+          "name": "piso_sangre_borde6.png",
+          "type": "File",
+          "artifact": {
+            "size": 6315,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/piso_sangre_borde6.png",
+            "MD5": "1946dcbb665467484237b1aa4f1cb17f",
+            "path": "kubejs/assets/kubejs/textures/block/piso_sangre_borde6.png"
+          }
+        },
+        {
+          "id": "piso_sangre_borde7.png",
+          "name": "piso_sangre_borde7.png",
+          "type": "File",
+          "artifact": {
+            "size": 6326,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/piso_sangre_borde7.png",
+            "MD5": "d7b3deab058512c2610a50e720fb4c1c",
+            "path": "kubejs/assets/kubejs/textures/block/piso_sangre_borde7.png"
+          }
+        },
+        {
+          "id": "piso_sangre_charco1.png",
+          "name": "piso_sangre_charco1.png",
+          "type": "File",
+          "artifact": {
+            "size": 6130,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/piso_sangre_charco1.png",
+            "MD5": "95ad563f395e31dac8dcbae9ad9d4c41",
+            "path": "kubejs/assets/kubejs/textures/block/piso_sangre_charco1.png"
+          }
+        },
+        {
+          "id": "piso_sangre_charco2.png",
+          "name": "piso_sangre_charco2.png",
+          "type": "File",
+          "artifact": {
+            "size": 6300,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/piso_sangre_charco2.png",
+            "MD5": "a5fa9e8cb35dc2ef79020597711afe52",
+            "path": "kubejs/assets/kubejs/textures/block/piso_sangre_charco2.png"
+          }
+        },
+        {
+          "id": "piso_sangre_charco3.png",
+          "name": "piso_sangre_charco3.png",
+          "type": "File",
+          "artifact": {
+            "size": 6337,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/piso_sangre_charco3.png",
+            "MD5": "3938f9fda7ac390e672af90fe0f056ad",
+            "path": "kubejs/assets/kubejs/textures/block/piso_sangre_charco3.png"
+          }
+        },
+        {
+          "id": "piso_sangre_gotas1.png",
+          "name": "piso_sangre_gotas1.png",
+          "type": "File",
+          "artifact": {
+            "size": 6084,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/piso_sangre_gotas1.png",
+            "MD5": "f2469db5db0056364cbff6a3334b2e7a",
+            "path": "kubejs/assets/kubejs/textures/block/piso_sangre_gotas1.png"
+          }
+        },
+        {
+          "id": "piso_sangre_gotas2.png",
+          "name": "piso_sangre_gotas2.png",
+          "type": "File",
+          "artifact": {
+            "size": 6043,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/piso_sangre_gotas2.png",
+            "MD5": "36e390cf4642b9fcaed25ee36794800a",
+            "path": "kubejs/assets/kubejs/textures/block/piso_sangre_gotas2.png"
+          }
+        },
+        {
+          "id": "regalo_amarillo.png",
+          "name": "regalo_amarillo.png",
+          "type": "File",
+          "artifact": {
+            "size": 6099,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/regalo_amarillo.png",
+            "MD5": "eb59be10bea5e82828b3322a3291f25f",
+            "path": "kubejs/assets/kubejs/textures/block/regalo_amarillo.png"
+          }
+        },
+        {
+          "id": "regalo_amarillo_tapa.png",
+          "name": "regalo_amarillo_tapa.png",
+          "type": "File",
+          "artifact": {
+            "size": 6133,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/regalo_amarillo_tapa.png",
+            "MD5": "b4a91e3bf928796755f1c5c240444943",
+            "path": "kubejs/assets/kubejs/textures/block/regalo_amarillo_tapa.png"
+          }
+        },
+        {
+          "id": "regalo_azul.png",
+          "name": "regalo_azul.png",
+          "type": "File",
+          "artifact": {
+            "size": 6037,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/regalo_azul.png",
+            "MD5": "4391ce5196c918a6e7a865913cf9b9c7",
+            "path": "kubejs/assets/kubejs/textures/block/regalo_azul.png"
+          }
+        },
+        {
+          "id": "regalo_azul_tapa.png",
+          "name": "regalo_azul_tapa.png",
+          "type": "File",
+          "artifact": {
+            "size": 6099,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/regalo_azul_tapa.png",
+            "MD5": "b949a104fa170b9a70ebf6c7c2e99bea",
+            "path": "kubejs/assets/kubejs/textures/block/regalo_azul_tapa.png"
+          }
+        },
+        {
+          "id": "regalo_rojo.png",
+          "name": "regalo_rojo.png",
+          "type": "File",
+          "artifact": {
+            "size": 6030,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/regalo_rojo.png",
+            "MD5": "955ce143454b9ebff35fe86740b05e0f",
+            "path": "kubejs/assets/kubejs/textures/block/regalo_rojo.png"
+          }
+        },
+        {
+          "id": "regalo_rojo_tapa.png",
+          "name": "regalo_rojo_tapa.png",
+          "type": "File",
+          "artifact": {
+            "size": 6089,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/regalo_rojo_tapa.png",
+            "MD5": "688cc58b09212ba73902ff4b906a51e5",
+            "path": "kubejs/assets/kubejs/textures/block/regalo_rojo_tapa.png"
+          }
+        },
+        {
+          "id": "regalo_rosa.png",
+          "name": "regalo_rosa.png",
+          "type": "File",
+          "artifact": {
+            "size": 6108,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/regalo_rosa.png",
+            "MD5": "8e4fdac28d50231b3b122ab9ab417f66",
+            "path": "kubejs/assets/kubejs/textures/block/regalo_rosa.png"
+          }
+        },
+        {
+          "id": "regalo_rosa_tapa.png",
+          "name": "regalo_rosa_tapa.png",
+          "type": "File",
+          "artifact": {
+            "size": 6146,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/regalo_rosa_tapa.png",
+            "MD5": "d8980ef68691c66f4a85c2e82da69e3c",
+            "path": "kubejs/assets/kubejs/textures/block/regalo_rosa_tapa.png"
+          }
+        },
+        {
+          "id": "regalo_verde.png",
+          "name": "regalo_verde.png",
+          "type": "File",
+          "artifact": {
+            "size": 6030,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/regalo_verde.png",
+            "MD5": "2a823ef7df45372e2639bff9ea698ee3",
+            "path": "kubejs/assets/kubejs/textures/block/regalo_verde.png"
+          }
+        },
+        {
+          "id": "regalo_verde_tapa.png",
+          "name": "regalo_verde_tapa.png",
+          "type": "File",
+          "artifact": {
+            "size": 6084,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/regalo_verde_tapa.png",
+            "MD5": "d8959a548af1f310daf43fd706e8d1eb",
+            "path": "kubejs/assets/kubejs/textures/block/regalo_verde_tapa.png"
+          }
+        },
+        {
+          "id": "regalo_violeta.png",
+          "name": "regalo_violeta.png",
+          "type": "File",
+          "artifact": {
+            "size": 6100,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/regalo_violeta.png",
+            "MD5": "f74ec199ec5092bd5e002c886433cd84",
+            "path": "kubejs/assets/kubejs/textures/block/regalo_violeta.png"
+          }
+        },
+        {
+          "id": "regalo_violeta_tapa.png",
+          "name": "regalo_violeta_tapa.png",
+          "type": "File",
+          "artifact": {
+            "size": 6139,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/regalo_violeta_tapa.png",
+            "MD5": "383579fe92f3e18640aa5a3ccabb92f0",
+            "path": "kubejs/assets/kubejs/textures/block/regalo_violeta_tapa.png"
+          }
+        },
+        {
+          "id": "rejilla_ascensor.png",
+          "name": "rejilla_ascensor.png",
+          "type": "File",
+          "artifact": {
+            "size": 6010,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/rejilla_ascensor.png",
+            "MD5": "f23b47e966132f371afa8cdcc8ead3e5",
+            "path": "kubejs/assets/kubejs/textures/block/rejilla_ascensor.png"
+          }
+        },
+        {
+          "id": "reloj_pie.png",
+          "name": "reloj_pie.png",
+          "type": "File",
+          "artifact": {
+            "size": 5943,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/reloj_pie.png",
+            "MD5": "babb9b35c085229e457472a9195b49b6",
+            "path": "kubejs/assets/kubejs/textures/block/reloj_pie.png"
+          }
+        },
+        {
+          "id": "revoque_amarillo.png",
+          "name": "revoque_amarillo.png",
+          "type": "File",
+          "artifact": {
+            "size": 6003,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/revoque_amarillo.png",
+            "MD5": "77b04d37e8ec88dc07308c28253b1c6a",
+            "path": "kubejs/assets/kubejs/textures/block/revoque_amarillo.png"
+          }
+        },
+        {
+          "id": "revoque_azul.png",
+          "name": "revoque_azul.png",
+          "type": "File",
+          "artifact": {
+            "size": 5997,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/revoque_azul.png",
+            "MD5": "644a72b2f67336516a330e9d668a3954",
+            "path": "kubejs/assets/kubejs/textures/block/revoque_azul.png"
+          }
+        },
+        {
+          "id": "revoque_blanco.png",
+          "name": "revoque_blanco.png",
+          "type": "File",
+          "artifact": {
+            "size": 5999,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/revoque_blanco.png",
+            "MD5": "bdbcc3af82f06994d00103778b9ce2f3",
+            "path": "kubejs/assets/kubejs/textures/block/revoque_blanco.png"
+          }
+        },
+        {
+          "id": "revoque_celeste.png",
+          "name": "revoque_celeste.png",
+          "type": "File",
+          "artifact": {
+            "size": 6002,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/revoque_celeste.png",
+            "MD5": "268fa657d139709be78f7377c1015656",
+            "path": "kubejs/assets/kubejs/textures/block/revoque_celeste.png"
+          }
+        },
+        {
+          "id": "revoque_naranja.png",
+          "name": "revoque_naranja.png",
+          "type": "File",
+          "artifact": {
+            "size": 6100,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/revoque_naranja.png",
+            "MD5": "15774b7cfea50f380ac8e7d02a4a4cb4",
+            "path": "kubejs/assets/kubejs/textures/block/revoque_naranja.png"
+          }
+        },
+        {
+          "id": "revoque_verde.png",
+          "name": "revoque_verde.png",
+          "type": "File",
+          "artifact": {
+            "size": 5994,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/revoque_verde.png",
+            "MD5": "8d2d94c5c95ef7a6af77c5edd2d021a0",
+            "path": "kubejs/assets/kubejs/textures/block/revoque_verde.png"
+          }
+        },
+        {
+          "id": "roca_helada.png",
+          "name": "roca_helada.png",
+          "type": "File",
+          "artifact": {
+            "size": 6155,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/roca_helada.png",
+            "MD5": "ed05cbb5cdbab01eaaab63596623a37d",
+            "path": "kubejs/assets/kubejs/textures/block/roca_helada.png"
+          }
+        },
+        {
+          "id": "tablas_pino.png",
+          "name": "tablas_pino.png",
+          "type": "File",
+          "artifact": {
+            "size": 6107,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/tablas_pino.png",
+            "MD5": "587cd52a4517e72f0764d906d845ec03",
+            "path": "kubejs/assets/kubejs/textures/block/tablas_pino.png"
+          }
+        },
+        {
+          "id": "tablas_taller.png",
+          "name": "tablas_taller.png",
+          "type": "File",
+          "artifact": {
+            "size": 6014,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/tablas_taller.png",
+            "MD5": "8edf70de3566ed1ecc71fd9f0078a856",
+            "path": "kubejs/assets/kubejs/textures/block/tablas_taller.png"
+          }
+        },
+        {
+          "id": "taza.png",
+          "name": "taza.png",
+          "type": "File",
+          "artifact": {
+            "size": 5870,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/taza.png",
+            "MD5": "6cb64ce9b970c37e90700e0569e013e0",
+            "path": "kubejs/assets/kubejs/textures/block/taza.png"
+          }
+        },
+        {
+          "id": "tejas_glaseado.png",
+          "name": "tejas_glaseado.png",
+          "type": "File",
+          "artifact": {
+            "size": 6125,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/tejas_glaseado.png",
+            "MD5": "f15530cc6555812cf674abc46ff3bba3",
+            "path": "kubejs/assets/kubejs/textures/block/tejas_glaseado.png"
+          }
+        },
+        {
+          "id": "tejas_oscuras.png",
+          "name": "tejas_oscuras.png",
+          "type": "File",
+          "artifact": {
+            "size": 6121,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/tejas_oscuras.png",
+            "MD5": "207d91256b16e5b00f8dcc44c4afebe8",
+            "path": "kubejs/assets/kubejs/textures/block/tejas_oscuras.png"
+          }
+        },
+        {
+          "id": "tejas_rojas.png",
+          "name": "tejas_rojas.png",
+          "type": "File",
+          "artifact": {
+            "size": 6136,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/tejas_rojas.png",
+            "MD5": "1dfc2e845513c6b5c5633048a91c82ee",
+            "path": "kubejs/assets/kubejs/textures/block/tejas_rojas.png"
+          }
+        },
+        {
+          "id": "tela_blanca.png",
+          "name": "tela_blanca.png",
+          "type": "File",
+          "artifact": {
+            "size": 6093,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/tela_blanca.png",
+            "MD5": "b0aa81e69a8e62198da29ddd5b145389",
+            "path": "kubejs/assets/kubejs/textures/block/tela_blanca.png"
+          }
+        },
+        {
+          "id": "tela_marron.png",
+          "name": "tela_marron.png",
+          "type": "File",
+          "artifact": {
+            "size": 6111,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/tela_marron.png",
+            "MD5": "8fba79c3b437b28703133c3800f3989a",
+            "path": "kubejs/assets/kubejs/textures/block/tela_marron.png"
+          }
+        },
+        {
+          "id": "tela_roja.png",
+          "name": "tela_roja.png",
+          "type": "File",
+          "artifact": {
+            "size": 6123,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/tela_roja.png",
+            "MD5": "1f2bbe4ec5c5253d0336fa136509f794",
+            "path": "kubejs/assets/kubejs/textures/block/tela_roja.png"
+          }
+        },
+        {
+          "id": "tela_verde.png",
+          "name": "tela_verde.png",
+          "type": "File",
+          "artifact": {
+            "size": 6090,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/tela_verde.png",
+            "MD5": "bded55e215b16c7b0bb6dd52fc77e879",
+            "path": "kubejs/assets/kubejs/textures/block/tela_verde.png"
+          }
+        },
+        {
+          "id": "terciopelo_rojo.png",
+          "name": "terciopelo_rojo.png",
+          "type": "File",
+          "artifact": {
+            "size": 6099,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/terciopelo_rojo.png",
+            "MD5": "61a3e1a217ce06f60e3441fba91833df",
+            "path": "kubejs/assets/kubejs/textures/block/terciopelo_rojo.png"
+          }
+        },
+        {
+          "id": "tronco_pino.png",
+          "name": "tronco_pino.png",
+          "type": "File",
+          "artifact": {
+            "size": 6105,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/tronco_pino.png",
+            "MD5": "0d35cff567b21c355491e48d817ee8d9",
+            "path": "kubejs/assets/kubejs/textures/block/tronco_pino.png"
+          }
+        },
+        {
+          "id": "tronco_pino_tapa.png",
+          "name": "tronco_pino_tapa.png",
+          "type": "File",
+          "artifact": {
+            "size": 6090,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/tronco_pino_tapa.png",
+            "MD5": "e649e1fd7cff4ecffa3130eff83a752c",
+            "path": "kubejs/assets/kubejs/textures/block/tronco_pino_tapa.png"
+          }
+        },
+        {
+          "id": "ventana_calida.png",
+          "name": "ventana_calida.png",
+          "type": "File",
+          "artifact": {
+            "size": 6004,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/ventana_calida.png",
+            "MD5": "eb0a514f8501140abdc2176e65301a0d",
+            "path": "kubejs/assets/kubejs/textures/block/ventana_calida.png"
+          }
+        },
+        {
+          "id": "viga_oscura.png",
+          "name": "viga_oscura.png",
+          "type": "File",
+          "artifact": {
+            "size": 6074,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/viga_oscura.png",
+            "MD5": "b95f91628cd5038a310b9527160e9120",
+            "path": "kubejs/assets/kubejs/textures/block/viga_oscura.png"
+          }
+        },
+        {
+          "id": "zocalo_piedra.png",
+          "name": "zocalo_piedra.png",
+          "type": "File",
+          "artifact": {
+            "size": 6049,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/zocalo_piedra.png",
+            "MD5": "d1073cc14d5cf8c0d1db973ee37607ff",
+            "path": "kubejs/assets/kubejs/textures/block/zocalo_piedra.png"
+          }
+        },
+        {
+          "id": "fabrica_polo.nbt",
+          "name": "fabrica_polo.nbt",
+          "type": "File",
+          "artifact": {
+            "size": 68663,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/schematics/fabrica_polo.nbt",
+            "MD5": "f14d8a189b18e21e82b91b5e892c18fe",
+            "path": "schematics/fabrica_polo.nbt"
           }
         }
       ],

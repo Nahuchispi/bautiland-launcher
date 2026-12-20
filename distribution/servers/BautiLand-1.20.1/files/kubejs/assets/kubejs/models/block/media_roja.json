@@ -1,0 +1,41 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "all": "kubejs:block/media_roja",
+  "particle": "kubejs:block/media_roja"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    0,
+    13
+   ],
+   "to": [
+    14,
+    16,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#all"
+    },
+    "south": {
+     "texture": "#all"
+    },
+    "east": {
+     "texture": "#all"
+    },
+    "west": {
+     "texture": "#all"
+    },
+    "up": {
+     "texture": "#all"
+    },
+    "down": {
+     "texture": "#all"
+    }
+   }
+  }
+ ]
+}
