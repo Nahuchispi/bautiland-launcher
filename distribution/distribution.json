@@ -4486,13 +4486,13 @@
           }
         },
         {
-          "id": "uy.bautiland:bautisanta:1.0.0@jar",
+          "id": "uy.bautiland:bautisanta:1.0.1@jar",
           "name": "BautiSanta",
           "type": "ForgeMod",
           "artifact": {
-            "size": 1398724,
-            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautisanta-1.20.1-1.0.0.jar",
-            "MD5": "852d8911c191e5b4ed1b643f7b34d18b"
+            "size": 1401794,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautisanta-1.20.1-1.0.1.jar",
+            "MD5": "73d1616add1fe7780adebef47d804613"
           }
         },
         {
