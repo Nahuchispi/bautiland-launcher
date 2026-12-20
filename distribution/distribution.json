@@ -6,7 +6,7 @@
       "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.46",
+      "version": "1.0.47",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -3977,6 +3977,16 @@
             "size": 56252378,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautihipo-1.20.1-1.1.1.jar",
             "MD5": "999a36c93c9314d246daba7587462f8e"
+          }
+        },
+        {
+          "id": "uy.bautiland:bautiasta:0.3.2@jar",
+          "name": "BautiLand Asta",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 904297,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautiasta-1.20.1-0.3.2.jar",
+            "MD5": "67548353c2aea50daf4ab0eb10797364"
           }
         },
         {
