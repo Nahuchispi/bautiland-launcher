@@ -15,6 +15,7 @@ const SIS_MAX_NIVEL = 44
 function xpPara(lv) { return Math.round(Math.min(150 + 30 * Math.pow(lv, 1.5), 9000)) }
 function nivel(pl) { return pl.persistentData.getInt('sis_nivel') }
 function darXP(pl, n, motivo) {
+  if (!pl || !pl.persistentData) return
   n = Math.round(n); if (n <= 0) return
   const d = pl.persistentData
   let lv = d.getInt('sis_nivel'), xp = d.getInt('sis_xp') + n, subio = false
@@ -80,8 +81,8 @@ function limpiarViejos(pl) {
 
 // ---------- Rangos: [nivel minimo, letra, color chat, jefes distintos derrotados, codigo de color]
 const RANGOS = [
-  [0, 'E', 'gray', 0, '§7'], [8, 'D', 'green', 0, '§a'], [16, 'C', 'aqua', 1, '§b'],
-  [24, 'B', 'blue', 3, '§9'], [32, 'A', 'light_purple', 5, '§d'], [40, 'S', 'gold', 8, '§6']
+  [0, 'E', 'gray', 0, '§7'], [8, 'D', 'green', 0, '§a'], [16, 'C', 'aqua', 3, '§b'],
+  [24, 'B', 'blue', 9, '§9'], [32, 'A', 'light_purple', 15, '§d'], [40, 'S', 'gold', 24, '§6']
 ]
 function idxDe(letra) { for (let i = 0; i < RANGOS.length; i++) if (RANGOS[i][1] == letra) return i; return 0 }
 function idxRango(pl) {
@@ -97,13 +98,27 @@ ServerEvents.loaded(e => {
     let t = 'rango_' + r[1].toLowerCase()
     e.server.runCommandSilent(`team add ${t}`)
     e.server.runCommandSilent(`team modify ${t} prefix {"text":"[${r[1]}] ","color":"${r[2]}","bold":true}`)
+    e.server.runCommandSilent(`team modify ${t} friendlyFire true`)
   })
 })
 
 // El prefijo [E]/[D]/... del chat sale del team: si el team no coincide con el rango, lo corrige
+// 19 dic (Nahuel): coronitas al lado del nombre en el tab. Usan un team aparte por rango (mismo prefijo + sufijo corona).
+var SIS_CORONAS = { 'Brindon03': '#E8E8F0' }
+function equipoDe(pl, r) {
+  var base = 'rango_' + r[1].toLowerCase(), color = SIS_CORONAS[String(pl.username)]
+  if (!color) return base
+  var t = base + '_corona', s = pl.server
+  s.runCommandSilent(`team add ${t}`)
+  s.runCommandSilent(`team modify ${t} prefix {"text":"[${r[1]}] ","color":"${r[2]}","bold":true}`)
+  s.runCommandSilent(`team modify ${t} suffix {"text":" \\uE100","color":"#FFFFFF"}`)
+  s.runCommandSilent(`team modify ${t} friendlyFire true`)
+  return t
+}
 function syncEquipo(pl) {
-  let r = RANGOS[idxRango(pl)], quiero = 'rango_' + r[1].toLowerCase(), t = pl.getTeam()
-  if (!t || String(t.getName()) != quiero) pl.server.runCommandSilent(`team join ${quiero} ${pl.username}`)
+  var r = RANGOS[idxRango(pl)], t = pl.getTeam()
+  var base = 'rango_' + r[1].toLowerCase(), quiero = SIS_CORONAS[String(pl.username)] ? base + '_corona' : base
+  if (!t || String(t.getName()) != quiero) pl.server.runCommandSilent(`team join ${equipoDe(pl, r)} ${pl.username}`)
 }
 function revisarRango(pl, anunciar) {
   const r = RANGOS[idxRango(pl)], d = pl.persistentData, prev = d.getString('sis_rango')
@@ -111,7 +126,7 @@ function revisarRango(pl, anunciar) {
   if (prev == r[1]) return
   d.putString('sis_rango', r[1])
   aplicarStats(pl)
-  pl.server.runCommandSilent(`team join rango_${r[1].toLowerCase()} ${pl.username}`)
+  pl.server.runCommandSilent(`team join ${equipoDe(pl, r)} ${pl.username}`)
   if (anunciar && prev != '') {
     pl.server.runCommandSilent(`tellraw @a {"text":"[SISTEMA] ${pl.username} ascendió a Cazador de rango ${r[1]}","color":"${r[2]}","bold":true}`)
     pl.server.runCommandSilent(`title ${pl.username} title {"text":"RANGO ${r[1]}","color":"${r[2]}","bold":true}`)
@@ -168,11 +183,11 @@ function avanzar(pl, id, cant) {
   d.putInt('sis_p_' + id, v)
   if (v >= m.n) {
     hechas.push(id); d.putString('sis_hechas', hechas.join(','))
-    const todas = act.every(x => hechas.indexOf(x) >= 0)
+    var todas = act.every(x => hechas.indexOf(x) >= 0)
     aviso(pl, '§a§lMISIÓN COMPLETADA', [`§f${m.txt}`, `§b+${m.xp} XP`].concat(todas ? ['', '§e¡Terminaste las misiones de hoy!'] : []), 5)
     darXP(pl, m.xp, 'misión completada')
     if (todas) {
-      const racha = d.getString('sis_racha_dia') == ayer() ? d.getInt('sis_racha') + 1 : 1
+      var racha = d.getString('sis_racha_dia') == ayer() ? d.getInt('sis_racha') + 1 : 1
       d.putInt('sis_racha', racha); d.putString('sis_racha_dia', hoy())
       darXP(pl, 200 + Math.min(racha, 5) * 40, `todas las misiones (racha ${racha})`)
     }
@@ -286,16 +301,32 @@ EntityEvents.death(e => {
   darXP(src, ent.monster ? 3 + vida / 10 : 1 + vida / 20)
 })
 
-BlockEvents.broken(e => {
-  const pl = e.player; if (!pl) return
-  const b = e.block
+// Usado por startup_scripts/romper.js (evento crudo de Forge)
+global.bautiRomperSistema = function (fe) {
+  var pl = fe.getPlayer(); if (!pl || !pl.isPlayer || !pl.isPlayer()) return
+  var b = fe.getLevel().getBlock(fe.getPos())
   if (b.hasTag('forge:ores')) {
     avanzar(pl, 'minerales')
-    if (!pl.mainHandItem.hasEnchantment('minecraft:silk_touch', 1)) darXP(pl, 5)
+    var nbt = pl.mainHandItem.nbt
+    if (!nbt || String(nbt).indexOf('silk_touch') < 0) darXP(pl, 5)
   } else if (b.hasTag('minecraft:crops')) {
-    const st = b.blockState, bl = st.block
+    var st = b.blockState, bl = st.block
     if (!bl.getMaxAge || bl.isMaxAge(st)) avanzar(pl, 'cultivos')
   }
+}
+if (!global.bautiForgeRomper) BlockEvents.broken(e => {
+  try {
+    var pl = e.player; if (!pl) return
+    var b = e.block
+    if (b.hasTag('forge:ores')) {
+      avanzar(pl, 'minerales')
+      var nbt = pl.mainHandItem.nbt
+      if (!nbt || String(nbt).indexOf('silk_touch') < 0) darXP(pl, 5)
+    } else if (b.hasTag('minecraft:crops')) {
+      var st = b.blockState, bl = st.block
+      if (!bl.getMaxAge || bl.isMaxAge(st)) avanzar(pl, 'cultivos')
+    }
+  } catch (err) { console.warn('sistema broken: ' + err) }
 })
 
 ItemEvents.foodEaten(e => { darXP(e.player, 2); if (e.item.mod == 'farmersdelight') avanzar(e.player, 'comidas_fd') })

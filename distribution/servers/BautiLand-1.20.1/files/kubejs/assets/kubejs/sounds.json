@@ -1,0 +1,7 @@
+{
+  "luna_sangre_musica": {
+    "sounds": [
+      { "name": "kubejs:luna_sangre_musica", "stream": true }
+    ]
+  }
+}

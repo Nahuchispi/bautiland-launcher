@@ -6,7 +6,7 @@
       "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.43",
+      "version": "1.0.44",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -514,9 +514,9 @@
           "name": "BautiAdmin",
           "type": "ForgeMod",
           "artifact": {
-            "size": 139894,
+            "size": 1924456,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautiadmin-1.20.1-1.0.0.jar",
-            "MD5": "7718e4bb7d8d837005ff384602d70cd0"
+            "MD5": "69b30a10b6af3515fdb3a87305d86086"
           }
         },
         {
@@ -534,9 +534,9 @@
           "name": "BautiLand Sistema",
           "type": "ForgeMod",
           "artifact": {
-            "size": 12681,
+            "size": 15098,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautisistema-1.20.1-1.0.0.jar",
-            "MD5": "a767deba7c8fd21e9facb2f2c2fc283b"
+            "MD5": "393a3c9416f6cbaa1518aa76b8286617"
           }
         },
         {
@@ -3454,9 +3454,9 @@
           "name": "es_es.json",
           "type": "File",
           "artifact": {
-            "size": 286,
+            "size": 428,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/lang/es_es.json",
-            "MD5": "ee3bafed6d24603468d18560d4ed40dc",
+            "MD5": "8507885971828ef8bef22b986aee869a",
             "path": "kubejs/assets/kubejs/lang/es_es.json"
           }
         },
@@ -3608,9 +3608,9 @@
           "name": "jade_boots.png",
           "type": "File",
           "artifact": {
-            "size": 237,
+            "size": 6148,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/item/jade_boots.png",
-            "MD5": "06e82c3d7e2b647e448ef237e061e3e6",
+            "MD5": "45188d109e569a02275218611153787d",
             "path": "kubejs/assets/kubejs/textures/item/jade_boots.png"
           }
         },
@@ -3619,9 +3619,9 @@
           "name": "jade_chestplate.png",
           "type": "File",
           "artifact": {
-            "size": 365,
+            "size": 6264,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/item/jade_chestplate.png",
-            "MD5": "6554e8a436073e398e2256cb3fb31e8d",
+            "MD5": "ef12d63cbdf45d8854236f12b83ff9a1",
             "path": "kubejs/assets/kubejs/textures/item/jade_chestplate.png"
           }
         },
@@ -3630,9 +3630,9 @@
           "name": "jade_helmet.png",
           "type": "File",
           "artifact": {
-            "size": 230,
+            "size": 6178,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/item/jade_helmet.png",
-            "MD5": "053e62bdb3376314ef9d155f120c7fd2",
+            "MD5": "ed11dc407d8d7a6722e9ff50dc19161f",
             "path": "kubejs/assets/kubejs/textures/item/jade_helmet.png"
           }
         },
@@ -3652,9 +3652,9 @@
           "name": "jade_leggings.png",
           "type": "File",
           "artifact": {
-            "size": 228,
+            "size": 6201,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/item/jade_leggings.png",
-            "MD5": "be4965c2ac4e9b1dae58ac848d720324",
+            "MD5": "405d9aeba12f978124c982d4178c66cd",
             "path": "kubejs/assets/kubejs/textures/item/jade_leggings.png"
           }
         },
@@ -3674,9 +3674,9 @@
           "name": "jade_layer_1.png",
           "type": "File",
           "artifact": {
-            "size": 1118,
+            "size": 7423,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/models/armor/jade_layer_1.png",
-            "MD5": "df70ab62a18eeac79d524a211b847ca4",
+            "MD5": "ddabc3ed5a47407a82626222e04f0cbd",
             "path": "kubejs/assets/kubejs/textures/models/armor/jade_layer_1.png"
           }
         },
@@ -3685,9 +3685,9 @@
           "name": "jade_layer_2.png",
           "type": "File",
           "artifact": {
-            "size": 514,
+            "size": 6538,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/models/armor/jade_layer_2.png",
-            "MD5": "2390c25c276170137d58485d0faf4455",
+            "MD5": "b5456a59b1f2345ed531d37c28dd3d32",
             "path": "kubejs/assets/kubejs/textures/models/armor/jade_layer_2.png"
           }
         },
@@ -3729,9 +3729,9 @@
           "name": "jade.js",
           "type": "File",
           "artifact": {
-            "size": 999,
+            "size": 1605,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/server_scripts/jade.js",
-            "MD5": "ce0e6f0fe38f0059a1e829ee7a79d209",
+            "MD5": "740deab846977cc4414d0ea3dc26037e",
             "path": "kubejs/server_scripts/jade.js"
           }
         },
@@ -3762,9 +3762,9 @@
           "name": "sistema.js",
           "type": "File",
           "artifact": {
-            "size": 17254,
+            "size": 19095,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/server_scripts/sistema.js",
-            "MD5": "279fb25bb8a34407aa8bc732ceceebf9",
+            "MD5": "12925c1bc0e7bd452af984a9c870f092",
             "path": "kubejs/server_scripts/sistema.js"
           }
         },
@@ -3806,9 +3806,9 @@
           "name": "jade.js",
           "type": "File",
           "artifact": {
-            "size": 1497,
+            "size": 1730,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/startup_scripts/jade.js",
-            "MD5": "019e682e66ada1f10d8d523a72113823",
+            "MD5": "a3ecdf7ae0b0e5df285753ab441ec680",
             "path": "kubejs/startup_scripts/jade.js"
           }
         },
@@ -3897,6 +3897,66 @@
             "url": "https://cdn.modrinth.com/data/R6NEzAwj/versions/6R8q1g3h/ComplementaryUnbound_r5.10.1.zip",
             "MD5": "304deb5d517e994e5d8745a641b8e850",
             "path": "shaderpacks/ComplementaryUnbound_r5.10.1.zip"
+          }
+        },
+        {
+          "id": "uy.bautiland:bautiarmas:1.0.0@jar",
+          "name": "BautiArmas",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 1457106,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautiarmas-1.20.1-1.0.0.jar",
+            "MD5": "d499d1966a0ac3c13a88d52e84dcfbd8"
+          }
+        },
+        {
+          "id": "uy.bautiland:bauticasino:1.0.0@jar",
+          "name": "BautiCasino",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 11272564,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bauticasino-1.20.1-1.0.0.jar",
+            "MD5": "9b0c0aba20f7f214adf11004ea0f4258"
+          }
+        },
+        {
+          "id": "uy.bautiland:bauticollar:1.0.0@jar",
+          "name": "BautiCollar",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 28986,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bauticollar-1.20.1-1.0.0.jar",
+            "MD5": "3f12ebdc6196ca590606068427f5f646"
+          }
+        },
+        {
+          "id": "uy.bautiland:bautijade:1.0.0@jar",
+          "name": "BautiJade",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 55257,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautijade-1.20.1-1.0.0.jar",
+            "MD5": "e34fdabc68a12c01b6c8c814b10489e8"
+          }
+        },
+        {
+          "id": "uy.bautiland:bautiluna:0.1.0@jar",
+          "name": "BautiLuna",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 96692,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautiluna-1.20.1-0.1.0.jar",
+            "MD5": "1133ab05d589b90fd6f4d0463386bd76"
+          }
+        },
+        {
+          "id": "uy.bautiland:bautituerto:1.0.0@jar",
+          "name": "BautiTuerto",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 175965,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautituerto-1.20.1-1.0.0.jar",
+            "MD5": "4bc307700b0b565fb6c7417febf8744c"
           }
         },
         {
@@ -4032,6 +4092,347 @@
             "size": 573868,
             "MD5": "c6dfcf617c2f296175d039b4e2b802ed",
             "url": "https://cdn.modrinth.com/data/eBzFuVTM/versions/HVsIUeRZ/waterframes-FORGE-mc1.20.1-v3.0.0-alpha.2.jar"
+          }
+        },
+        {
+          "id": "sounds.json",
+          "name": "sounds.json",
+          "type": "File",
+          "artifact": {
+            "size": 118,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/sounds.json",
+            "MD5": "35d2896954f63a9a2df6cd61464ad1c3",
+            "path": "kubejs/assets/kubejs/sounds.json"
+          }
+        },
+        {
+          "id": "luna_sangre_musica.ogg",
+          "name": "luna_sangre_musica.ogg",
+          "type": "File",
+          "artifact": {
+            "size": 1381620,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/sounds/luna_sangre_musica.ogg",
+            "MD5": "32c687df85c6b61cad1e236eedc8c631",
+            "path": "kubejs/assets/kubejs/sounds/luna_sangre_musica.ogg"
+          }
+        },
+        {
+          "id": "gorro_bufon.json",
+          "name": "gorro_bufon.json",
+          "type": "File",
+          "artifact": {
+            "size": 11628,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/models/item/gorro_bufon.json",
+            "MD5": "c4296dae37c470dc3b1d797fa1561c51",
+            "path": "kubejs/assets/kubejs/models/item/gorro_bufon.json"
+          }
+        },
+        {
+          "id": "en_us.json",
+          "name": "en_us.json",
+          "type": "File",
+          "artifact": {
+            "size": 140,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/lang/en_us.json",
+            "MD5": "623dd7462f57425202ca184fe5ed89e8",
+            "path": "kubejs/assets/kubejs/lang/en_us.json"
+          }
+        },
+        {
+          "id": "bloque_baucoins.png",
+          "name": "bloque_baucoins.png",
+          "type": "File",
+          "artifact": {
+            "size": 6108,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/bloque_baucoins.png",
+            "MD5": "6cb3d471c5f928cc56d1a15b2eddc107",
+            "path": "kubejs/assets/kubejs/textures/block/bloque_baucoins.png"
+          }
+        },
+        {
+          "id": "puerta_raiz.png",
+          "name": "puerta_raiz.png",
+          "type": "File",
+          "artifact": {
+            "size": 6149,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/puerta_raiz.png",
+            "MD5": "101348b92d05a575c6c0d00b951f3fa4",
+            "path": "kubejs/assets/kubejs/textures/block/puerta_raiz.png"
+          }
+        },
+        {
+          "id": "corazon_raiz.png.mcmeta",
+          "name": "corazon_raiz.png.mcmeta",
+          "type": "File",
+          "artifact": {
+            "size": 48,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/corazon_raiz.png.mcmeta",
+            "MD5": "5b1f84517731629fa2b6d8ba2d2f7e20",
+            "path": "kubejs/assets/kubejs/textures/block/corazon_raiz.png.mcmeta"
+          }
+        },
+        {
+          "id": "gravand_cabeza.png",
+          "name": "gravand_cabeza.png",
+          "type": "File",
+          "artifact": {
+            "size": 11781,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/gravand_cabeza.png",
+            "MD5": "b49eaf0142a552b5f5f9ab68935245c2",
+            "path": "kubejs/assets/kubejs/textures/block/gravand_cabeza.png"
+          }
+        },
+        {
+          "id": "corazon_raiz.png",
+          "name": "corazon_raiz.png",
+          "type": "File",
+          "artifact": {
+            "size": 9404,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/corazon_raiz.png",
+            "MD5": "b308bb217b6e734071d1a910595c4008",
+            "path": "kubejs/assets/kubejs/textures/block/corazon_raiz.png"
+          }
+        },
+        {
+          "id": "altar_dios.png",
+          "name": "altar_dios.png",
+          "type": "File",
+          "artifact": {
+            "size": 6163,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/altar_dios.png",
+            "MD5": "fc811fc00fcfdc0fc60aaf7e1ce4495a",
+            "path": "kubejs/assets/kubejs/textures/block/altar_dios.png"
+          }
+        },
+        {
+          "id": "hojas_valdren.png",
+          "name": "hojas_valdren.png",
+          "type": "File",
+          "artifact": {
+            "size": 6304,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/hojas_valdren.png",
+            "MD5": "d3262109077c9989f090849789f0a3bc",
+            "path": "kubejs/assets/kubejs/textures/block/hojas_valdren.png"
+          }
+        },
+        {
+          "id": "raiz_viva.png",
+          "name": "raiz_viva.png",
+          "type": "File",
+          "artifact": {
+            "size": 6337,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/raiz_viva.png",
+            "MD5": "fc4a9247ee7d05ec784cabc04ba38ffa",
+            "path": "kubejs/assets/kubejs/textures/block/raiz_viva.png"
+          }
+        },
+        {
+          "id": "altar_dios_top.png",
+          "name": "altar_dios_top.png",
+          "type": "File",
+          "artifact": {
+            "size": 6223,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/altar_dios_top.png",
+            "MD5": "ea698f6b67d05cf7afde82bd73251ee3",
+            "path": "kubejs/assets/kubejs/textures/block/altar_dios_top.png"
+          }
+        },
+        {
+          "id": "gravand_placa.png",
+          "name": "gravand_placa.png",
+          "type": "File",
+          "artifact": {
+            "size": 5970,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/block/gravand_placa.png",
+            "MD5": "dec5f5188c9a325bd1a4d3080747f618",
+            "path": "kubejs/assets/kubejs/textures/block/gravand_placa.png"
+          }
+        },
+        {
+          "id": "baucoin.png",
+          "name": "baucoin.png",
+          "type": "File",
+          "artifact": {
+            "size": 6137,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/item/baucoin.png",
+            "MD5": "5dab09e0392f2e6f77e810031199df77",
+            "path": "kubejs/assets/kubejs/textures/item/baucoin.png"
+          }
+        },
+        {
+          "id": "ojo_valdren.png",
+          "name": "ojo_valdren.png",
+          "type": "File",
+          "artifact": {
+            "size": 6260,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/item/ojo_valdren.png",
+            "MD5": "33cba0a0b7750ca90d63749460920d5e",
+            "path": "kubejs/assets/kubejs/textures/item/ojo_valdren.png"
+          }
+        },
+        {
+          "id": "gorro_bufon.png",
+          "name": "gorro_bufon.png",
+          "type": "File",
+          "artifact": {
+            "size": 6027,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/item/gorro_bufon.png",
+            "MD5": "62c0e53d0464027536c10a4fe0cec360",
+            "path": "kubejs/assets/kubejs/textures/item/gorro_bufon.png"
+          }
+        },
+        {
+          "id": "bolsa_baucoins.png",
+          "name": "bolsa_baucoins.png",
+          "type": "File",
+          "artifact": {
+            "size": 6142,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/item/bolsa_baucoins.png",
+            "MD5": "f9dde6a5fbfe8f853d18a4a19f3ae297",
+            "path": "kubejs/assets/kubejs/textures/item/bolsa_baucoins.png"
+          }
+        },
+        {
+          "id": "bufon.png.mcmeta",
+          "name": "bufon.png.mcmeta",
+          "type": "File",
+          "artifact": {
+            "size": 27,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/entity/villager/profession/bufon.png.mcmeta",
+            "MD5": "321beea2ace2b49f3d8548cfc69b6bfd",
+            "path": "kubejs/assets/kubejs/textures/entity/villager/profession/bufon.png.mcmeta"
+          }
+        },
+        {
+          "id": "bufon.png",
+          "name": "bufon.png",
+          "type": "File",
+          "artifact": {
+            "size": 6828,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/kubejs/textures/entity/villager/profession/bufon.png",
+            "MD5": "4676f900db74e83338b16f31a2aca268",
+            "path": "kubejs/assets/kubejs/textures/entity/villager/profession/bufon.png"
+          }
+        },
+        {
+          "id": "default.json",
+          "name": "default.json",
+          "type": "File",
+          "artifact": {
+            "size": 109,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/minecraft/font/default.json",
+            "MD5": "4038da46423551157c87f7036fc0497c",
+            "path": "kubejs/assets/minecraft/font/default.json"
+          }
+        },
+        {
+          "id": "corona.png",
+          "name": "corona.png",
+          "type": "File",
+          "artifact": {
+            "size": 5940,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/assets/bautiland/textures/font/corona.png",
+            "MD5": "c3c5441126324ddc1ae3dbe2e7298e09",
+            "path": "kubejs/assets/bautiland/textures/font/corona.png"
+          }
+        },
+        {
+          "id": "luna-sangre-cliente.js",
+          "name": "luna-sangre-cliente.js",
+          "type": "File",
+          "artifact": {
+            "size": 349,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/client_scripts/luna-sangre-cliente.js",
+            "MD5": "151bb769ba6f95f8297f83cbb3a092a0",
+            "path": "kubejs/client_scripts/luna-sangre-cliente.js"
+          }
+        },
+        {
+          "id": "baucoins-jei.js",
+          "name": "baucoins-jei.js",
+          "type": "File",
+          "artifact": {
+            "size": 665,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/client_scripts/baucoins-jei.js",
+            "MD5": "e7c079ff22f85f0d6ddc1393ca2d6dda",
+            "path": "kubejs/client_scripts/baucoins-jei.js"
+          }
+        },
+        {
+          "id": "jei-info-bautiland.js",
+          "name": "jei-info-bautiland.js",
+          "type": "File",
+          "artifact": {
+            "size": 3813,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/client_scripts/jei-info-bautiland.js",
+            "MD5": "6a07e2868b5fe633d3cfe36e0ff958ff",
+            "path": "kubejs/client_scripts/jei-info-bautiland.js"
+          }
+        },
+        {
+          "id": "luna-sangre-cielo.js",
+          "name": "luna-sangre-cielo.js",
+          "type": "File",
+          "artifact": {
+            "size": 6078,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/startup_scripts/luna-sangre-cielo.js",
+            "MD5": "3a3f656c25721013c27069791250cc94",
+            "path": "kubejs/startup_scripts/luna-sangre-cielo.js"
+          }
+        },
+        {
+          "id": "bufon.js",
+          "name": "bufon.js",
+          "type": "File",
+          "artifact": {
+            "size": 603,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/startup_scripts/bufon.js",
+            "MD5": "fd155c4468ce104ad409b6a5a5fd3f75",
+            "path": "kubejs/startup_scripts/bufon.js"
+          }
+        },
+        {
+          "id": "gravand-drops.js",
+          "name": "gravand-drops.js",
+          "type": "File",
+          "artifact": {
+            "size": 1146,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/startup_scripts/gravand-drops.js",
+            "MD5": "d0b9525ccedcc1372956da526452f43d",
+            "path": "kubejs/startup_scripts/gravand-drops.js"
+          }
+        },
+        {
+          "id": "baucoins.js",
+          "name": "baucoins.js",
+          "type": "File",
+          "artifact": {
+            "size": 1570,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/startup_scripts/baucoins.js",
+            "MD5": "9dd9b915e1cfc8aee1485af44bb8729c",
+            "path": "kubejs/startup_scripts/baucoins.js"
+          }
+        },
+        {
+          "id": "valdren-overworld.js",
+          "name": "valdren-overworld.js",
+          "type": "File",
+          "artifact": {
+            "size": 1148,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/startup_scripts/valdren-overworld.js",
+            "MD5": "7464ae656ade492947d7ef04add05a67",
+            "path": "kubejs/startup_scripts/valdren-overworld.js"
+          }
+        },
+        {
+          "id": "npc-protegidos.js",
+          "name": "npc-protegidos.js",
+          "type": "File",
+          "artifact": {
+            "size": 2213,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/startup_scripts/npc-protegidos.js",
+            "MD5": "9f608146294f94dedaade2a4b52b19aa",
+            "path": "kubejs/startup_scripts/npc-protegidos.js"
           }
         }
       ],
