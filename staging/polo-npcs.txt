@@ -1,0 +1,67 @@
+execute in bautiland:polo_norte run forceload add -160 -160 159 -1
+execute in bautiland:polo_norte run forceload add -160 0 159 159
+execute in bautiland:polo_norte run tag @e[type=minecraft:villager,tag=polo_sastre] remove bauti_protegido
+execute in bautiland:polo_norte run tag @e[type=minecraft:villager,tag=polo_sastre] remove bauti_npc
+execute in bautiland:polo_norte run kill @e[type=minecraft:villager,tag=polo_sastre]
+execute in bautiland:polo_norte run tag @e[type=minecraft:villager,tag=polo_maquinista] remove bauti_protegido
+execute in bautiland:polo_norte run tag @e[type=minecraft:villager,tag=polo_maquinista] remove bauti_npc
+execute in bautiland:polo_norte run kill @e[type=minecraft:villager,tag=polo_maquinista]
+execute in bautiland:polo_norte run tag @e[type=minecraft:villager,tag=polo_receta_galleta] remove bauti_protegido
+execute in bautiland:polo_norte run tag @e[type=minecraft:villager,tag=polo_receta_galleta] remove bauti_npc
+execute in bautiland:polo_norte run kill @e[type=minecraft:villager,tag=polo_receta_galleta]
+execute in bautiland:polo_norte run tag @e[type=minecraft:villager,tag=polo_receta_chocolate] remove bauti_protegido
+execute in bautiland:polo_norte run tag @e[type=minecraft:villager,tag=polo_receta_chocolate] remove bauti_npc
+execute in bautiland:polo_norte run kill @e[type=minecraft:villager,tag=polo_receta_chocolate]
+execute in bautiland:polo_norte run tag @e[type=minecraft:villager,tag=polo_receta_baston] remove bauti_protegido
+execute in bautiland:polo_norte run tag @e[type=minecraft:villager,tag=polo_receta_baston] remove bauti_npc
+execute in bautiland:polo_norte run kill @e[type=minecraft:villager,tag=polo_receta_baston]
+execute in bautiland:polo_norte run tag @e[type=minecraft:villager,tag=polo_receta_budin] remove bauti_protegido
+execute in bautiland:polo_norte run tag @e[type=minecraft:villager,tag=polo_receta_budin] remove bauti_npc
+execute in bautiland:polo_norte run kill @e[type=minecraft:villager,tag=polo_receta_budin]
+execute in bautiland:polo_norte run tag @e[type=minecraft:villager,tag=polo_receta_pavo] remove bauti_protegido
+execute in bautiland:polo_norte run tag @e[type=minecraft:villager,tag=polo_receta_pavo] remove bauti_npc
+execute in bautiland:polo_norte run kill @e[type=minecraft:villager,tag=polo_receta_pavo]
+execute in bautiland:polo_norte run tag @e[type=bautipolo:elfo] remove bauti_protegido
+execute in bautiland:polo_norte run tag @e[type=bautipolo:elfo] remove bauti_npc
+execute in bautiland:polo_norte run kill @e[type=bautipolo:elfo]
+execute in bautiland:polo_norte run tag @e[type=bautipolo:jengibre] remove bauti_protegido
+execute in bautiland:polo_norte run tag @e[type=bautipolo:jengibre] remove bauti_npc
+execute in bautiland:polo_norte run kill @e[type=bautipolo:jengibre]
+execute in bautiland:polo_norte run tag @e[type=bautipolo:reno] remove bauti_protegido
+execute in bautiland:polo_norte run tag @e[type=bautipolo:reno] remove bauti_npc
+execute in bautiland:polo_norte run kill @e[type=bautipolo:reno]
+execute in bautiland:polo_norte run tag @e[type=bautipolo:senora_claus] remove bauti_protegido
+execute in bautiland:polo_norte run tag @e[type=bautipolo:senora_claus] remove bauti_npc
+execute in bautiland:polo_norte run kill @e[type=bautipolo:senora_claus]
+execute in bautiland:polo_norte run summon bautipolo:elfo -9.5 65 48.5 {Variante:0,Quieto:1b,Rotation:[-90f,0f],CustomNameVisible:1b,CustomName:'"Elfo sastre"',Tags:["polo_sastre","bauti_npc","bauti_protegido"]}
+execute in bautiland:polo_norte run summon bautipolo:elfo 2.5 27 -79.5 {Variante:0,Quieto:1b,Rotation:[90f,0f],CustomNameVisible:1b,CustomName:'"Elfo maquinista"',Tags:["polo_maquinista","bauti_npc","bauti_protegido"]}
+execute in bautiland:polo_norte run summon bautipolo:jengibre 80.5 65 81.5 {Variante:0,Quieto:1b,Rotation:[180f,0f],CustomNameVisible:1b,CustomName:'"Don Jengibre"',Tags:["polo_receta_galleta","bauti_npc","bauti_protegido"]}
+execute in bautiland:polo_norte run summon bautipolo:elfo 93.5 65 -4.5 {Variante:1,Quieto:1b,Rotation:[0f,0f],CustomNameVisible:1b,CustomName:'"Elfa Cocoa"',Tags:["polo_receta_chocolate","bauti_npc","bauti_protegido"]}
+execute in bautiland:polo_norte run summon bautipolo:elfo 10.5 65 41.5 {Variante:0,Quieto:1b,Rotation:[90f,0f],CustomNameVisible:1b,CustomName:'"Elfo Menta"',Tags:["polo_receta_baston","bauti_npc","bauti_protegido"]}
+execute in bautiland:polo_norte run summon bautipolo:elfo -77.5 65 86.5 {Variante:2,Quieto:1b,Rotation:[180f,0f],CustomNameVisible:1b,CustomName:'"Cartero Pino"',Tags:["polo_receta_budin","bauti_npc","bauti_protegido"]}
+execute in bautiland:polo_norte run summon bautipolo:senora_claus 13.5 66 -80.5 {Variante:0,Quieto:1b,Rotation:[90f,0f],CustomNameVisible:1b,CustomName:'"Señora Claus"',Tags:["polo_receta_pavo","bauti_npc","bauti_protegido"]}
+execute in bautiland:polo_norte run summon bautipolo:elfo 18.5 65 6.5 {Variante:0,Radio:12}
+execute in bautiland:polo_norte run summon bautipolo:elfo -17.5 65 -5.5 {Variante:1,Radio:12}
+execute in bautiland:polo_norte run summon bautipolo:elfo 6.5 65 20.5 {Variante:2,Radio:12}
+execute in bautiland:polo_norte run summon bautipolo:elfo -7.5 65 -18.5 {Variante:0,Radio:12}
+execute in bautiland:polo_norte run summon bautipolo:elfo 0.5 65 70.5 {Variante:1,Radio:12}
+execute in bautiland:polo_norte run summon bautipolo:elfo 0.5 65 95.5 {Variante:0,Radio:12}
+execute in bautiland:polo_norte run summon bautipolo:elfo 2.5 65 45.5 {Variante:1,Radio:12}
+execute in bautiland:polo_norte run summon bautipolo:elfo 40.5 65 30.5 {Variante:0,Radio:12}
+execute in bautiland:polo_norte run summon bautipolo:elfo -34.5 65 35.5 {Variante:2,Radio:12}
+execute in bautiland:polo_norte run summon bautipolo:elfo 35.5 65 -34.5 {Variante:1,Radio:12}
+execute in bautiland:polo_norte run summon bautipolo:elfo -72.5 65 74.5 {Variante:2,Radio:8}
+execute in bautiland:polo_norte run summon bautipolo:elfo -90.5 65 -72.5 {Variante:0,Radio:4}
+execute in bautiland:polo_norte run summon bautipolo:jengibre -59.5 65 -3.5 {Radio:18}
+execute in bautiland:polo_norte run summon bautipolo:jengibre -74.5 65 -5.5 {Radio:18}
+execute in bautiland:polo_norte run summon bautipolo:jengibre -89.5 65 -7.5 {Radio:18}
+execute in bautiland:polo_norte run summon bautipolo:jengibre -99.5 65 -9.5 {Radio:18}
+execute in bautiland:polo_norte run summon bautipolo:jengibre -69.5 65 0.5 {Radio:18}
+execute in bautiland:polo_norte run summon bautipolo:jengibre -84.5 65 -3.5 {Radio:18}
+execute in bautiland:polo_norte run summon bautipolo:jengibre 14.5 65 14.5 {Radio:18}
+execute in bautiland:polo_norte run summon bautipolo:jengibre -13.5 65 16.5 {Radio:18}
+execute in bautiland:polo_norte run summon bautipolo:reno 90.5 65 -65.5 {Variante:0,Radio:5}
+execute in bautiland:polo_norte run summon bautipolo:reno 96.5 65 -62.5 {Variante:0,Radio:5}
+execute in bautiland:polo_norte run summon bautipolo:reno 102.5 65 -66.5 {Variante:0,Radio:5}
+execute in bautiland:polo_norte run summon bautipolo:reno 96.5 65 -67.5 {Variante:1,Radio:5}
+execute in bautiland:polo_norte run forceload remove all
