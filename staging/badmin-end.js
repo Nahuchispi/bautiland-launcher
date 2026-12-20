@@ -16,6 +16,20 @@ var BE_Player = Java.loadClass('net.minecraft.world.entity.player.Player')
 var BE_Tamable = Java.loadClass('net.minecraft.world.entity.TamableAnimal')
 var BE_Arrow = Java.loadClass('net.minecraft.world.entity.projectile.AbstractArrow')
 
+
+// Rhino: DamageSource.getEntity() a veces no está visible; KubeJS da .actual / .immediate
+function bautiSrcAutor(s) {
+  try { return s.getEntity() } catch (e) {}
+  try { return s.actual } catch (e2) {}
+  return null
+}
+function bautiSrcDirecto(s) {
+  try { return s.getDirectEntity() } catch (e) {}
+  try { return s.immediate } catch (e2) {}
+  return null
+}
+
+function beDimLvl(lvl) { var d = lvl.dimension; return String(typeof d == 'function' ? lvl.dimension().location() : d) }
 var BE_DIM = 'minecraft:the_end'
 // mobs que ponen su propia fuerza (su mod ya los deja en x8): ni este x4 ni el global de badmin-todos
 var BE_SALTEAR = { 'bautiinfernal:enderman_infernal': true }
@@ -59,8 +73,7 @@ function beId(ent) {
 }
 
 function beEnEnd(ent) {
-  try { return String(ent.level().dimension().location()) == BE_DIM } catch (e) {}
-  try { return String(ent.level.dimension) == BE_DIM } catch (e2) {}
+  try { var l = ent.level; if (typeof l == 'function') l = ent.level(); return beDimLvl(l) == BE_DIM } catch (e) {}
   return false
 }
 
@@ -155,7 +168,7 @@ ServerEvents.tick(function (e) {
     var it = server.getAllLevels().iterator()
     while (it.hasNext()) {
       var lvl = it.next()
-      var enEnd = String(lvl.dimension().location()) == BE_DIM
+      var enEnd = beDimLvl(lvl) == BE_DIM
       var ents = lvl.getAllEntities().iterator()
       while (ents.hasNext()) {
         var ent = ents.next()
@@ -172,10 +185,10 @@ ServerEvents.tick(function (e) {
 global.bautiEndDanio = function (ev) {
   try {
     var src = ev.getSource()
-    var autor = src.getEntity()
+    var autor = bautiSrcAutor(src)
     if (!autor || !(autor instanceof BE_Mob)) return
     if (!autor.getTags().contains(BE_TAG)) return
-    var directo = src.getDirectEntity()
+    var directo = bautiSrcDirecto(src)
     var tieneAtaque = autor.getAttribute(BE_Attr.ATTACK_DAMAGE) != null
     if (directo == autor && tieneAtaque) return // cuerpo a cuerpo: ya lo cubre el atributo
     var mult = beMult(autor.getServer())

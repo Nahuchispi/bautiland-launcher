@@ -14,13 +14,13 @@ var AD_MENOS = 0.30
 global.bautiArmaduraAntes = {}
 
 function adDeMob(src) {
-  try { var a = src.getEntity(); return a != null && (a instanceof AD_Mob) } catch (e) { return false }
+  try { var a = (typeof bautiSrcAutor == 'function') ? bautiSrcAutor(src) : src.actual; return a != null && (a instanceof AD_Mob) } catch (e) { return false }
 }
 
 global.bautiArmaduraHurt = function (ev) {
   try {
     var p = ev.getEntity()
-    if (!(p instanceof AD_Player) || p.level().isClientSide()) return
+    if (!(p instanceof AD_Player)) return
     var key = String(p.getStringUUID())
     if (!adDeMob(ev.getSource())) { delete global.bautiArmaduraAntes[key]; return }
     var snap = []
