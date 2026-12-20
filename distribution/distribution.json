@@ -6,7 +6,7 @@
       "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.44",
+      "version": "1.0.45",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -3957,6 +3957,16 @@
             "size": 175965,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautituerto-1.20.1-1.0.0.jar",
             "MD5": "4bc307700b0b565fb6c7417febf8744c"
+          }
+        },
+        {
+          "id": "uy.bautiland:bautiinfernal:1.0.0@jar",
+          "name": "BautiLand Infernales",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 394282,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautiinfernal-1.20.1-1.0.0.jar",
+            "MD5": "9a59a8dc4eebfa09776154ec1b00c37e"
           }
         },
         {
