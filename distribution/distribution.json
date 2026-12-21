@@ -6,7 +6,7 @@
       "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.49",
+      "version": "1.0.50",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -3914,9 +3914,9 @@
           "name": "BautiCasino",
           "type": "ForgeMod",
           "artifact": {
-            "size": 12675926,
+            "size": 12676283,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bauticasino-1.20.1-1.0.0.jar",
-            "MD5": "6fb09e14bb123e5c05c4b387d1b5ea62"
+            "MD5": "dcdfbd4ca18f3d2b1433a4b7fc91fad1"
           }
         },
         {
