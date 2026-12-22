@@ -140,46 +140,94 @@ function aviso(pl, titulo, lineas, segundos) {
   pl.sendData('bauti_sistema_toast', { t: titulo, l: lineas.filter(x => x != '').join('\n'), s: segundos || 6 })
 }
 
-// ---------- Misiones diarias (3 al azar por dia, hora de Uruguay). No castigan.
+// ---------- Misiones diarias (3 por dia, hora de Uruguay). No castigan.
+// 22 dic: cambian segun el rango. g = grupo: 0 (rangos E y D), 1 (C y B), 2 (A y S). ev = que cuenta. tipo: 'caza' u 'oficio'.
+// Cada dia tocan 1 de caza, 1 de oficio y 1 cualquiera del grupo. si = dimension que el jugador ya tiene que haber pisado (el End puede estar cerrado).
 const POOL = [
-  { id: 'hostiles', txt: 'Matar 25 monstruos', n: 25, xp: 250 },
-  { id: 'zombies', txt: 'Matar 15 zombies', n: 15, xp: 200 },
-  { id: 'esqueletos', txt: 'Matar 12 esqueletos', n: 12, xp: 200 },
-  { id: 'minerales', txt: 'Minar 24 minerales', n: 24, xp: 250 },
-  { id: 'cultivos', txt: 'Cosechar 48 cultivos', n: 48, xp: 200 },
-  { id: 'comidas_fd', txt: "Comer 5 platos de Farmer's Delight", n: 5, xp: 200 },
-  { id: 'create', txt: 'Craftear 10 cosas de Create', n: 10, xp: 250 },
-  { id: 'caminar', txt: 'Recorrer 3000 bloques', n: 3000, xp: 200 },
-  { id: 'pescar', txt: 'Pescar 6 veces', n: 6, xp: 200 },
-  { id: 'hornear', txt: 'Cocinar o fundir 32 cosas', n: 32, xp: 150 },
-  { id: 'animales', txt: 'Criar 6 animales', n: 6, xp: 200 },
+  // --- Rangos E y D
+  { id: 'hostiles', ev: 'hostiles', g: 0, tipo: 'caza', txt: 'Matar 25 monstruos', n: 25, xp: 250 },
+  { id: 'zombies', ev: 'zombies', g: 0, tipo: 'caza', txt: 'Matar 15 zombies', n: 15, xp: 200 },
+  { id: 'esqueletos', ev: 'esqueletos', g: 0, tipo: 'caza', txt: 'Matar 12 esqueletos', n: 12, xp: 200 },
+  { id: 'minerales', ev: 'minerales', g: 0, tipo: 'oficio', txt: 'Minar 24 minerales', n: 24, xp: 250 },
+  { id: 'cultivos', ev: 'cultivos', g: 0, tipo: 'oficio', txt: 'Cosechar 48 cultivos', n: 48, xp: 200 },
+  { id: 'comidas_fd', ev: 'comidas_fd', g: 0, tipo: 'oficio', txt: "Comer 5 platos de Farmer's Delight", n: 5, xp: 200 },
+  { id: 'create', ev: 'create', g: 0, tipo: 'oficio', txt: 'Craftear 10 cosas de Create', n: 10, xp: 250 },
+  { id: 'caminar', ev: 'caminar', g: 0, tipo: 'oficio', txt: 'Recorrer 3000 bloques', n: 3000, xp: 200 },
+  { id: 'pescar', ev: 'pescar', g: 0, tipo: 'oficio', txt: 'Pescar 6 veces', n: 6, xp: 200 },
+  { id: 'hornear', ev: 'hornear', g: 0, tipo: 'oficio', txt: 'Cocinar o fundir 32 cosas', n: 32, xp: 150 },
+  { id: 'animales', ev: 'animales', g: 0, tipo: 'oficio', txt: 'Criar 6 animales', n: 6, xp: 200 },
+  // --- Rangos C y B
+  { id: 'hostiles_2', ev: 'hostiles', g: 1, tipo: 'caza', txt: 'Matar 45 monstruos', n: 45, xp: 400 },
+  { id: 'creepers_2', ev: 'creepers', g: 1, tipo: 'caza', txt: 'Matar 8 creepers', n: 8, xp: 350 },
+  { id: 'endermans_2', ev: 'endermans', g: 1, tipo: 'caza', txt: 'Matar 6 endermans', n: 6, xp: 350 },
+  { id: 'nether_2', ev: 'nether', g: 1, tipo: 'caza', txt: 'Matar 20 monstruos del Nether', n: 20, xp: 400, si: 'minecraft:the_nether' },
+  { id: 'minerales_2', ev: 'minerales', g: 1, tipo: 'oficio', txt: 'Minar 48 minerales', n: 48, xp: 400 },
+  { id: 'diamantes_2', ev: 'diamantes', g: 1, tipo: 'oficio', txt: 'Minar 6 diamantes (sin seda)', n: 6, xp: 400 },
+  { id: 'cultivos_2', ev: 'cultivos', g: 1, tipo: 'oficio', txt: 'Cosechar 128 cultivos', n: 128, xp: 350 },
+  { id: 'create_2', ev: 'create', g: 1, tipo: 'oficio', txt: 'Craftear 32 cosas de Create', n: 32, xp: 350 },
+  { id: 'caminar_2', ev: 'caminar', g: 1, tipo: 'oficio', txt: 'Recorrer 6000 bloques', n: 6000, xp: 350 },
+  { id: 'pescar_2', ev: 'pescar', g: 1, tipo: 'oficio', txt: 'Pescar 12 veces', n: 12, xp: 350 },
+  { id: 'animales_2', ev: 'animales', g: 1, tipo: 'oficio', txt: 'Criar 12 animales', n: 12, xp: 350 },
+  // --- Rangos A y S
+  { id: 'hostiles_3', ev: 'hostiles', g: 2, tipo: 'caza', txt: 'Matar 70 monstruos', n: 70, xp: 500 },
+  { id: 'endermans_3', ev: 'endermans', g: 2, tipo: 'caza', txt: 'Matar 12 endermans', n: 12, xp: 500 },
+  { id: 'nether_3', ev: 'nether', g: 2, tipo: 'caza', txt: 'Matar 35 monstruos del Nether', n: 35, xp: 550, si: 'minecraft:the_nether' },
+  { id: 'wither_esq_3', ev: 'wither_esq', g: 2, tipo: 'caza', txt: 'Matar 8 esqueletos wither', n: 8, xp: 550, si: 'minecraft:the_nether' },
+  { id: 'end_3', ev: 'end', g: 2, tipo: 'caza', txt: 'Matar 10 monstruos del End', n: 10, xp: 550, si: 'minecraft:the_end' },
+  { id: 'jefe_3', ev: 'jefe', g: 2, tipo: 'caza', txt: 'Rematar 1 jefe o minijefe', n: 1, xp: 550 },
+  { id: 'minerales_3', ev: 'minerales', g: 2, tipo: 'oficio', txt: 'Minar 80 minerales', n: 80, xp: 500 },
+  { id: 'diamantes_3', ev: 'diamantes', g: 2, tipo: 'oficio', txt: 'Minar 12 diamantes (sin seda)', n: 12, xp: 550 },
+  { id: 'cultivos_3', ev: 'cultivos', g: 2, tipo: 'oficio', txt: 'Cosechar 224 cultivos', n: 224, xp: 450 },
+  { id: 'create_3', ev: 'create', g: 2, tipo: 'oficio', txt: 'Craftear 64 cosas de Create', n: 64, xp: 450 },
+  { id: 'caminar_3', ev: 'caminar', g: 2, tipo: 'oficio', txt: 'Recorrer 10000 bloques', n: 10000, xp: 450 },
+  { id: 'pescar_3', ev: 'pescar', g: 2, tipo: 'oficio', txt: 'Pescar 18 veces', n: 18, xp: 450 },
 ]
+const SIS_GRUPO = [0, 0, 1, 1, 2, 2]  // E D C B A S
+function sisMisionPorId(id) { return POOL.find(x => x.id == id) }
+function sisMisionPosible(pl, m) {
+  return !m.si || pl.persistentData.getBoolean('sis_fue_' + m.si)
+}
+function sisElegirMisiones(pl) {
+  var g = SIS_GRUPO[idxRango(pl)], disp = POOL.filter(m => m.g == g && sisMisionPosible(pl, m)), salen = []
+  function sacar(lista) {
+    if (!lista.length) return
+    var m = lista[Math.floor(Math.random() * lista.length)]
+    salen.push(m.id); disp = disp.filter(x => x.id != m.id)
+  }
+  sacar(disp.filter(m => m.tipo == 'caza'))
+  sacar(disp.filter(m => m.tipo == 'oficio'))
+  sacar(disp)
+  return salen
+}
 function hoy() { return String(SisLocalDate.now(SisZone.of('America/Montevideo'))) }
 function ayer() { return String(SisLocalDate.now(SisZone.of('America/Montevideo')).minusDays(1)) }
 function misiones(pl) {
   const d = pl.persistentData
   if (d.getString('sis_dia') != hoy()) {
-    let disp = POOL.slice(); let elegidas = []
-    while (elegidas.length < 3) elegidas.push(disp.splice(Math.floor(Math.random() * disp.length), 1)[0].id)
+    var elegidas = sisElegirMisiones(pl)
     d.putString('sis_dia', hoy()); d.putString('sis_mis', elegidas.join(',')); d.putString('sis_hechas', '')
     POOL.forEach(m => d.putInt('sis_p_' + m.id, 0))
     d.putBoolean('sis_aviso', true)
   }
-  return d.getString('sis_mis').split(',').filter(x => x != '')
+  return d.getString('sis_mis').split(',').filter(x => x != '' && sisMisionPorId(x))
 }
 function lineasMisiones(pl) {
   const act = misiones(pl), d = pl.persistentData, hechas = d.getString('sis_hechas').split(',')
   return act.map(id => {
-    const m = POOL.find(x => x.id == id), v = Math.min(m.n, d.getInt('sis_p_' + id)), ok = hechas.indexOf(id) >= 0
+    const m = sisMisionPorId(id), v = Math.min(m.n, d.getInt('sis_p_' + id)), ok = hechas.indexOf(id) >= 0
     return ok ? `§a ✔ ${m.txt}  §2${v}/${m.n}` : `§f • ${m.txt}  §e${v}/${m.n}  §8+${m.xp}`
   })
 }
-function avanzar(pl, id, cant) {
+// ev: lo que hizo el jugador ('zombies', 'minerales'...). Suma en cada mision de hoy que cuente eso.
+function avanzar(pl, ev, cant) {
   if (!pl || !pl.isPlayer || !pl.isPlayer()) return
-  const act = misiones(pl); if (act.indexOf(id) < 0) return
+  const act = misiones(pl)
+  act.forEach(id => { if (sisMisionPorId(id).ev == ev) sisAvanzarMision(pl, act, id, cant) })
+}
+function sisAvanzarMision(pl, act, id, cant) {
   const d = pl.persistentData, hechas = d.getString('sis_hechas').split(',').filter(x => x != '')
   if (hechas.indexOf(id) >= 0) return
-  const m = POOL.find(x => x.id == id), v = d.getInt('sis_p_' + id) + (cant || 1)
+  const m = sisMisionPorId(id), v = d.getInt('sis_p_' + id) + (cant || 1)
   d.putInt('sis_p_' + id, v)
   if (v >= m.n) {
     hechas.push(id); d.putString('sis_hechas', hechas.join(','))
@@ -191,7 +239,7 @@ function avanzar(pl, id, cant) {
       d.putInt('sis_racha', racha); d.putString('sis_racha_dia', hoy())
       darXP(pl, 200 + Math.min(racha, 5) * 40, `todas las misiones (racha ${racha})`)
     }
-  } else if (id != 'caminar' && v % Math.max(1, Math.floor(m.n / 5)) == 0) {
+  } else if (m.ev != 'caminar' && v % Math.max(1, Math.floor(m.n / 5)) == 0) {
     pl.setStatusMessage(Text.of(`${m.txt}: ${v}/${m.n}`).color(0x4fc3f7))
   }
 }
@@ -208,7 +256,7 @@ function estado(pl) {
   })
   const act = misiones(pl), hechas = String(d.getString('sis_hechas')).split(',')
   const quests = act.map(id => {
-    const m = POOL.find(q => q.id == id)
+    const m = sisMisionPorId(id)
     return { txt: m.txt, v: Math.min(m.n, Number(d.getInt('sis_p_' + id))), n: m.n, xp: m.xp, done: hechas.indexOf(id) >= 0 }
   })
   let next = 'Rango máximo alcanzado'
@@ -272,6 +320,8 @@ PlayerEvents.respawned(e => aplicarStats(e.player))
 PlayerEvents.tick(e => {
   const pl = e.player; if (pl.age % 100 != 0) return
   const d = pl.persistentData
+  var dim = String(pl.level.dimension)
+  if (dim == 'minecraft:the_nether' || dim == 'minecraft:the_end') d.putBoolean('sis_fue_' + dim, true)
   revisarRango(pl, true)
   misiones(pl)
   if (d.getBoolean('sis_aviso')) {
@@ -285,31 +335,90 @@ PlayerEvents.tick(e => {
   d.putDouble('sis_x', pl.x); d.putDouble('sis_z', pl.z)
 })
 
-// ---------- XP por jugar (con anti-granja: max 15 kills con XP por chunk cada 5 min)
-const SIS_GRANJA = {}
+// ---------- XP por jefe (22 dic): valor fijo, solo para el que da el ultimo golpe. Siempre mas que cualquier mision (max 550).
+// Repetir el MISMO jefe en el dia paga cada vez menos: 100%, 50%, 25% y despues 10%.
+// Jefe nuevo = agregar una linea aca (y en hitos.js para el corazon y el contador de jefes).
+var SIS_JEFES = {
+  // minijefes
+  'cataclysm:wadjet': 600, 'cataclysm:kobolediator': 600, 'cataclysm:coralssus': 600, 'cataclysm:coral_golem': 600,
+  'cataclysm:ignited_berserker': 600, 'cataclysm:aptrgangr': 600, 'minecraft:elder_guardian': 600,
+  // medianos (los de Blue Skies estan apagados en hitos.js: HIT_BLUE_SKIES)
+  'minecraft:wither': 1000, 'minecraft:warden': 1000, 'alexsmobs:void_worm': 1000,
+  'blue_skies:summoner': 1000, 'blue_skies:alchemist': 1000, 'blue_skies:starlit_crusher': 1000, 'blue_skies:arachnarch': 1000,
+  // grandes
+  'minecraft:ender_dragon': 1500, 'cataclysm:ender_guardian': 1500, 'cataclysm:the_harbinger': 1500, 'bautiland:malakor': 1500,
+  'cataclysm:ignis': 2000, 'cataclysm:netherite_monstrosity': 2000, 'cataclysm:maledictus': 2000, 'cataclysm:scylla': 2000, 'valdren:gravand': 2000,
+  'cataclysm:the_leviathan': 2500, 'cataclysm:ancient_remnant': 2500, 'alexscaves:tremorzilla': 2500, 'alexscaves:luxtructosaurus': 2500,
+}
+var SIS_JEFE_REPE = [1, 0.5, 0.25, 0.1]
+function sisXpJefe(pl, tipo) {
+  var d = pl.persistentData, k = 'sis_jefe_' + tipo.replace(':', '_'), p = String(d.getString(k)).split('|')
+  var veces = p[0] == hoy() ? Number(p[1]) : 0
+  d.putString(k, hoy() + '|' + (veces + 1))
+  darXP(pl, SIS_JEFES[tipo] * SIS_JEFE_REPE[Math.min(veces, SIS_JEFE_REPE.length - 1)], veces ? `jefe derrotado (${veces + 1}ª vez hoy)` : 'jefe derrotado')
+}
+
+// ---------- XP por jugar (con anti-granja)
+// - Mobs de spawner (tag sis_spawner, lo pone startup_scripts/sistema-spawner.js): 80% menos de XP y no cuentan para misiones (22 dic, Nahuel).
+// - Mobs de huevo o dispenser (tag sis_sin_xp): ni XP ni misiones.
+// - Por chunk (separado por dimension): max 15 kills con XP cada 5 min y 45 por hora. Las misiones cuentan igual.
+var SIS_GRANJA = {}, SIS_XP_MOB_MAX = 30, SIS_XP_SPAWNER = 0.2, sisGranjaLimpia = 0
+function sisChunkRinde(ent) {
+  var ahora = Date.now()
+  if (ahora - sisGranjaLimpia > 3600000) {
+    sisGranjaLimpia = ahora
+    Object.keys(SIS_GRANJA).forEach(x => { if (ahora - SIS_GRANJA[x].h > 3600000) delete SIS_GRANJA[x] })
+  }
+  var k = ent.level.dimension + '|' + Math.floor(ent.x / 16) + ',' + Math.floor(ent.z / 16), g = SIS_GRANJA[k]
+  if (!g || ahora - g.h > 3600000) g = SIS_GRANJA[k] = { h: ahora, total: 0, t: ahora, n: 0 }
+  if (ahora - g.t > 300000) { g.t = ahora; g.n = 0 }
+  if (g.n >= 15 || g.total >= 45) return false
+  g.n++; g.total++
+  return true
+}
+function sisXpMob(ent) {
+  var vida = Number(ent.maxHealth || 0)
+  return Math.min(SIS_XP_MOB_MAX, ent.monster ? 3 + vida / 10 : 1 + vida / 20)
+}
 EntityEvents.death(e => {
   const src = e.source.player; if (!src) return
-  const ent = e.entity, type = String(ent.type)
-  if (ent.monster) avanzar(src, 'hostiles')
+  const ent = e.entity
+  var type = ent.tags.contains('bauti_malakor') ? 'bautiland:malakor' : String(ent.type)
+  var esJefe = SIS_JEFES[type] && !(global.bautiJefeApagado && global.bautiJefeApagado(type))
+  if (esJefe) { sisXpJefe(src, type); avanzar(src, 'jefe') }
+  else if (ent.tags.contains('sis_sin_xp')) return
+  else if (ent.tags.contains('sis_spawner')) { if (sisChunkRinde(ent)) darXP(src, sisXpMob(ent) * SIS_XP_SPAWNER); return }
+  if (ent.monster) {
+    avanzar(src, 'hostiles')
+    var dim = String(ent.level.dimension)
+    if (dim == 'minecraft:the_nether') avanzar(src, 'nether')
+    if (dim == 'minecraft:the_end') avanzar(src, 'end')
+  }
   if (['minecraft:zombie', 'minecraft:husk', 'minecraft:drowned', 'minecraft:zombie_villager'].indexOf(type) >= 0) avanzar(src, 'zombies')
   if (['minecraft:skeleton', 'minecraft:stray', 'minecraft:wither_skeleton'].indexOf(type) >= 0) avanzar(src, 'esqueletos')
-  const k = Math.floor(ent.x / 16) + ',' + Math.floor(ent.z / 16), ahora = Date.now()
-  let g = SIS_GRANJA[k]
-  if (!g || ahora - g.t > 300000) g = SIS_GRANJA[k] = { t: ahora, n: 0 }
-  if (++g.n > 15) return
-  const vida = Number(ent.maxHealth || 0)
-  darXP(src, ent.monster ? 3 + vida / 10 : 1 + vida / 20)
+  if (type == 'minecraft:wither_skeleton') avanzar(src, 'wither_esq')
+  if (type == 'minecraft:creeper') avanzar(src, 'creepers')
+  if (type == 'minecraft:enderman' || type == 'bautiinfernal:enderman_infernal') avanzar(src, 'endermans')
+  if (esJefe || !sisChunkRinde(ent)) return
+  darXP(src, sisXpMob(ent))
 })
 
+// Los restos antiguos se rompen y se vuelven a poner sin gastar nada: no dan XP ni cuentan (era una granja infinita).
+// Con toque de seda pasa lo mismo: cuenta para "minerales", pero sin XP y sin contar para "diamantes".
+function sisMineral(pl, b) {
+  if (String(b.id) == 'minecraft:ancient_debris') return
+  avanzar(pl, 'minerales')
+  var nbt = pl.mainHandItem.nbt
+  if (nbt && String(nbt).indexOf('silk_touch') >= 0) return
+  darXP(pl, 5)
+  if (b.hasTag('forge:ores/diamond')) avanzar(pl, 'diamantes')
+}
 // Usado por startup_scripts/romper.js (evento crudo de Forge)
 global.bautiRomperSistema = function (fe) {
   var pl = fe.getPlayer(); if (!pl || !pl.isPlayer || !pl.isPlayer()) return
   var b = fe.getLevel().getBlock(fe.getPos())
-  if (b.hasTag('forge:ores')) {
-    avanzar(pl, 'minerales')
-    var nbt = pl.mainHandItem.nbt
-    if (!nbt || String(nbt).indexOf('silk_touch') < 0) darXP(pl, 5)
-  } else if (b.hasTag('minecraft:crops')) {
+  if (b.hasTag('forge:ores')) sisMineral(pl, b)
+  else if (b.hasTag('minecraft:crops')) {
     var st = b.blockState, bl = st.block
     if (!bl.getMaxAge || bl.isMaxAge(st)) avanzar(pl, 'cultivos')
   }
@@ -318,11 +427,8 @@ if (!global.bautiForgeRomper) BlockEvents.broken(e => {
   try {
     var pl = e.player; if (!pl) return
     var b = e.block
-    if (b.hasTag('forge:ores')) {
-      avanzar(pl, 'minerales')
-      var nbt = pl.mainHandItem.nbt
-      if (!nbt || String(nbt).indexOf('silk_touch') < 0) darXP(pl, 5)
-    } else if (b.hasTag('minecraft:crops')) {
+    if (b.hasTag('forge:ores')) sisMineral(pl, b)
+    else if (b.hasTag('minecraft:crops')) {
       var st = b.blockState, bl = st.block
       if (!bl.getMaxAge || bl.isMaxAge(st)) avanzar(pl, 'cultivos')
     }
