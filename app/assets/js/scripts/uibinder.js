@@ -153,6 +153,7 @@ function onDistroRefresh(data){
     initNews()
     syncModConfigurations(data)
     ensureJavaSettings(data)
+    pintarAvisoUpdate()
 }
 
 /**

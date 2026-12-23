@@ -1144,3 +1144,53 @@ async function loadNews(){
         }
     }).catch(() => {})
 })()
+
+/* BautiLand: aviso de update nueva.
+   Solo sale si el launcher quedó abierto mientras se publicaba una update: la versión que tiene
+   cargada ya no es la que está publicada. El que lo abre después ya la carga y no lo ve nunca. */
+
+const { REMOTE_DISTRO_URL } = require('./assets/js/distromanager')
+const AVISO_UPDATE_CADA = 5 * 60 * 1000
+
+let avisoUpdatePublicada = null
+let avisoUpdateUltimaVez = 0
+
+/**
+ * Muestra u oculta el aviso según la versión cargada y la publicada.
+ * Con el juego abierto no sale: reiniciar el launcher ahí no sirve de nada.
+ */
+async function pintarAvisoUpdate(){
+    const distro = await DistroAPI.getDistribution()
+    const cargada = distro.getServerById(ConfigManager.getSelectedServer())?.rawServer.version
+    const vieja = avisoUpdatePublicada != null && cargada != null && avisoUpdatePublicada !== cargada
+    const jugando = proc != null && proc.exitCode == null && proc.signalCode == null
+    document.getElementById('avisoUpdate').toggleAttribute('data-visible', vieja && !jugando)
+}
+
+/**
+ * Consulta la versión publicada, como mucho una vez por minuto.
+ */
+async function revisarAvisoUpdate(){
+    if(Date.now() - avisoUpdateUltimaVez < 60 * 1000) return
+    avisoUpdateUltimaVez = Date.now()
+    try {
+        const res = await fetch(REMOTE_DISTRO_URL, { cache: 'no-store' })
+        if(!res.ok) return
+        const publicada = await res.json()
+        const serv = publicada.servers.find(s => s.id === ConfigManager.getSelectedServer())
+        avisoUpdatePublicada = serv?.version ?? null
+        await pintarAvisoUpdate()
+    } catch(err) {
+        // Sin internet no hay nada que avisar.
+        loggerLanding.warn('No se pudo revisar si hay update nueva', err)
+    }
+}
+
+document.getElementById('avisoUpdateBoton').onclick = () => {
+    // En Linux el AppImage corre desde una carpeta temporal: hay que volver a abrir el archivo original.
+    remote.app.relaunch(process.env.APPIMAGE ? { execPath: process.env.APPIMAGE } : undefined)
+    remote.app.exit()
+}
+
+setInterval(revisarAvisoUpdate, AVISO_UPDATE_CADA)
+window.addEventListener('focus', revisarAvisoUpdate)
