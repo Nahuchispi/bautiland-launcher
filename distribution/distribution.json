@@ -3,10 +3,10 @@
   "servers": [
     {
       "id": "BautiLand-1.20.1",
-      "name": "BautiLand",
+      "name": "BautiLand<span style=\"position:fixed;top:39%;left:78px;z-index:50;pointer-events:none;box-sizing:border-box;width:410px;padding:14px 22px;background:rgba(20,14,6,.88);border:2px solid #ffa62b;border-radius:6px;color:#fff;font-size:14px;line-height:21px;text-align:center;white-space:normal;text-shadow:none\"><b style=\"color:#ffa62b;font-size:17px;letter-spacing:1px\">HAY UPDATE NUEVA</b><br>Si ya tenías el launcher abierto, cerralo y volvé a abrirlo para que cargue los mods nuevos. Después dale a JUGAR. La primera vez tarda unos minutos.</span>",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.54",
+      "version": "1.0.55",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -510,23 +510,23 @@
           }
         },
         {
-          "id": "uy.bautiland.admin:bautiadmin:1.0.0@jar",
+          "id": "uy.bautiland.admin:bautiadmin:1.0.1@jar",
           "name": "BautiAdmin",
           "type": "ForgeMod",
           "artifact": {
-            "size": 1924456,
-            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautiadmin-1.20.1-1.0.0.jar",
-            "MD5": "69b30a10b6af3515fdb3a87305d86086"
+            "size": 1931414,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautiadmin-1.20.1-1.0.1.jar",
+            "MD5": "1eba8b36094fe3d8c44215156cb1e2db"
           }
         },
         {
-          "id": "uy.bautiland:valdrengolem:1.1.0@jar",
+          "id": "uy.bautiland:valdrengolem:1.4.0@jar",
           "name": "Valdren",
           "type": "ForgeMod",
           "artifact": {
-            "size": 254317,
-            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/valdrengolem-1.20.1-1.1.0.jar",
-            "MD5": "a0263cc476eef79cfb26b1fedeae2087"
+            "size": 1177325,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/valdrengolem-1.20.1-1.4.0.jar",
+            "MD5": "f2863838597341be8eba69993214bfd7"
           }
         },
         {
@@ -950,16 +950,6 @@
           }
         },
         {
-          "id": "glitchcore:glitchcore:0.0.1.1@jar",
-          "name": "GlitchCore",
-          "type": "ForgeMod",
-          "artifact": {
-            "size": 87551,
-            "url": "https://cdn.modrinth.com/data/s3dmwKy5/versions/pYPZ5MNI/GlitchCore-forge-1.20.1-0.0.1.1.jar",
-            "MD5": "87d2b7104f4069d44741f58ebe1bb2bd"
-          }
-        },
-        {
           "id": "earth.terrarium:handcrafted:3.0.6@jar",
           "name": "Handcrafted",
           "type": "ForgeMod",
@@ -1337,16 +1327,6 @@
             "size": 77732,
             "url": "https://cdn.modrinth.com/data/fuuu3xnx/versions/PM9yAW1G/Searchables-forge-1.20.1-1.0.3.jar",
             "MD5": "68fb3fa702de7e10194c5b8a3d25b5b0"
-          }
-        },
-        {
-          "id": "sereneseasons.forge.core:sereneseasons:9.1.0.3@jar",
-          "name": "Serene Seasons",
-          "type": "ForgeMod",
-          "artifact": {
-            "size": 160886,
-            "url": "https://cdn.modrinth.com/data/e0bNACJD/versions/WMrhrybF/SereneSeasons-forge-1.20.1-9.1.0.3.jar",
-            "MD5": "4468033ab53fd1c269d6a9bd91972c03"
           }
         },
         {
@@ -3241,26 +3221,6 @@
           }
         },
         {
-          "id": "fertility.toml",
-          "name": "fertility.toml",
-          "type": "File",
-          "artifact": {
-            "size": 485,
-            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/config/sereneseasons/fertility.toml",
-            "path": "config/sereneseasons/fertility.toml"
-          }
-        },
-        {
-          "id": "seasons.toml",
-          "name": "seasons.toml",
-          "type": "File",
-          "artifact": {
-            "size": 6778,
-            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/config/sereneseasons/seasons.toml",
-            "path": "config/sereneseasons/seasons.toml"
-          }
-        },
-        {
           "id": "simplebackups-common.toml",
           "name": "simplebackups-common.toml",
           "type": "File",
@@ -3901,13 +3861,13 @@
           }
         },
         {
-          "id": "uy.bautiland:bautiarmas:1.1.3@jar",
+          "id": "uy.bautiland:bautiarmas:1.2.1@jar",
           "name": "BautiArmas",
           "type": "ForgeMod",
           "artifact": {
-            "size": 1459136,
-            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautiarmas-1.20.1-1.1.3.jar",
-            "MD5": "78e326e9037d6fffbad4fd1dff2d05a8"
+            "size": 1536717,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautiarmas-1.20.1-1.2.1.jar",
+            "MD5": "255abf2842b58fce800a335fa991a645"
           }
         },
         {
@@ -3951,13 +3911,13 @@
           }
         },
         {
-          "id": "uy.bautiland:bautituerto:1.2.0@jar",
+          "id": "uy.bautiland:bautituerto:2.0.2@jar",
           "name": "BautiTuerto",
           "type": "ForgeMod",
           "artifact": {
-            "size": 264796,
-            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautituerto-1.20.1-1.2.0.jar",
-            "MD5": "3ba012748130d293ba220481c202e68b"
+            "size": 571048,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautituerto-1.20.1-2.0.2.jar",
+            "MD5": "c6ec3aa009246dfa578ceff6b675739a"
           }
         },
         {
@@ -4477,33 +4437,33 @@
           }
         },
         {
-          "id": "uy.bautiland:bautigrinch:1.1.0@jar",
+          "id": "uy.bautiland:bautigrinch:1.4.1@jar",
           "name": "BautiGrinch",
           "type": "ForgeMod",
           "artifact": {
-            "size": 1032547,
-            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautigrinch-1.20.1-1.1.0.jar",
-            "MD5": "1171fef0bab6e350176067e1deb59f6a"
+            "size": 1428058,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautigrinch-1.20.1-1.4.1.jar",
+            "MD5": "5545fd4c6568ea92f31e43a81d80fefd"
           }
         },
         {
-          "id": "uy.bautiland:bautisanta:1.0.1@jar",
+          "id": "uy.bautiland:bautisanta:1.2.0@jar",
           "name": "BautiSanta",
           "type": "ForgeMod",
           "artifact": {
-            "size": 1401794,
-            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautisanta-1.20.1-1.0.1.jar",
-            "MD5": "73d1616add1fe7780adebef47d804613"
+            "size": 2492490,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautisanta-1.20.1-1.2.0.jar",
+            "MD5": "80838f64e5cce201cd3ec1b0cb114b48"
           }
         },
         {
-          "id": "uy.bautiland:bautinavidad:1.0.0@jar",
+          "id": "uy.bautiland:bautinavidad:1.2.1@jar",
           "name": "BautiNavidad",
           "type": "ForgeMod",
           "artifact": {
-            "size": 109307,
-            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautinavidad-1.20.1-1.0.0.jar",
-            "MD5": "34044255afd527837a8f2ed2c73dbb72"
+            "size": 165266,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautinavidad-1.20.1-1.2.1.jar",
+            "MD5": "2b67950673f8057b85544caa049eaea3"
           }
         },
         {
@@ -6233,23 +6193,23 @@
           }
         },
         {
-          "id": "uy.bautiland:bautiwiki:1.1.0@jar",
+          "id": "uy.bautiland:bautiwiki:1.2.2@jar",
           "name": "BautiWiki",
           "type": "ForgeMod",
           "artifact": {
-            "size": 658877,
-            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautiwiki-1.20.1-1.1.0.jar",
-            "MD5": "fbfbfb535e63b3679cb759c426cc030c"
+            "size": 731444,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautiwiki-1.20.1-1.2.2.jar",
+            "MD5": "bb4519cdec2ab7a5005ebad04ddc731f"
           }
         },
         {
-          "id": "uy.bautiland:bauticomidas:0.3.0@jar",
+          "id": "uy.bautiland:bauticomidas:0.4.1@jar",
           "name": "BautiComidas",
           "type": "ForgeMod",
           "artifact": {
-            "size": 101450,
-            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bauticomidas-1.20.1-0.3.0.jar",
-            "MD5": "697dc397df542865e2a33d4fc6bf5367"
+            "size": 399321,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bauticomidas-1.20.1-0.4.1.jar",
+            "MD5": "57f2399fb4fd60ef4e8715babc2668ec"
           }
         },
         {
@@ -6287,9 +6247,9 @@
           "name": "jei-ocultos.js",
           "type": "File",
           "artifact": {
-            "size": 912,
+            "size": 5254,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/client_scripts/jei-ocultos.js",
-            "MD5": "ea78f2da0eb36ab5e132efe48b9f2f77",
+            "MD5": "4593f0d92d424fb36cae7c7c14e8bb9d",
             "path": "kubejs/client_scripts/jei-ocultos.js"
           }
         },
@@ -6302,6 +6262,46 @@
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/startup_scripts/sistema-spawner.js",
             "MD5": "76b41e40f244cd94a0740c753cab3c20",
             "path": "kubejs/startup_scripts/sistema-spawner.js"
+          }
+        },
+        {
+          "id": "uy.bautiland:bautiefectos:1.0.1@jar",
+          "name": "BautiEfectos",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 467542,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautiefectos-1.20.1-1.0.1.jar",
+            "MD5": "07ec5a97c66a6151cb9677a34145a217"
+          }
+        },
+        {
+          "id": "uy.bautiland:bautivilla:1.1.2@jar",
+          "name": "BautiVilla",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 4879688,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautivilla-1.20.1-1.1.2.jar",
+            "MD5": "48df89add6a9d85103e8b488627ba3ce"
+          }
+        },
+        {
+          "id": "uy.bautiland:bautijuguetes:1.0.1@jar",
+          "name": "BautiJuguetes",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 8183163,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautijuguetes-1.20.1-1.0.1.jar",
+            "MD5": "e4928e38b7e2933b7a5ef8f8450738ad"
+          }
+        },
+        {
+          "id": "uy.bautiland:valdrenjuegos:1.0.1@jar",
+          "name": "Valdren Juegos",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 1350951,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/valdrenjuegos-1.20.1-1.0.1.jar",
+            "MD5": "7f9d0390a002680182e19484bad8534f"
           }
         }
       ],
