@@ -3,7 +3,7 @@
   "servers": [
     {
       "id": "BautiLand-1.20.1",
-      "name": "BautiLand<span style=\"position:fixed;top:39%;left:78px;z-index:50;pointer-events:none;box-sizing:border-box;width:410px;padding:14px 22px;background:rgba(20,14,6,.88);border:2px solid #ffa62b;border-radius:6px;color:#fff;font-size:14px;line-height:21px;text-align:center;white-space:normal;text-shadow:none\"><b style=\"color:#ffa62b;font-size:17px;letter-spacing:1px\">HAY UPDATE NUEVA</b><br>Si ya tenías el launcher abierto, cerralo y volvé a abrirlo para que cargue los mods nuevos. Después dale a JUGAR. La primera vez tarda unos minutos.</span>",
+      "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
       "version": "1.0.55",
