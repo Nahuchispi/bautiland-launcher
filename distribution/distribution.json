@@ -6,7 +6,7 @@
       "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.58",
+      "version": "1.0.59",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -4437,13 +4437,13 @@
           }
         },
         {
-          "id": "uy.bautiland:bautigrinch:1.4.2@jar",
+          "id": "uy.bautiland:bautigrinch:1.4.3@jar",
           "name": "BautiGrinch",
           "type": "ForgeMod",
           "artifact": {
-            "size": 1428402,
-            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautigrinch-1.20.1-1.4.2.jar",
-            "MD5": "b414fd79b9f569b9773556b2a0355291"
+            "size": 1429483,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautigrinch-1.20.1-1.4.3.jar",
+            "MD5": "fb623a641faaf5067f2f4e4582a51772"
           }
         },
         {
@@ -6258,9 +6258,9 @@
           "name": "sistema-spawner.js",
           "type": "File",
           "artifact": {
-            "size": 1838,
+            "size": 1421,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/startup_scripts/sistema-spawner.js",
-            "MD5": "76b41e40f244cd94a0740c753cab3c20",
+            "MD5": "5de5888aa2936fee74ea3bcf99c087b1",
             "path": "kubejs/startup_scripts/sistema-spawner.js"
           }
         },
@@ -6295,13 +6295,13 @@
           }
         },
         {
-          "id": "uy.bautiland:valdrenjuegos:1.2.0@jar",
+          "id": "uy.bautiland:valdrenjuegos:1.3.0@jar",
           "name": "Valdren Juegos",
           "type": "ForgeMod",
           "artifact": {
-            "size": 4601250,
-            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/valdrenjuegos-1.20.1-1.2.0.jar",
-            "MD5": "89513bc0e5e255a84ead8ede76d0d122"
+            "size": 4639645,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/valdrenjuegos-1.20.1-1.3.0.jar",
+            "MD5": "98d29503a317d58ae4e0aae206ae6f1e"
           }
         }
       ],
