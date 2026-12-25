@@ -6,7 +6,7 @@
       "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.61",
+      "version": "1.0.62",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -3918,6 +3918,46 @@
             "size": 571048,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautituerto-1.20.1-2.0.2.jar",
             "MD5": "c6ec3aa009246dfa578ceff6b675739a"
+          }
+        },
+        {
+          "id": "uy.bautiland:bautiferrumbra:1.19.1@jar",
+          "name": "BautiFerrumbra",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 28538078,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautiferrumbra-1.20.1-1.19.1.jar",
+            "MD5": "d31d4e061060d3a3041d519b329dd17f"
+          }
+        },
+        {
+          "id": "uy.bautiland:bautimapas:1.0.0@jar",
+          "name": "BautiMapas",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 530275,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautimapas-1.20.1-1.0.0.jar",
+            "MD5": "fac652a492e46f62205aab1ce665210d"
+          }
+        },
+        {
+          "id": "uy.bautiland:bautimascotas:1.3.1@jar",
+          "name": "BautiMascotas",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 14178720,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautimascotas-1.20.1-1.3.1.jar",
+            "MD5": "a29a602d2f9d3bca2dbe216ae3349f5d"
+          }
+        },
+        {
+          "id": "uy.bautiland:ferrumbra-bloques:1.4.0b@jar",
+          "name": "Ferrumbra Bloques",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 914556,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/ferrumbra-bloques-1.20.1-1.4.0b.jar",
+            "MD5": "c898863098d8cd3d58eb09a3def113f4"
           }
         },
         {
