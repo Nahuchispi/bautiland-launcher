@@ -6,7 +6,7 @@
       "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.62",
+      "version": "1.0.63",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -3928,6 +3928,16 @@
             "size": 28538078,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautiferrumbra-1.20.1-1.19.1.jar",
             "MD5": "d31d4e061060d3a3041d519b329dd17f"
+          }
+        },
+        {
+          "id": "uy.bautiland:bauticielos:3.0.0@jar",
+          "name": "BautiCielos (Vitralia y Trasnoche)",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 21958555,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bauticielos-1.20.1-3.0.0.jar",
+            "MD5": "a221f86b8b264afaade700f2c586f788"
           }
         },
         {
