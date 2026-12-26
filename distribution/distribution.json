@@ -6,7 +6,7 @@
       "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.66",
+      "version": "1.0.68",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -3151,13 +3151,25 @@
           }
         },
         {
+          "id": "immediatelyfast.json",
+          "name": "immediatelyfast.json",
+          "type": "File",
+          "artifact": {
+            "size": 1061,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/config/immediatelyfast.json",
+            "path": "config/immediatelyfast.json",
+            "MD5": "e748a6075ff5d729724e86df72dfceea"
+          }
+        },
+        {
           "id": "modernfix-mixins.properties",
           "name": "modernfix-mixins.properties",
           "type": "File",
           "artifact": {
-            "size": 6950,
+            "size": 7020,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/config/modernfix-mixins.properties",
-            "path": "config/modernfix-mixins.properties"
+            "path": "config/modernfix-mixins.properties",
+            "MD5": "2cfdb31d199bcd1f6d58484739c6770e"
           }
         },
         {
@@ -4480,9 +4492,9 @@
           "name": "npc-protegidos.js",
           "type": "File",
           "artifact": {
-            "size": 2213,
+            "size": 2349,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/startup_scripts/npc-protegidos.js",
-            "MD5": "9f608146294f94dedaade2a4b52b19aa",
+            "MD5": "8a45d57e2a60a01d00f6d6cbaefd90fe",
             "path": "kubejs/startup_scripts/npc-protegidos.js"
           }
         },
@@ -6335,13 +6347,23 @@
           }
         },
         {
-          "id": "uy.bautiland:bautivilla:1.3.1@jar",
+          "id": "uy.bautiland:bautivilla:1.3.4@jar",
           "name": "BautiVilla",
           "type": "ForgeMod",
           "artifact": {
-            "size": 11381623,
-            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautivilla-1.20.1-1.3.1.jar",
-            "MD5": "610b507f6fa4198944abebf6a0c5853e"
+            "size": 11391720,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautivilla-1.20.1-1.3.4.jar",
+            "MD5": "facf8ea2b54b615a665f6327aab1c3b8"
+          }
+        },
+        {
+          "id": "uy.bautiland:bautifluido:1.0.0@jar",
+          "name": "BautiFluido",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 27743,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautifluido-1.20.1-1.0.0.jar",
+            "MD5": "937dabf5e9a5ef92168c8f9facfdec40"
           }
         },
         {

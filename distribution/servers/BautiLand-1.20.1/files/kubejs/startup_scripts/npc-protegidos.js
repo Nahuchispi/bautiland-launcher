@@ -12,12 +12,14 @@ global.bautiProtegido = function (ent) {
   if (ent == null) return false;
   try {
     if (ent.getTags().contains(BP_TAG)) return true;
-    return String(ent.getType().builtInRegistryHolder().key().location()) == 'bauticasino:npc';
+    return (ent.getEncodeId() ? String(ent.getEncodeId()) : String(ent.getType())) == 'bauticasino:npc';
   } catch (err) { return false; }
 };
 
 function bpOpBorrando(src) {
-  var p = src == null ? null : src.getEntity();
+  // en este Rhino DamageSource no expone getEntity(): usar .actual (autor del daño)
+  var p = null;
+  try { p = src == null ? null : src.actual; } catch (err) { p = null; }
   return p != null && p.isPlayer() && p.isCreative() && p.isShiftKeyDown() && p.hasPermissions(2);
 }
 
