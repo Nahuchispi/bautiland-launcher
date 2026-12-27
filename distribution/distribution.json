@@ -6,7 +6,7 @@
       "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.72",
+      "version": "1.0.73",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -6487,13 +6487,13 @@
           }
         },
         {
-          "id": "uy.bautiland:bautisombras:1.9.0@jar",
+          "id": "uy.bautiland:bautisombras:1.9.4@jar",
           "name": "BautiSombras",
           "type": "ForgeMod",
           "artifact": {
-            "size": 2694661,
-            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautisombras-1.20.1-1.9.0.jar",
-            "MD5": "d50a2687a14f16f05e36bab6e1904179"
+            "size": 2696684,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautisombras-1.20.1-1.9.4.jar",
+            "MD5": "beff91b8542c6b2312d2ad4e3c993de7"
           }
         },
         {
