@@ -6,7 +6,7 @@
       "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.74",
+      "version": "1.0.75",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -4013,13 +4013,13 @@
           }
         },
         {
-          "id": "uy.bautiland:bautiasta:0.9.0@jar",
+          "id": "uy.bautiland:bautiasta:0.9.1@jar",
           "name": "BautiLand Asta",
           "type": "ForgeMod",
           "artifact": {
-            "size": 5033860,
-            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautiasta-1.20.1-0.9.0.jar",
-            "MD5": "518cb8a39701ec66e5268fc42be1fca6"
+            "size": 5029145,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautiasta-1.20.1-0.9.1.jar",
+            "MD5": "dd2e74fbcbc766dbcf103f20e94a6c60"
           }
         },
         {
@@ -6477,13 +6477,13 @@
           }
         },
         {
-          "id": "uy.bautiland:bautipeloton:0.7.0@jar",
+          "id": "uy.bautiland:bautipeloton:0.7.1@jar",
           "name": "BautiPeloton",
           "type": "ForgeMod",
           "artifact": {
-            "size": 1243518,
-            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautipeloton-1.20.1-0.7.0.jar",
-            "MD5": "dd674304e78901233fc0356e829f7c80"
+            "size": 1239579,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautipeloton-1.20.1-0.7.1.jar",
+            "MD5": "dfb60b92aac21aa7a4f872a5872d1ec7"
           }
         },
         {
