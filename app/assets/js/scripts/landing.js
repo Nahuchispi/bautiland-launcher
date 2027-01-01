@@ -30,6 +30,7 @@ const {
 // Internal Requirements
 const DiscordWrapper          = require('./assets/js/discordwrapper')
 const ProcessBuilder          = require('./assets/js/processbuilder')
+const { desactivarProhibidos } = require('./assets/js/bautimods')
 
 // Launch Elements
 const launch_content          = document.getElementById('launch_content')
@@ -481,6 +482,39 @@ async function installBautiExtras(serv) {
     }
 }
 
+/**
+ * BautiLand: apagar X-Ray y Freecam antes de jugar (el server saca al que los tiene)
+ * y avisarle al jugador qué se apagó.
+ *
+ * @returns {boolean} False si alguno no se pudo apagar y no tiene sentido abrir el juego.
+ */
+function revisarModsProhibidos(serv) {
+    const modsDir = path.join(ConfigManager.getInstanceDirectory(), serv.rawServer.id, 'mods')
+    const { desactivados, fallidos } = desactivarProhibidos(modsDir, serv.rawServer.minecraftVersion)
+    const nombres = mods => [...new Set(mods.map(m => m.nombre))].join(' y ')
+    const archivos = mods => mods.map(m => $('<i>').text(m.archivo).html()).join('<br>')
+
+    if(fallidos.length > 0){
+        loggerLanding.warn('No se pudieron desactivar', fallidos)
+        showLaunchFailure(
+            `No pudimos desactivar ${nombres(fallidos)}`,
+            `En BautiLand no se puede jugar con eso.<br>Cerrá Minecraft del todo y volvé a apretar JUGAR.<br><br>${archivos(fallidos)}`
+        )
+        return false
+    }
+    if(desactivados.length > 0){
+        loggerLanding.info('Mods desactivados', desactivados)
+        setOverlayContent(
+            `Desactivamos ${nombres(desactivados)}`,
+            `En BautiLand no se puede jugar con eso, así que lo apagamos y el juego se abre sin eso.<br>No se borró nada: el archivo sigue en tu carpeta de mods.<br><br>${archivos(desactivados)}`,
+            'Dale'
+        )
+        setOverlayHandler(null)
+        toggleOverlay(true)
+    }
+    return true
+}
+
 async function dlAsync(login = true) {
 
     // Login parameter is temporary for debug purposes. Allows testing the validation/downloads without
@@ -509,6 +543,8 @@ async function dlAsync(login = true) {
             return
         }
     }
+
+    if(!revisarModsProhibidos(serv)) return
 
     setLaunchDetails(Lang.queryJS('landing.dlAsync.pleaseWait'))
     toggleLaunchArea(true)
