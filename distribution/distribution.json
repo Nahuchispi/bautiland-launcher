@@ -6,7 +6,7 @@
       "name": "BautiLand",
       "description": "Somos los de BautiLand. Minecraft 1.20.1 con Forge.",
       "icon": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/icon.png",
-      "version": "1.0.75",
+      "version": "1.0.76",
       "address": "deceasedcraft-uy.duckdns.org:25565",
       "minecraftVersion": "1.20.1",
       "mainServer": true,
@@ -517,6 +517,16 @@
             "size": 1931414,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautiadmin-1.20.1-1.0.1.jar",
             "MD5": "1eba8b36094fe3d8c44215156cb1e2db"
+          }
+        },
+        {
+          "id": "uy.bautiland:bauticine:1.3.0@jar",
+          "name": "bauticine",
+          "type": "ForgeMod",
+          "artifact": {
+            "size": 33575491,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bauticine-1.20.1-1.3.0.jar",
+            "MD5": "a4b17527e3e2136b685463d830ca18a0"
           }
         },
         {
@@ -3933,13 +3943,13 @@
           }
         },
         {
-          "id": "uy.bautiland:bautiferrumbra:1.23.0@jar",
+          "id": "uy.bautiland:bautiferrumbra:1.23.3@jar",
           "name": "BautiFerrumbra",
           "type": "ForgeMod",
           "artifact": {
-            "size": 32566566,
-            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautiferrumbra-1.20.1-1.23.0.jar",
-            "MD5": "8de43ae8649ee55b5ad1852301e750ee"
+            "size": 32571350,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautiferrumbra-1.20.1-1.23.3.jar",
+            "MD5": "2ea1b1df6e326b4396197ff09a4c75ac"
           }
         },
         {
@@ -4437,9 +4447,9 @@
           "name": "luna-sangre-cielo.js",
           "type": "File",
           "artifact": {
-            "size": 6078,
+            "size": 6844,
             "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/files/kubejs/startup_scripts/luna-sangre-cielo.js",
-            "MD5": "3a3f656c25721013c27069791250cc94",
+            "MD5": "a8ee54ee4ed3d098250b5b28f18eba53",
             "path": "kubejs/startup_scripts/luna-sangre-cielo.js"
           }
         },
@@ -6437,13 +6447,13 @@
           }
         },
         {
-          "id": "uy.bautiland:bautiluz:0.3.0@jar",
+          "id": "uy.bautiland:bautiluz:0.4.0@jar",
           "name": "Bautiluz",
           "type": "ForgeMod",
           "artifact": {
-            "size": 4540294,
-            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautiluz-1.20.1-0.3.0.jar",
-            "MD5": "077ee22067a12b41046107ff067be9ac"
+            "size": 4888823,
+            "url": "https://raw.githubusercontent.com/Nahuchispi/bautiland-launcher/main/distribution/servers/BautiLand-1.20.1/forgemods/required/bautiluz-1.20.1-0.4.0.jar",
+            "MD5": "70d39bcab135978da159c10d6696aef1"
           }
         },
         {

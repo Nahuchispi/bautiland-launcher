@@ -4,6 +4,8 @@
 //    asi la luna blanca vanilla queda roja sin cambiar la textura para las noches normales.
 //  - Con shaders (Oculus) la luna roja se apaga sola (el shader dibuja su propio cielo) y la niebla roja se ve
 //    solo en la parte que el shader toma del color de niebla vanilla (en BSL/Complementary, poco o nada).
+//  - Con bautiluz 0.4.0 o mas nuevo (y sin shaders) el cielo, la luna y toda la noche roja los pinta el mod: aca solo se le
+//    avisa cuanto va (Ambiente.roja) y se saltea la luna de este archivo, que caia en otro lado del cielo.
 // Se entera de la luna por global.bautiLunaObjetivo (lo pone client_scripts/luna-sangre-cliente.js).
 // Va en startup_scripts porque ForgeEvents.onEvent solo existe ahi: los cambios necesitan reiniciar el juego.
 // Sin const/let dentro de bloques (Rhino). Si algo del dibujo falla, se desactiva solo y lo dice en el log.
@@ -30,6 +32,11 @@ if (Platform.isClientEnvironment()) {
 
   var LSC_iris = null
   try { LSC_iris = Java.loadClass('net.irisshaders.iris.api.v0.IrisApi') } catch (x) { LSC_iris = null }
+  var LSC_luz = null
+  try { LSC_luz = Java.loadClass('uy.bautiland.luz.Ambiente'); LSC_luz.pintaLuna() } catch (x) { LSC_luz = null }   // version vieja o sin el mod
+  var lscPropio = function () { return LSC_luz != null && LSC_luz.pintaLuna() }
+  var LSC_NIEBLA_PROPIA = 150         // con el cielo de bautiluz, mas lejos: el rojo ya esta en todo
+
   var lscShaders = function () {
     if (!LSC_iris) return false
     try { return LSC_iris.getInstance().isShaderPackInUse() } catch (x) { return false }
@@ -49,12 +56,14 @@ if (Platform.isClientEnvironment()) {
     var paso = dt / LSC_FUNDIDO_MS
     if (LSC_k < obj) LSC_k = Math.min(obj, LSC_k + paso)
     else if (LSC_k > obj) LSC_k = Math.max(obj, LSC_k - paso)
-    return LSC_k * LSC_k * (3 - 2 * LSC_k)   // curva suave
+    var curva = LSC_k * LSC_k * (3 - 2 * LSC_k)   // curva suave
+    if (LSC_luz != null) LSC_luz.roja = curva
+    return curva
   }
 
   ForgeEvents.onEvent('net.minecraftforge.client.event.ViewportEvent$ComputeFogColor', function (e) {
     var k = lscK()
-    if (k <= 0) return
+    if (k <= 0 || lscPropio()) return   // el horizonte rojo ya lo pone bautiluz
     var m = k * LSC_MEZCLA
     e.setRed(e.getRed() * (1 - m) + LSC_ROJO[0] * m)
     e.setGreen(e.getGreen() * (1 - m) + LSC_ROJO[1] * m)
@@ -65,8 +74,9 @@ if (Platform.isClientEnvironment()) {
     if (LSC_k <= 0 || e.getMode() !== LSC_FOGMODE.FOG_TERRAIN) return
     var k = LSC_k * LSC_k * (3 - 2 * LSC_k)
     var lejos = e.getFarPlaneDistance()
-    if (lejos <= LSC_NIEBLA_LEJOS) return
-    var nuevo = lejos + (LSC_NIEBLA_LEJOS - lejos) * k
+    var tope = lscPropio() ? LSC_NIEBLA_PROPIA : LSC_NIEBLA_LEJOS
+    if (lejos <= tope) return
+    var nuevo = lejos + (tope - lejos) * k
     e.setFarPlaneDistance(nuevo)
     e.setNearPlaneDistance(Math.min(e.getNearPlaneDistance(), nuevo * 0.35))
     e.setCanceled(true)   // en Forge 1.20.1 hay que cancelar para que tome la nueva distancia
@@ -74,7 +84,7 @@ if (Platform.isClientEnvironment()) {
 
   ForgeEvents.onEvent('net.minecraftforge.client.event.RenderLevelStageEvent', function (e) {
     if (!LSC_lunaOk || LSC_k <= 0 || e.getStage() !== LSC_STAGE.AFTER_SKY) return
-    if (lscShaders()) return
+    if (lscShaders() || lscPropio()) return
     var lvl = LSC_MC.getInstance().level
     if (lvl == null) return
     var k = LSC_k * LSC_k * (3 - 2 * LSC_k)
